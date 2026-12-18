@@ -33,3 +33,13 @@ leaves both alone until somebody decides.
 
 Wiki.js is where pages are changed, and GitHub gets a copy. With two places to edit, they would drift apart. It is a command and not an agent, because converting
 links and making a sidebar follows fixed rules, and an AI could change the text.
+
+## Sites and pages are found with `Lookup`
+
+Seven classes of the program did it themselves, and said different things if something was missing. `Lookup` is a Facade (Gang of Four): one small class in front
+of the API. The alternative was to leave the copies, and repair each mistake seven times. See [design patterns](/conventions/patterns).
+
+## `wikijs view` shares one session between all sites
+
+A browser keeps the session for each site, but Wiki.js accepts it on all of its sites. So the windows share their data, and a new site gets the session that was used
+last. Signing out on one site can therefore sign you out on the others.

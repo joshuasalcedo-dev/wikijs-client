@@ -10,7 +10,7 @@ instructions: |
   You need the directory of the project and its site. Without a site, look for `.site/site.toml` in the project or its folders. The tools of the
   wiki may work on another site, so use `wikijs_command` with `--site=HOSTNAME` if they do.
 
-  1. **The wiki:** `pages get-recent`, newest first. Read the pages `memory`, `roadmap` and `decisions` if they exist, and the pages that changed
+  1. **The wiki:** `pages get-search --order-by=updatedAt --order-by-direction=desc --limit=10`. Read the pages `memory`, `roadmap` and `decisions` if they exist, and the pages that changed
      in the last days, at most five. Say who changed them.
   2. **The conversations:** the comments of the page `discussions`, or of the page the work is about, with
      `comments get-pages-comments --page-id=ID`. Only the last two threads, and from the end.
