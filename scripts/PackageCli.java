@@ -48,7 +48,9 @@ final class PackageCli {
                 "--input", input.toString(), "--main-jar", jar, "--dest", dist.toString(),
                 "--app-version", version.group(2), "--add-modules", MODULES,
                 "--jlink-options", "--strip-debug --no-header-files --no-man-pages --compress zip-6",
-                "--java-options", "--enable-native-access=ALL-UNNAMED"));
+                "--java-options", "--enable-native-access=ALL-UNNAMED",
+                // Protobuf, for the rules in "wikijs schema check", would print a warning.
+                "--java-options", "--sun-misc-unsafe-memory-access=allow"));
         if (windows) {
             arguments.add("--win-console");
         }
@@ -56,6 +58,15 @@ final class PackageCli {
                 .run(System.out, System.err, arguments.toArray(String[]::new));
         if (status != 0) {
             throw new IllegalStateException("jpackage failed");
+        }
+        // The window of "wikijs view". Build it first with: cargo build --release
+        Path view = Path.of("wikijs-view/target/release", windows ? "wikijs-view.exe" : "wikijs-view");
+        if (Files.exists(view)) {
+            Path programs = dist.resolve(windows ? "wikijs" : system.contains("mac") ? "wikijs.app/Contents/MacOS"
+                    : "wikijs/bin");
+            Files.copy(view, programs.resolve(view.getFileName()), java.nio.file.StandardCopyOption.COPY_ATTRIBUTES);
+        } else {
+            System.out.println("Without \"wikijs view\": there is no " + view);
         }
         if (windows) {
             // jpackage makes files read-only, and "mvn clean" cannot delete those on Windows.

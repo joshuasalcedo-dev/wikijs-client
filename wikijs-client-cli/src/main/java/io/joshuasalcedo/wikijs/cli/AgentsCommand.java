@@ -9,7 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 @Command(name = "agents", mixinStandardHelpOptions = true,
-        description = "Instructions about the wiki for AI tools that read AGENTS.md.")
+        description = "Instructions about the wiki in the AGENTS.md of a project. For agents, see \"agent\".")
 final class AgentsCommand {
 
     private static final String START = "<!-- wikijs: written by \"wikijs agents install\" -->\n";

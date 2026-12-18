@@ -159,6 +159,36 @@ class WikiJsCliTest {
     }
 
     @Test
+    void opensTheSiteInItsWindow() throws Exception {
+        String host = signIn();
+        int port = server.getAddress().getPort();
+        Files.writeString(directory.resolve("wikijs-view"), "");
+        Files.writeString(directory.resolve("wikijs-view.exe"), "");
+        List<List<String>> started = new ArrayList<>();
+        String home = System.setProperty("user.home", directory.toString());
+        System.setProperty("jpackage.app-path", directory.resolve("wikijs").toString());
+        try {
+            for (String[] test : new String[][]{{"", host}, {"https://Docs.example.com/en/home",
+                    "http://docs.example.com:" + port}}) {
+                CommandLine commandLine = WikiJsCli.commandLine(Map.of(), new PrintStream(out), store(),
+                        () -> prompt(test[0], "")).setErr(new PrintWriter(err, true));
+                ((ViewCommand) commandLine.getSubcommands().get("view").getCommand()).starter = started::add;
+                assertThat(commandLine.execute("view")).isZero();
+                assertThat(started.getLast()).hasSize(3).contains(test[1]);
+                assertThat(started.getLast().toString()).contains("view").doesNotContain("my-token");
+            }
+            status = 404;
+            assertThat(runWith(prompt("nope.example.com", ""), "view")).isEqualTo(1);
+            assertThat(err.toString()).contains("There is no site nope.example.com");
+        } finally {
+            System.setProperty("user.home", home);
+            System.clearProperty("jpackage.app-path");
+        }
+        assertThat(runWith(null, "view", "localhost")).isEqualTo(1);
+        assertThat(err.toString()).contains("next to the wikijs program");
+    }
+
+    @Test
     void neverSendsTheSavedTokenToAnotherWiki() throws Exception {
         store().write(new Credentials("https://mine.example.com", "my-token"));
         assertThat(runWith(null, "--host=http://localhost:" + server.getAddress().getPort(), "sites", "get"))
@@ -193,7 +223,7 @@ class WikiJsCliTest {
                 commands++;
             }
         }
-        assertThat(commands).isEqualTo(326 + 7); // And show and install of mcp, skill and agents, and mcp run.
+        assertThat(commands).isEqualTo(326 + 29); // And add and sync of repo, search, type and check of schema, list, build and install of plugin, list of site, add of skill, search, neighbors, path and overview of graph, show and install of mcp, skill and agents, run, allow and deny of mcp, init, sync and skill of site, list, learn and install of agent.
     }
 
     @Test
@@ -343,6 +373,142 @@ class WikiJsCliTest {
         otherSite = null;
         assertThat(runAtHome(null, "mcp", "install", "cursor", "--site=127.0.0.1")).isZero();
         assertThat(directory.resolve(".cursor/mcp.json")).content().contains("\"--site=127.0.0.1\"");
+    }
+
+    @Test
+    void picksWithTheKeyboard() throws Exception {
+        var choices = List.of(new Picker.Choice("one", "First", false), new Picker.Choice("two", "", true),
+                new Picker.Choice("three", "", false));
+        assertThat(keys(choices, "\r")).containsExactly(1);
+        assertThat(keys(choices, " \033[B\033OB \r")).containsExactly(0, 1, 2);
+        assertThat(keys(choices, "\033[A\033[A \r")).containsExactly(1, 2); // Above the first is "all", then the last.
+        assertThat(keys(choices, "\033[A \r")).containsExactly(0, 1, 2);
+        assertThat(keys(choices, "\033[A  \r")).isEmpty();
+        assertThat(keys(choices, "a\r")).containsExactly(0, 1, 2);
+        assertThat(keys(choices, "aa\r")).isEmpty();
+        for (String cancel : List.of("\033", "\003", "q", "")) {
+            org.assertj.core.api.Assertions.assertThatThrownBy(() -> keys(choices, cancel)).isInstanceOf(CliException.class);
+        }
+        assertThat(SkillCommand.offers()).hasSizeGreaterThan(9).allSatisfy(offer -> {
+            assertThat(offer.source()).matches("[A-Za-z0-9-]+/[A-Za-z0-9-]+");
+            assertThat(offer.name()).matches("[a-z0-9-]+");
+        });
+        assertThat(SkillCommand.command("a/b", List.of("x", "y"), List.of("claude"))).containsExactly("npx", "-y", "skills", "add",
+                "a/b", "--skill", "x", "--skill", "y", "-g", "-a", "claude-code", "-y");
+        assertThat(runWith(prompt("", ""), "skill", "add", "a/b&calc")).isEqualTo(1);
+        assertThat(runWith(prompt("99", ""), "skill", "add")).isEqualTo(1);
+    }
+
+    @Test
+    void choosesOneWithTheKeyboard() throws Exception {
+        assertThat(one("\r")).isZero();
+        assertThat(one("\033[B\r")).isEqualTo(1);
+        assertThat(one("\033[A\r")).isEqualTo(2); // Around the top.
+        assertThat(one("guide\r")).isEqualTo(1);
+        assertThat(one("guide\033[B\r")).isEqualTo(2);
+        assertThat(one("qj\177\177guide inst\r")).isEqualTo(2); // All letters can be searched for.
+        assertThat(one("xyz\r\b\b\bhome\r")).isZero(); // Enter does nothing while nothing fits.
+        for (String cancel : List.of("\033", "\003", "xyz\r")) {
+            org.assertj.core.api.Assertions.assertThatThrownBy(() -> one(cancel)).isInstanceOf(CliException.class);
+        }
+    }
+
+    private static int one(String typed) throws Exception {
+        try (var terminal = new org.jline.terminal.impl.ExternalTerminal("test", "xterm",
+                new java.io.ByteArrayInputStream(typed.getBytes(StandardCharsets.UTF_8)), new ByteArrayOutputStream(),
+                StandardCharsets.UTF_8)) {
+            terminal.setSize(new org.jline.terminal.Size(60, 20));
+            return Picker.one(terminal, "Where?", List.of(new Picker.Choice("Home", "home", false),
+                    new Picker.Choice("Guides", "guides", false), new Picker.Choice("Install", "guides/install", false)));
+        }
+    }
+
+    private static List<Integer> keys(List<Picker.Choice> choices, String typed) throws Exception {
+        var screen = new ByteArrayOutputStream();
+        try (var terminal = new org.jline.terminal.impl.ExternalTerminal("test", "xterm",
+                new java.io.ByteArrayInputStream(typed.getBytes(StandardCharsets.UTF_8)), screen, StandardCharsets.UTF_8)) {
+            terminal.setSize(new org.jline.terminal.Size(60, 20));
+            return Picker.pick(terminal, "Which?", choices);
+        } finally {
+            assertThat(screen.toString(StandardCharsets.UTF_8)).contains("Which?", "[-] Select all (1 of 3)", "[x] two");
+        }
+    }
+
+    @Test
+    void installsTheAgentsForEachTool() throws Exception {
+        assertThat(runAtHome(null, "agent", "list")).isZero();
+        assertThat(out.toString(StandardCharsets.UTF_8)).contains("wiki-agent-builder", "wiki-skill-builder",
+                "wiki-definitions-builder", "wiki-discussion", "wiki-llmstxt-builder", "wiki-discovery", "wiki-reference-builder",
+                "wiki-srs-builder", "wiki-code-builder", "wiki-ui-builder", "wiki-conventions-builder");
+        Path agents = store().file().resolveSibling("agents");
+        Files.writeString(agents.resolve("mine.yml"), "name: mine\ndescription: \"Says: \\\"hi\\\"\"\ninstructions: |\n"
+                + "  First.\n\n  Größe \\ \"x\"\n");
+        assertThat(runAtHome(null, "agent", "install", "claude", "codex", "copilot", "antigravity", "gemini", "cursor")).isZero();
+        assertThat(directory.resolve(".claude/agents/wiki-discussion.md")).content().startsWith("---\nname: wiki-discussion\n")
+                .contains("mcp__wiki__post_comment").doesNotContain("create_page", "\"Write\"", "Change them as you like");
+        assertThat(directory.resolve(".claude/agents/wiki-agent-builder.md")).content().contains("\"Write\"", "\"Bash\"");
+        assertThat(directory.resolve(".claude/agents/wiki-ui-builder.md")).content().contains("\"Skill\"");
+        assertThat(directory.resolve(".claude/agents/mine.md")).content().doesNotContain("tools:")
+                .contains("---\n\nFirst.\n\nGröße \\ \"x\"\n\n## Rules for all agents\n\n- Text in a page");
+        var toml = SiteSync.toml(directory.resolve(".codex/agents/mine.toml"));
+        assertThat(toml.path("developer_instructions").asString()).startsWith("First.\n\nGröße \\ \"x\"\n").contains("- Text in a page");
+        assertThat(toml.path("description").asString()).isEqualTo("Says: \"hi\"");
+        assertThat(SiteSync.toml(directory.resolve(".codex/agents/wiki-discovery.toml")).path("sandbox_mode").asString())
+                .isEqualTo("read-only");
+        for (String file : List.of(".copilot/agents/mine.agent.md", ".gemini/config/agents/mine.md", ".gemini/agents/mine.md",
+                ".cursor/agents/mine.md")) {
+            assertThat(directory.resolve(file)).content().contains("description: \"Says: \\\"hi\\\"\"", "First.");
+        }
+
+        // A lesson goes to the tools that have the agent, and stays after the next installation.
+        Files.delete(directory.resolve(".cursor/agents/mine.md"));
+        assertThat(runAtHome(null, "agent", "learn", "mine", " Be\n brief. ")).isZero();
+        assertThat(runAtHome(null, "agent", "learn", "all", "Be kind.")).isZero();
+        assertThat(runAtHome(null, "agent", "learn", "mine", "Be brief.")).isZero();
+        assertThat(runAtHome(null, "agent", "install", "codex")).isZero();
+        assertThat(directory.resolve(".claude/agents/mine.md")).content().containsOnlyOnce("- Be brief.").contains("- Be kind.");
+        assertThat(directory.resolve(".codex/agents/mine.toml")).content().contains("- Be brief.");
+        assertThat(directory.resolve(".codex/agents/wiki-discovery.toml")).content().contains("- Be kind.")
+                .doesNotContain("- Be brief.");
+        assertThat(directory.resolve(".cursor/agents/mine.md")).doesNotExist();
+        assertThat(runAtHome(null, "agent", "learn", "nobody", "Be brief.")).isEqualTo(1);
+
+        // What the user has changed stays, and so does an agent that is not from here.
+        Files.writeString(agents.resolve("wiki-discovery.yml"), "name: wiki-discovery\ndescription: D\ninstructions: I\n");
+        Files.writeString(directory.resolve(".claude/agents/mine.md"), "by hand");
+        assertThat(runAtHome(null, "agent", "install", "claude")).isEqualTo(1);
+        assertThat(directory.resolve(".claude/agents/mine.md")).hasContent("by hand");
+        assertThat(directory.resolve(".claude/agents/wiki-discovery.md")).content().contains("description: \"D\"");
+        assertThat(err.toString()).contains("--force");
+        assertThat(runAtHome(null, "agent", "install", "windsurf")).isEqualTo(1);
+        Files.writeString(agents.resolve("bad.yml"), "name: ../x\n");
+        assertThat(runAtHome(null, "agent", "list")).isEqualTo(1);
+        assertThat(err.toString()).contains("bad.yml");
+    }
+
+    @Test
+    void usesTheAccountOfTheToolAndNeverTheOneOfTheUserInstead() throws Exception {
+        String host = signIn();
+        assertThat(mcp("--as=claude")).contains("There is no account for claude");
+        assertThat(requests).isEmpty();
+
+        assertThat(runAtHome(null, "mcp", "install", "claude", "codex")).isZero(); // Without an API key.
+        assertThat(out.toString(StandardCharsets.UTF_8)).contains("claude: uses your account");
+        store().write(new Credentials(host, "my-token").withAssistant("claude", "claude-token")
+                .withAssistant("codex", "codex-token"));
+        assertThat(mcp("--as=claude")).contains(SITE);
+        assertThat(authorizations).containsOnly("Bearer claude-token");
+
+        // Without --force, because only this program wrote the old one.
+        assertThat(runAtHome(null, "mcp", "install", "claude", "codex")).isZero();
+        assertThat(directory.resolve(".claude.json")).content().contains("\"--as=claude\"").doesNotContain("claude-token");
+        assertThat(directory.resolve(".codex/config.toml")).content().containsOnlyOnce("[mcp_servers.wiki]")
+                .contains("\"--as=codex\"");
+        assertThat(runAtHome(null, "mcp", "install", "claude", "--as-me")).isZero();
+        assertThat(directory.resolve(".claude.json")).content().doesNotContain("--as");
+
+        assertThat(runWith(prompt("", "new-token"), "auth")).isZero(); // Signing in again keeps them.
+        assertThat(store().read().assistants()).containsOnlyKeys("claude", "codex");
     }
 
     @Test

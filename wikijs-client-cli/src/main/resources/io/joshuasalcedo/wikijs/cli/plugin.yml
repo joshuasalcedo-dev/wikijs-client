@@ -1,0 +1,10 @@
+# The plugin with everything "wikijs" brings. After a change: wikijs plugin build
+name: wikijs
+description: >-
+  Work with your Wiki.js: agents for documentation, glossary, requirements, schemas, conventions and code, and skills for
+  design patterns and the libraries schema-model and value-object.
+author: joshuasalcedo-dev
+# Names from "wikijs agent list", or "*" for all.
+agents: ["*"]
+# Names, or directories with a SKILL.md. One in .wikijs/skills goes before the one of the program.
+skills: [wikijs, design-patterns, schema-model, value-object]

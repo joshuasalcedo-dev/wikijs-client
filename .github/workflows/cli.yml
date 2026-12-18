@@ -34,6 +34,12 @@ jobs:
             exit 1
           }
       - run: mvn -B package -pl wikijs-client-cli -am
+      - name: Libraries for the window
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev
+      - name: Build the window of "wikijs view"
+        working-directory: wikijs-view
+        run: cargo test --release --locked && cargo build --release --locked
       - run: java scripts/PackageCli.java
       - name: Try it
         run: |

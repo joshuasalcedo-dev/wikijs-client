@@ -1,0 +1,122 @@
+[ {
+  "name" : "schema_search",
+  "title" : "Find types and words for a schema",
+  "description" : "Start here to design a data model. Finds the types of schema.org that fit the words, and the terms of the wiki's glossary that belong to them, with their definitions, other names and abbreviations. Glossary terms are the words of the user: name models and fields after them, not after schema.org. Also returns the names of all other terms.",
+  "inputSchema" : {
+    "type" : "object",
+    "properties" : {
+      "query" : { "type" : "string", "description" : "The thing to model, in a few words, such as \"customer order\"." },
+      "limit" : { "type" : "integer", "minimum" : 1, "maximum" : 30, "default" : 8 }
+    },
+    "required" : [ "query" ],
+    "additionalProperties" : false
+  },
+  "annotations" : { "readOnlyHint" : true, "openWorldHint" : false }
+}, {
+  "name" : "schema_type",
+  "title" : "What a schema.org type has",
+  "description" : "The properties of a schema.org type, with what each one means and holds, and the glossary term that has the same name. A type can have more than a hundred, so give words to only get those that fit.",
+  "inputSchema" : {
+    "type" : "object",
+    "properties" : {
+      "type" : { "type" : "string", "description" : "Its exact name, such as LocalBusiness." },
+      "words" : { "type" : "string", "description" : "Only properties with one of these words in the name or description." }
+    },
+    "required" : [ "type" ],
+    "additionalProperties" : false
+  },
+  "annotations" : { "readOnlyHint" : true, "openWorldHint" : false }
+}, {
+  "name" : "schema_check",
+  "title" : "Check a schema",
+  "description" : "Checks a design of models, and can write Java records or SQL from it. Returns every problem with its place, names that the glossary calls differently, and what is missing. Saves nothing. Rules are CEL and read the values as value.NAME, such as \"value.quantity > 0\". Whole and decimal numbers do not mix when calculating: double(value.quantity) * value.price.",
+  "inputSchema" : {
+    "type" : "object",
+    "properties" : {
+      "design" : {
+        "type" : "object",
+        "properties" : {
+          "models" : { "type" : "array", "items" : {
+            "type" : "object",
+            "properties" : {
+              "name" : { "type" : "string", "description" : "In the words of the glossary, such as \"Customer\"." },
+              "id" : { "type" : "string", "description" : "Lowercase letters, digits and hyphens. Default: from the name." },
+              "kind" : { "enum" : [ "entity", "value" ], "description" : "value: without an identity, such as an address. Default: as the schema.org type, or entity." },
+              "schemaOrg" : { "type" : "string", "description" : "The type it is like. Leave it out if none fits." },
+              "term" : { "type" : "string", "description" : "The glossary term that defines it." },
+              "description" : { "type" : "string" },
+              "fields" : { "type" : "array", "items" : {
+                "type" : "object",
+                "properties" : {
+                  "name" : { "type" : "string", "description" : "In camelCase." },
+                  "schemaOrg" : { "type" : "string", "description" : "The property it is like. It gives the type, choices and description, unless you set them." },
+                  "type" : { "enum" : [ "text", "integer", "decimal", "boolean", "date", "timestamp", "time", "duration", "choice", "model", "json", "uuid", "url", "phone", "email" ] },
+                  "term" : { "type" : "string" },
+                  "description" : { "type" : "string" },
+                  "model" : { "type" : "string", "description" : "For model: the id of the one it holds or points to." },
+                  "choices" : { "type" : "array", "items" : { "type" : "string" } },
+                  "lifecycle" : { "type" : "string", "description" : "The id of a lifecycle, for a state such as draft or sent. Leave out the type." },
+                  "identity" : { "type" : "boolean", "description" : "Says which one it is, such as a customer number." },
+                  "required" : { "type" : "boolean" },
+                  "repeated" : { "type" : "boolean" },
+                  "unique" : { "type" : "boolean" },
+                  "immutable" : { "type" : "boolean" },
+                  "pattern" : { "type" : "string" },
+                  "min" : { "type" : "string" },
+                  "max" : { "type" : "string" },
+                  "maxLength" : { "type" : "integer" },
+                  "scale" : { "type" : "integer" },
+                  "requiredWhen" : { "type" : "string", "description" : "CEL" },
+                  "default" : { "type" : "string", "description" : "CEL, so a text needs its own quotes: \"'draft'\"" },
+                  "computed" : { "type" : "string", "description" : "CEL" }
+                },
+                "required" : [ "name" ],
+                "additionalProperties" : false
+              } },
+              "rules" : { "type" : "array", "items" : {
+                "type" : "object",
+                "properties" : { "expression" : { "type" : "string" }, "message" : { "type" : "string" } },
+                "required" : [ "expression", "message" ],
+                "additionalProperties" : false
+              } }
+            },
+            "required" : [ "name", "fields" ],
+            "additionalProperties" : false
+          } },
+          "lifecycles" : { "type" : "array", "items" : {
+            "type" : "object",
+            "properties" : {
+              "id" : { "type" : "string", "description" : "With hyphens, such as order-status." },
+              "name" : { "type" : "string" },
+              "states" : { "type" : "array", "description" : "The first one is where it starts.", "items" : {
+                "type" : "object",
+                "properties" : { "code" : { "type" : "string" }, "label" : { "type" : "string" }, "phase" : { "enum" : [ "NEW", "ACTIVE", "ON_HOLD", "INACTIVE", "DONE", "CANCELLED", "RETIRED" ] } },
+                "required" : [ "code", "phase" ],
+                "additionalProperties" : false
+              } },
+              "transitions" : { "type" : "array", "items" : {
+                "type" : "object",
+                "properties" : {
+                  "code" : { "type" : "string" }, "label" : { "type" : "string" },
+                  "from" : { "type" : "array", "items" : { "type" : "string" } }, "to" : { "type" : "string" },
+                  "requires" : { "type" : "array", "items" : { "type" : "string" } }, "emits" : { "type" : "string" }
+                },
+                "required" : [ "code", "from", "to" ],
+                "additionalProperties" : false
+              } }
+            },
+            "required" : [ "id", "name", "states", "transitions" ],
+            "additionalProperties" : false
+          } }
+        },
+        "required" : [ "models" ],
+        "additionalProperties" : false
+      },
+      "write" : { "enum" : [ "java", "sql" ], "description" : "Also return this, if there is no problem. SQL is for PostgreSQL." },
+      "package" : { "type" : "string", "description" : "For java. Default: model." }
+    },
+    "required" : [ "design" ],
+    "additionalProperties" : false
+  },
+  "annotations" : { "readOnlyHint" : true, "openWorldHint" : false }
+} ]

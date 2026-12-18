@@ -32,6 +32,10 @@ enum AiTool {
         return Path.of(System.getProperty("user.home"));
     }
 
+    String title() {
+        return name().charAt(0) + name().substring(1).toLowerCase();
+    }
+
     boolean isFound() {
         return Files.isDirectory(home().resolve(directory)) || Files.exists(file());
     }

@@ -33,6 +33,16 @@ final class AuthCommand implements Callable<Integer> {
 
         String secret(String question);
 
+        /** The positions of the chosen ones, or null if this can only ask questions. */
+        default java.util.List<Integer> pick(String title, java.util.List<Picker.Choice> choices) {
+            return null;
+        }
+
+        /** The position of the chosen one, or null if this can only ask questions. */
+        default Integer one(String title, java.util.List<Picker.Choice> choices) {
+            return null;
+        }
+
         static Prompt console() {
             Console console = System.console();
             if (console == null || !console.isTerminal()) {
@@ -48,6 +58,16 @@ final class AuthCommand implements Callable<Integer> {
                 public String secret(String question) {
                     char[] secret = console.readPassword("%s", question);
                     return secret == null ? null : new String(secret);
+                }
+
+                @Override
+                public java.util.List<Integer> pick(String title, java.util.List<Picker.Choice> choices) {
+                    return Picker.pick(title, choices);
+                }
+
+                @Override
+                public Integer one(String title, java.util.List<Picker.Choice> choices) {
+                    return Picker.one(title, choices);
                 }
             };
         }
@@ -77,8 +97,9 @@ final class AuthCommand implements Callable<Integer> {
         String token = answer(prompt.secret("Token (stays hidden" + (old == null ? "" : ", Enter keeps the saved one")
                 + "): "), old == null ? null : old.token());
         String name = check(host, token);
+        var assistants = old == null ? null : old.assistants();
         String oldKey = old == null ? null : old.apiKey();
-        cli.credentials().write(new Credentials(host, token, oldKey));
+        cli.credentials().write(new Credentials(host, token, oldKey, assistants));
         out.println("Signed in" + (name == null ? "" : " as " + name) + ". Saved in " + cli.credentials().file());
 
         out.println("To also manage sites, users and settings, create an API key here: " + host + "/_admin/api");
@@ -86,7 +107,7 @@ final class AuthCommand implements Callable<Integer> {
                 + "): ");
         if (key != null && !key.isBlank()) {
             checkKey(host, key.strip());
-            cli.credentials().write(new Credentials(host, token, key.strip()));
+            cli.credentials().write(new Credentials(host, token, key.strip(), assistants));
             out.println("The API key is saved as well. Only commands that need it use it.");
         }
         return 0;

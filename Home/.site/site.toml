@@ -1,0 +1,7 @@
+# Which site this folder is the copy of.
+wiki = "https://wiki.swaswa.cloud"
+hostname = "wikijs.joshuasalcedo.io"
+title = "WikiJS Java Client"
+
+# Paths that are never synced, with everything below them, such as ["drafts", "internal/talks"].
+ignore = []

@@ -281,6 +281,17 @@ wikijs add install.md --path=guides/install --site=docs.example.com
 
 Commands that change or delete a site always need its name.
 
+For a wiki behind a Cloudflare tunnel, one command sets up a whole site. It asks for the hostname and a Cloudflare token,
+shows what it will do, and then creates the site, leads the hostname through the tunnel of the wiki, and makes a folder
+for the pages:
+
+```bash
+wikijs site init
+```
+
+It starts with a list of the sites you have. Choose one of them to get it as a folder on your computer, or to add a page to it,
+also below a page that is there.
+
 A whole folder, in which `index.md` becomes the page of its folder. Running it again updates the pages:
 
 ```bash
@@ -291,20 +302,143 @@ find . -type f \( -name '*.md' -o -name '*.adoc' -o -name '*.html' \) | while IF
 done
 ```
 
+Each site has a folder in `.wikijs/sites` in your home directory, with its pages in Markdown. This makes the folders and
+the wiki the same, in both directions:
+
+```bash
+wikijs site sync            # once
+wikijs site sync --watch    # goes on until Ctrl+C: syncs when you save a file
+```
+
+Files in `[files]` are uploaded, and links to them in your pages become links to the uploaded ones. `sitemap.json` lists
+which file is which page. A page that was changed on both sides is left as it is until you choose with `--keep=mine` or
+`--keep=wiki`, and nothing is deleted without `--delete`. To keep pages out of the wiki, such as drafts, add their path to
+`ignore` in `.site/site.toml`. Only pages in Markdown and in the main language of the site are synced.
+
+A folder can also be somewhere else, such as in the project it documents. `wikijs site init` asks for it, and all commands find it
+from then on.
+
+`AGENTS.md` in the folder is for you to write how AI tools should behave for this wiki. It is never a page. Together with
+the list of pages, it can become a skill that AI tools use in all your projects:
+
+```bash
+wikijs site skill --install=claude,codex
+```
+
+`wikijs view` opens a site in a window of its own, made with [tao](https://github.com/tauri-apps/tao) and
+[wry](https://github.com/tauri-apps/wry). Sign in there once: it keeps the session, and opens the last page the next
+time. To build it, run `cargo build --release` in `wikijs-view` before `PackageCli.java`.
+
 It also connects AI tools to the wiki, for all your projects:
 
 ```bash
 wikijs mcp install       # finds your AI tools and asks which ones
 wikijs skill install     # the same, with "npx skills", which needs Node.js
+wikijs skill add         # choose more skills from a list: Java, Rust, DDD, iOS, Fluent...
 wikijs agents install    # a section in the AGENTS.md of this directory
 ```
+
+AI tools know all your sites and their folders, in whatever directory you start them. `wikijs site list` shows the same.
 
 They work on the site at the address you signed in with, or on the one you name with `--site`.
 
 To skip the question, name them: `claude`, `codex`, `copilot`, `cursor`, `gemini`, `windsurf` or `antigravity`.
 
-The tools start `wikijs mcp run`, which uses what `wikijs auth` saved, so your token is never in their files. An
+Each tool gets an account of its own on the wiki, such as "Claude (AI)", so that its comments and pages have its name
+and not yours. It may do the same as you, or only read, comment and write pages: you choose. This needs the API key of
+`wikijs auth`; without one, or with `--as-me`, the tool uses your account.
+
+```bash
+wikijs mcp allow            # shows what AI tools can do on this wiki
+wikijs mcp allow delete     # lets them delete and move, if their account may
+wikijs mcp deny delete
+```
+
+The tools start `wikijs mcp run`, which uses what is saved in `~/.wikijs`, so no token is ever in their files. An
 administrator has to turn on the MCP server of the wiki, which needs a personal access token with an `mcp` scope.
+
+Through the same MCP server, AI tools get a graph of the wiki: pages, folders, tags, glossary terms and files, and how they are
+connected. It is a copy in a small database on your computer, one for each account, so that each only sees what it may read.
+You can use it as well:
+
+```bash
+wikijs graph search deploy library        # the passages that fit best
+wikijs graph neighbors engineering        # what a page, tag or term is connected to
+wikijs graph path "Publish a library" "Deployment"
+wikijs graph overview                     # main pages, groups, and pages without links
+```
+
+To design data models, they get the types of schema.org together with the glossary of your wiki, so that a schema uses your words:
+
+```bash
+wikijs schema search customer order              # terms of your glossary, and types of schema.org
+wikijs schema type Order price status            # what a type has
+wikijs schema check shop.yml --write java --package shop --to src/main/java      # or --write sql
+```
+
+The check and the code come from [schema-model](https://github.com/joshuasalcedo-dev/schema-model).
+
+A page can also be part of a file in a project, such as the conventions in `AGENTS.md`. It goes between two comments, and the rest of the
+file stays yours:
+
+```bash
+wikijs repo add conventions AGENTS.md --site=docs.example.com
+wikijs repo sync            # updates all pages in the files of this directory
+wikijs repo sync --check    # for a build: fails if one is not up to date
+```
+
+They can run `wikijs` themselves as well, with their own account: sync the folders of sites, and manage pages, navigation, files,
+themes and site settings. Accounts, rights, logins and security stay with you. So do these, until you allow them:
+
+```bash
+wikijs mcp allow delete        # move and delete single pages
+wikijs mcp allow bulk-delete   # folders, and more than 5 pages in 10 minutes
+wikijs mcp allow sites         # create and delete sites, and change their hostname
+```
+
+There are also agents for the wiki, which do one job each:
+
+| Agent | What it does |
+|---|---|
+| `wiki-discovery` | Finds what is documented, missing, outdated or contradictory |
+| `wiki-discussion` | Posts and answers comments, and never writes articles |
+| `wiki-reference-builder` | Studies a directory, code or PDFs, and makes reference pages of it |
+| `wiki-schema-builder` | Designs data models with your glossary and schema.org |
+| `wiki-srs-builder` | Writes and checks requirements (SRS) |
+| `wiki-repository` | Writes the README and sets up domains from the wiki, and documents the code in the wiki |
+| `wiki-pattern-builder` | Advises on patterns and architecture, and refactors to them |
+| `wiki-code-builder` | Writes code from what the wiki documents |
+| `wiki-ui-builder` | Builds screens and components from it |
+| `wiki-conventions-builder` | Keeps the rules you state while coding, and asks for those that are missing |
+| `wiki-definitions-builder` | Builds the glossary |
+| `wiki-agent-builder` | Creates more agents |
+| `wiki-skill-builder` | Turns pages into skills |
+| `wiki-plugin-builder` | Packs agents and skills as a plugin |
+| `wiki-improver` | Improves skills, agents and tools that made a mistake |
+| `wiki-llmstxt-builder` | Writes the `llms.txt` of a site |
+
+```bash
+wikijs agent install claude codex   # also antigravity, copilot, cursor and gemini
+```
+
+They are the `.yml` files in `.wikijs/agents` in your home directory. Change them or add your own, and run it again. The
+`AGENTS.md` there has rules for all of them. If an agent makes a mistake, teach it:
+
+```bash
+wikijs agent learn wiki-discussion "Answer in the language of the page."   # or "all"
+```
+
+All agents and the skills `wikijs`, `design-patterns`, `schema-model` and `value-object` are also one plugin for Claude Code, where they are called
+`wikijs:wiki-discovery` and so on. Codex gets the skills:
+
+```bash
+wikijs plugin install            # builds it, and adds it to Claude Code and Codex
+wikijs plugin build              # after a change
+wikijs plugin build --to DIR     # to publish it in a repository
+```
+
+For a plugin of your own, add a `.yml` file next to `wikijs.yml` in `.wikijs/plugins`. To change a built-in skill, put your version in
+`.wikijs/skills/NAME`.
 
 Without the program, install the skill with `npx skills add joshuasalcedo-dev/wikijs-client`.
 

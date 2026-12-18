@@ -133,7 +133,7 @@ final class AddCommand implements Callable<Integer> {
     }
 
     /** As normalizeNewPagePath in Wiki.js does, or the page would not be found the next time. */
-    private static String newPath(String path) {
+    static String newPath(String path) {
         return path.strip().replaceAll("(?U)[\\s_-]+", "-").replaceAll("(?<=^|/)-+|-+(?=/|$)", "")
                 .replaceAll("^/+|/+$", "").toLowerCase(Locale.ROOT);
     }
@@ -163,6 +163,11 @@ final class AddCommand implements Callable<Integer> {
                     + refusal.serverMessage() + "\nOpen the page in the editor and save it, or install the Puppeteer"
                     + " extension in the administration area.");
         }
+    }
+
+    /** Of a page in Markdown. */
+    static String heading(String text, String otherwise) {
+        return heading(Format.MARKDOWN, text, otherwise + ".md");
     }
 
     private static String heading(Format format, String text, String fileName) {

@@ -1,0 +1,226 @@
+package io.joshuasalcedo.wikijs.cli;
+
+import io.joshuasalcedo.wikijs.api.GroupsApi;
+import io.joshuasalcedo.wikijs.api.UsersApi;
+import io.joshuasalcedo.wikijs.api.WikiJsApi;
+import io.joshuasalcedo.wikijs.api.model.GroupCore;
+import io.joshuasalcedo.wikijs.api.model.GroupRule;
+import io.joshuasalcedo.wikijs.api.model.User;
+import io.joshuasalcedo.wikijs.api.model.UserCore;
+import io.joshuasalcedo.wikijs.client.WikiJsClient;
+import io.joshuasalcedo.wikijs.client.WikiJsForbiddenException;
+import io.joshuasalcedo.wikijs.client.WikiJsUnauthorizedException;
+import io.joshuasalcedo.wikijs.property.ClientConfiguration;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+
+import java.io.IOException;
+import java.io.PrintStream;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.security.SecureRandom;
+import java.time.Duration;
+import java.util.Base64;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.CompletionException;
+import java.util.stream.Collectors;
+
+/**
+ * Gives an AI tool an account of its own on the wiki, so that comments and pages have its name and not the user's.
+ * Only its token is kept. The password is random, and used once: Wiki.js creates a token only for someone signed in.
+ */
+final class AiAccount {
+
+    /** What the account may do. */
+    enum Rights {
+        /** The groups of the user. */
+        SAME,
+        /** Read, comment and write pages. */
+        WRITE
+    }
+
+    static final String GROUP = "AI assistants";
+    private static final JsonMapper JSON = new JsonMapper();
+    /** The rights of the account decide. These only leave out its own profile. */
+    private static final List<String> SCOPES = List.of("mcp:write", "pages:write", "comments:write", "assets:write",
+            "glossary:write", "navigation:write", "approvals:write", "profile:read");
+
+    private final WikiJsApi api;
+    private final String host;
+    private final AuthCommand.Prompt prompt;
+    private final PrintStream out;
+
+    /** @param client with the API key */
+    AiAccount(WikiJsClient client, String host, AuthCommand.Prompt prompt, PrintStream out) {
+        this.api = new WikiJsApi(client);
+        this.host = host;
+        this.prompt = prompt;
+        this.out = out;
+    }
+
+    /** Whether the wiki still accepts the token. */
+    static boolean works(String host, String token) throws IOException {
+        try (WikiJsClient client = WikiJsClient.create(new ClientConfiguration(host, token))) {
+            new WikiJsApi(client).users().getUsersWhoami(null).join();
+            return true;
+        } catch (CompletionException e) {
+            if (e.getCause() instanceof WikiJsForbiddenException) {
+                return true; // Only not for this.
+            }
+            if (e.getCause() instanceof WikiJsUnauthorizedException) {
+                return false;
+            }
+            throw e;
+        }
+    }
+
+    /**
+     * @param owner  ID of the user, whose own account is never taken
+     * @param rights asked for if null
+     * @return the token of the account
+     */
+    String token(AiTool tool, UUID owner, Rights rights) throws IOException, InterruptedException {
+        UUID site = api.sites().getSitesBySiteIdorHostname("current", null, null).join().id();
+        // First, so that no account is left behind if this cannot work.
+        UUID strategy = api.authentication().getAuthStrategies(site, null, null).join().stream()
+                .filter(item -> item.activeStrategy() != null && item.activeStrategy().strategy() != null
+                        && "local".equals(item.activeStrategy().strategy().key()))
+                .findFirst().orElseThrow(() -> new CliException("This wiki has no sign-in with a password, which an"
+                        + " account for " + tool + " needs")).id();
+        byte[] random = new byte[32];
+        new SecureRandom().nextBytes(random);
+        String password = "Ai1-" + Base64.getUrlEncoder().withoutPadding().encodeToString(random);
+
+        User existing = existing(tool, owner);
+        String email = existing != null ? existing.email() : tool + "@" + domain();
+        if (existing != null) {
+            api.users().putUsersPassword(existing.id(), UsersApi.PutUsersPasswordRequest.builder()
+                    .newPassword(password).mustChangePassword(false).build(), null).join();
+        } else {
+            List<UUID> groups = groups(tool, owner, rights);
+            api.users().postUsers(UsersApi.PostUsersRequest.builder().name(tool.title() + " (AI)").email(email)
+                    .password(password).groups(groups).build(), null).join();
+        }
+        String token = createToken(site, strategy, email, password);
+        out.println(tool + ": " + (existing != null ? "uses the account " : "created the account ") + email);
+        return token;
+    }
+
+    private User existing(AiTool tool, UUID owner) {
+        List<UserCore> found = api.users().getUsers(UsersApi.GetUsersOptions.builder().filter(tool + "@").limit(50L)
+                .build(), null).join().users();
+        for (UserCore user : found == null ? List.<UserCore>of() : found) {
+            if (user.email() == null || !user.email().toLowerCase().startsWith(tool + "@")
+                    || user.id().equals(owner) || Boolean.TRUE.equals(user.isSystem())) {
+                continue;
+            }
+            User account = api.users().getUsersByUserId(user.id(), null).join();
+            out.println("The wiki already has the account \"" + account.name() + "\" (" + account.email()
+                    + "), in these groups: " + names(account));
+            String answer = prompt.line("Use it for " + tool
+                    + "? It keeps its groups, but its password is replaced. [y/N]: ");
+            if (answer != null && answer.strip().matches("(?i)y(es)?")) {
+                return account;
+            }
+        }
+        return null;
+    }
+
+    private static String names(User account) {
+        return account.groups() == null || account.groups().isEmpty() ? "none"
+                : account.groups().stream().map(User.GroupsItem::name).collect(Collectors.joining(", "));
+    }
+
+    private List<UUID> groups(AiTool tool, UUID owner, Rights rights) {
+        User user = api.users().getUsersByUserId(owner, null).join();
+        if (rights == null) {
+            out.println("What may " + tool + " do on the wiki?");
+            out.println("  1. The same as you, as it gets your groups: " + names(user));
+            out.println("  2. Read, comment and write pages, but not delete them");
+            String answer = prompt.line("1 or 2 [1]: ");
+            if (answer == null || !answer.strip().matches("[12]?")) {
+                throw new CliException("Neither 1 nor 2 was chosen, so no account was created");
+            }
+            rights = answer.strip().equals("2") ? Rights.WRITE : Rights.SAME;
+        }
+        return rights == Rights.WRITE ? List.of(writers())
+                : user.groups() == null ? List.of() : user.groups().stream().map(User.GroupsItem::id).toList();
+    }
+
+    /** The group is only set up when it is created, so what an administrator changes in it stays. */
+    private UUID writers() {
+        for (GroupCore group : api.groups().getGroups(null).join()) {
+            if (GROUP.equalsIgnoreCase(group.name())) {
+                return group.id();
+            }
+        }
+        UUID id = api.groups().postGroups(GroupsApi.PostGroupsRequest.builder().name(GROUP).build(), null).join().id();
+        GroupRule rule = new GroupRule(UUID.randomUUID().toString(), "Read, discuss and write",
+                List.of("read:pages", "read:source", "read:history", "read:assets", "read:comments", "write:comments",
+                        "write:pages", "write:tags", "read:glossary", "manage:glossary"),
+                GroupRule.Match.START, GroupRule.Mode.ALLOW, "", List.of(), List.of(), List.of());
+        api.groups().putGroupsByGroupId(id, GroupsApi.PutGroupsByGroupIdRequest.builder()
+                .permissions(List.of("use:mcp")).rules(List.of(rule)).build(), null).join();
+        out.println("Created the group \"" + GROUP + "\"");
+        return id;
+    }
+
+    /** An address that nobody receives mail at, if the wiki has no domain. */
+    private String domain() {
+        String name = URI.create(host).getHost();
+        return name.matches("(?i)([a-z0-9-]+\\.)+[a-z][a-z0-9-]*") ? name : "wiki.invalid";
+    }
+
+    private String createToken(UUID site, UUID strategy, String email, String password)
+            throws IOException, InterruptedException {
+        // Wiki.js refuses the offer of HTTP/2 that Java makes otherwise.
+        try (HttpClient client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofSeconds(10)).build()) {
+            HttpResponse<String> login = send(client, "PUT", "/sites/" + site + "/auth/login", "",
+                    Map.of("strategyId", strategy, "username", email, "password", password));
+            String cookie = login.headers().allValues("set-cookie").stream().map(value -> value.split(";")[0])
+                    .collect(Collectors.joining("; "));
+            String next = read(login).path("nextAction").asString("");
+            if (cookie.isEmpty() || !next.isEmpty() && !next.equals("redirect")) {
+                throw new CliException("The wiki wants more than a password from " + email + " (" + next
+                        + "), so it has no token yet");
+            }
+            String token = read(send(client, "POST", "/users/profile/tokens", cookie,
+                    Map.of("name", "wikijs mcp", "expiration", "1y", "scopes", SCOPES))).path("token").asString("");
+            if (token.isEmpty()) {
+                throw new CliException("The wiki created no token for " + email);
+            }
+            send(client, "POST", "/sites/" + site + "/auth/logout", cookie, Map.of());
+            return token;
+        }
+    }
+
+    private HttpResponse<String> send(HttpClient client, String method, String path, String cookie, Object body)
+            throws IOException, InterruptedException {
+        HttpRequest.Builder request = HttpRequest.newBuilder(URI.create(host + "/_api" + path))
+                .timeout(Duration.ofSeconds(30)).header("Content-Type", "application/json")
+                .method(method, HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(body)));
+        if (!cookie.isEmpty()) {
+            request.header("Cookie", cookie);
+        }
+        HttpResponse<String> response = client.send(request.build(), HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() >= 300 && !path.endsWith("/logout")) {
+            throw new CliException("The wiki refused to sign the account in, or to give it a token: "
+                    + read(response).path("message").asString("HTTP " + response.statusCode()));
+        }
+        return response;
+    }
+
+    private static JsonNode read(HttpResponse<String> response) {
+        try {
+            return JSON.readTree(response.body());
+        } catch (JacksonException e) {
+            return JSON.createObjectNode();
+        }
+    }
+}

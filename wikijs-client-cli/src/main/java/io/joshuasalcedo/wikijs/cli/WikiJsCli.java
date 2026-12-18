@@ -70,13 +70,21 @@ public final class WikiJsCli implements Runnable {
         WikiJsCli cli = new WikiJsCli(environment, credentials, prompt);
         CommandLine commandLine = new CommandLine(cli);
         commandLine.addSubcommand(new AuthCommand(cli, out));
+        commandLine.addSubcommand(new SiteCommand(cli, out, environment));
+        commandLine.addSubcommand(new ViewCommand(cli, out));
         commandLine.addSubcommand(new AddCommand(cli, out));
         commandLine.addSubcommand(new McpCommand(cli, out));
-        commandLine.addSubcommand(new SkillCommand(out));
+        commandLine.addSubcommand(new SkillCommand(cli, out));
+        commandLine.addSubcommand(new AgentCommand(cli, out));
+        commandLine.addSubcommand(new PluginCommand(cli, out));
+        commandLine.addSubcommand(new GraphCommand(cli, out));
+        commandLine.addSubcommand(new SchemaCommand(cli, out));
+        commandLine.addSubcommand(new RepoCommand(cli, out));
         commandLine.addSubcommand(new AgentsCommand(cli, out));
         new ApiCommands(cli, out).addTo(commandLine);
         // A value such as @page.md is read by the commands themselves.
         commandLine.setExpandAtFiles(false);
+        commandLine.setCaseInsensitiveEnumValuesAllowed(true);
         // Picocli takes a pipe for a terminal since Java 22, and would put color codes in files.
         boolean colors = System.console() != null && System.console().isTerminal()
                 && !environment.containsKey("NO_COLOR");
@@ -146,6 +154,17 @@ public final class WikiJsCli implements Runnable {
         return new Credentials(address, token.strip());
     }
 
+    /** The account of an AI tool. Never the one of the user instead, or its name would be on what the AI writes. */
+    Credentials login(AiTool tool) {
+        Credentials saved = credentials.read();
+        String token = saved == null ? null : saved.assistants().get(tool.toString());
+        if (token == null || !saved.host().equalsIgnoreCase(host())) {
+            throw new CliException("There is no account for " + tool + " on " + host() + ". Run \"wikijs mcp install "
+                    + tool + "\"");
+        }
+        return new Credentials(saved.host(), token);
+    }
+
     boolean hasSite() {
         return site != null;
     }
@@ -170,6 +189,10 @@ public final class WikiJsCli implements Runnable {
 
     /** For what Wiki.js refuses to a personal access token. Null if the token is not the saved one. */
     WikiJsClient administrationClient() {
+        String key = environment.get("WIKIJS_API_KEY");
+        if (key != null && !key.isBlank()) {
+            return WikiJsClient.create(new ClientConfiguration(host(), key.strip()));
+        }
         String token = environment.get("WIKIJS_PAT");
         if (token != null && !token.isBlank()) {
             return null;

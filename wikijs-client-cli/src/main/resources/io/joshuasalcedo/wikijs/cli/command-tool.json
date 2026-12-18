@@ -1,0 +1,19 @@
+{
+  "name" : "wikijs_command",
+  "title" : "Run a wikijs command",
+  "description" : "Runs the wikijs program on the computer of the user, with your own account. Run these yourself when they are needed, instead of telling the user to. Examples: [\"site\",\"sync\"] makes the folders in .wikijs/sites and their sites the same: run it before you read or change files there, and again afterwards. [\"site\",\"sync\",\"--dry-run\"] only shows what would happen. [\"site\",\"init\",\"--yes\",\"--hostname=docs.example.com\",\"--title=Docs\"] adds a site and its folder: only if the user asked for that site. [\"agent\",\"list\"] and [\"agent\",\"install\",\"claude\",\"codex\"] for agents. [\"agent\",\"learn\",\"NAME\",\"lesson\"] saves what to do better: only after the user agreed to the sentence. [\"add\",\"C:/work/guide.md\",\"--help\"] explains how to make pages from files. Reading anything else: [\"sites\",\"get\"], [\"tree\",\"get-graph\"]. [\"--help\"] lists all commands, and --help after a command explains it. Use complete paths for files. You may manage the wiki with it: pages, navigation, comments, glossary, files, folders, site settings, themes and upkeep. If this server has an own tool for something, use that. Creating or deleting a site, changing its hostname, and deleting in bulk only work after the user allowed them. Accounts, groups, logins, keys, security and permissions of AI tools are always for the user.",
+  "inputSchema" : {
+    "type" : "object",
+    "properties" : {
+      "arguments" : {
+        "type" : "array",
+        "items" : { "type" : "string" },
+        "minItems" : 1,
+        "description" : "What comes after \"wikijs\", each word or value on its own. There is no shell, so do not quote."
+      }
+    },
+    "required" : [ "arguments" ],
+    "additionalProperties" : false
+  },
+  "annotations" : { "readOnlyHint" : false, "destructiveHint" : true, "openWorldHint" : true }
+}

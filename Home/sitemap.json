@@ -1,0 +1,105 @@
+{
+  "site" : "https://wikijs.joshuasalcedo.io",
+  "pages" : {
+    "home" : {
+      "file" : "index/index.md",
+      "url" : "/",
+      "title" : "WikiJS Java Client",
+      "id" : "99780904-9abb-4bbc-ab46-8d9bb83c9f07",
+      "updatedAt" : "2026-12-18T18:22:52.560Z",
+      "heading" : "WikiJS Java Client",
+      "hash" : "8f0bf6bdc4ff0419b92b6cc32da930c07a755b72c355fbdf2102d27adeac5b68"
+    },
+    "ai" : {
+      "file" : "ai/index.md",
+      "url" : "/ai",
+      "title" : "AI tools",
+      "id" : "42256c51-559b-433b-9622-f14f6babcaf0",
+      "updatedAt" : "2026-12-18T18:15:18.857Z",
+      "heading" : "AI tools",
+      "hash" : "a48a2836a84890d67212fee32e884d61677b1a747aaa993844775541a6b3c224"
+    },
+    "ai/agents" : {
+      "file" : "ai/agents/index.md",
+      "url" : "/ai/agents",
+      "title" : "Agents, skills and plugins",
+      "id" : "79015727-eabd-4e2a-8af0-e6c19a841790",
+      "updatedAt" : "2026-12-18T18:22:51.536Z",
+      "heading" : "Agents, skills and plugins",
+      "hash" : "b32ba1e985ec205445a19a46b1332a60abc465dfbc8dbde4b84dbd4959722d7c"
+    },
+    "ai/schemas" : {
+      "file" : "ai/schemas/index.md",
+      "url" : "/ai/schemas",
+      "title" : "Schemas",
+      "id" : "fd1db326-c7fc-4e42-b11e-14cc4590b145",
+      "updatedAt" : "2026-12-18T18:15:20.024Z",
+      "heading" : "Schemas",
+      "hash" : "65344feebbd6e7a4edb485be657471b7cafda1f476680de41f4e129c2bf17181"
+    },
+    "command-line" : {
+      "file" : "command-line/index.md",
+      "url" : "/command-line",
+      "title" : "Command line",
+      "id" : "2cc9de72-d8f6-441e-b71a-aa7ecb92612b",
+      "updatedAt" : "2026-12-18T18:15:20.373Z",
+      "heading" : "Command line",
+      "hash" : "1034afe91bc17f4519224b35c7e8db1414a9dfa962e2f0227b2714a8237b76a8"
+    },
+    "command-line/graph" : {
+      "file" : "command-line/graph/index.md",
+      "url" : "/command-line/graph",
+      "title" : "Search and graph",
+      "id" : "756cc23c-9555-46d6-96c0-669ac5235434",
+      "updatedAt" : "2026-12-18T18:15:20.755Z",
+      "heading" : "Search and graph",
+      "hash" : "8953097b59a0f3b7c39013c2fbe1bcd799731f21d24d5cf67b34dc5808edfefd"
+    },
+    "command-line/sites" : {
+      "file" : "command-line/sites/index.md",
+      "url" : "/command-line/sites",
+      "title" : "Sites as folders",
+      "id" : "c10b47ed-65d1-44a1-a6de-a525170a9fb3",
+      "updatedAt" : "2026-12-18T18:15:21.352Z",
+      "heading" : "Sites as folders",
+      "hash" : "2362b7448149a2f9b58e10ecca4d342b8462fb5ecf14bbdde2ed5886c31a2045"
+    },
+    "conventions" : {
+      "file" : "conventions/index.md",
+      "url" : "/conventions",
+      "title" : "Conventions",
+      "id" : "78a068e7-38f9-4215-94d5-733c40612b6c",
+      "updatedAt" : "2026-12-18T18:15:21.753Z",
+      "heading" : "Conventions",
+      "hash" : "fdbaaa6925d5a87d85ae321be9fd80522ff9aacae716348f398c0d28d7f6b5ec"
+    },
+    "java" : {
+      "file" : "java/index.md",
+      "url" : "/java",
+      "title" : "Java library",
+      "id" : "96ce4332-fc22-45ab-9752-ef1248fde278",
+      "updatedAt" : "2026-12-18T18:15:22.434Z",
+      "heading" : "Java library",
+      "hash" : "2d30870f207f50d835e7fa00cd5001f9715c04d9d1a7a40c117766b4a0fa97e4"
+    },
+    "java/spring-boot" : {
+      "file" : "java/spring-boot/index.md",
+      "url" : "/java/spring-boot",
+      "title" : "Spring Boot",
+      "id" : "9ed9c6d3-0a0d-4082-a682-9bc3ed987aff",
+      "updatedAt" : "2026-12-18T18:15:22.805Z",
+      "heading" : "Spring Boot",
+      "hash" : "5f6f518eaa186d725900daf5913bae33791a9d2b101040507fa0fdf6a1a1a09a"
+    },
+    "ai/repository" : {
+      "file" : "ai/repository/index.md",
+      "url" : "/ai/repository",
+      "title" : "Repositories",
+      "id" : "a79accba-5ce1-453e-9735-b833464c63db",
+      "updatedAt" : "2026-12-18T18:22:52.116Z",
+      "heading" : "Repositories",
+      "hash" : "ff47ed979f352269183c97a7009e118a7e83cbaad9fe8f7de16a06e05e17a294"
+    }
+  },
+  "files" : { }
+}

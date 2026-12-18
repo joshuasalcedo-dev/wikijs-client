@@ -1,0 +1,49 @@
+[ {
+  "name" : "graph_search",
+  "title" : "Search passages",
+  "description" : "Fast search in a local copy of the wiki that is at most a minute old. Returns the passages that fit best, with their page and heading, so a short question can often be answered from them directly. Open the page with get_page before you change it, or if the passage is cut off. If it finds nothing, try other words, or search_pages.",
+  "inputSchema" : {
+    "type" : "object",
+    "properties" : {
+      "query" : { "type" : "string", "description" : "The words to look for. A few distinctive ones work best." },
+      "limit" : { "type" : "integer", "minimum" : 1, "maximum" : 30, "default" : 8 }
+    },
+    "required" : [ "query" ],
+    "additionalProperties" : false
+  },
+  "annotations" : { "readOnlyHint" : true, "openWorldHint" : false }
+}, {
+  "name" : "graph_neighbors",
+  "title" : "What is around a page, tag or term",
+  "description" : "What a node of the wiki is connected to, the closest first: pages that link to it or that it links to, its tags, the glossary terms it mentions, its folder and files. Use it to find everything on a topic, or what a change would affect. For a page, it also lists its sections.",
+  "inputSchema" : {
+    "type" : "object",
+    "properties" : {
+      "node" : { "type" : "string", "description" : "A page by path, url or title, or a tag, glossary term or folder by name. To be exact: page:PATH, tag:NAME, term:NAME, folder:PATH." },
+      "depth" : { "type" : "integer", "minimum" : 1, "maximum" : 3, "default" : 1, "description" : "How many steps away." }
+    },
+    "required" : [ "node" ],
+    "additionalProperties" : false
+  },
+  "annotations" : { "readOnlyHint" : true, "openWorldHint" : false }
+}, {
+  "name" : "graph_path",
+  "title" : "How two things are connected",
+  "description" : "The closest connection between two pages, tags or glossary terms, step by step. Links count as closer than a shared term, tag or folder. Use it for questions such as how one system depends on another.",
+  "inputSchema" : {
+    "type" : "object",
+    "properties" : {
+      "from" : { "type" : "string", "description" : "As node in graph_neighbors." },
+      "to" : { "type" : "string", "description" : "As node in graph_neighbors." }
+    },
+    "required" : [ "from", "to" ],
+    "additionalProperties" : false
+  },
+  "annotations" : { "readOnlyHint" : true, "openWorldHint" : false }
+}, {
+  "name" : "graph_overview",
+  "title" : "Overview of the wiki",
+  "description" : "The structure of the whole wiki at a glance: how much there is, the pages with the most links, groups of pages that belong together, and pages without any link. Use it first to get to know the wiki, or to find what should be connected.",
+  "inputSchema" : { "type" : "object", "properties" : { }, "additionalProperties" : false },
+  "annotations" : { "readOnlyHint" : true, "openWorldHint" : false }
+} ]

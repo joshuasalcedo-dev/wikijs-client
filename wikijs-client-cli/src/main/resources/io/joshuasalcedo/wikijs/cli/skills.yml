@@ -1,0 +1,43 @@
+# What "wikijs skill add" offers. Each one was read before it was added: only text, unless it says otherwise.
+- name: wikijs
+  source: joshuasalcedo-dev/wikijs-client
+  about: How to work with your wiki
+- name: design-patterns
+  source: joshuasalcedo-dev/wikijs-client
+  about: Which pattern or architecture fits, or none (Java)
+- name: schema-model
+  source: joshuasalcedo-dev/wikijs-client
+  about: Models, rules and lifecycles as data, with schema-model (Java)
+- name: value-object
+  source: joshuasalcedo-dev/wikijs-client
+  about: Email, Money, Iban and others, with value-object (Java)
+- name: java-springboot
+  source: github/awesome-copilot
+  about: Spring Boot 3 and 4 (GitHub)
+- name: java-junit
+  source: github/awesome-copilot
+  about: Java tests with JUnit, AssertJ and Mockito (GitHub)
+- name: domain-driven-design
+  source: wondelai/skills
+  about: Bounded contexts, aggregates, domain events
+- name: rust-best-practices
+  source: apollographql/skills
+  about: Idiomatic Rust (Apollo GraphQL)
+- name: frontend-design
+  source: anthropics/skills
+  about: Design that does not look like a template (Anthropic)
+- name: vercel-react-best-practices
+  source: vercel-labs/agent-skills
+  about: Fast React and Next.js (Vercel)
+- name: ios-design-guidelines
+  source: ehmo/platform-design-skills
+  about: Apple's design rules for iPhone apps
+- name: swiftui-liquid-glass
+  source: Dimillian/Skills
+  about: Apple's Liquid Glass look, iOS 26 and later
+- name: fluent2-design-system
+  source: fefogarcia/approved-skills
+  about: Microsoft's Fluent 2 for React (small project)
+- name: visualize
+  source: Aaryan1524/Visualize
+  about: Interactive explanations. Runs scripts, needs Node.js 24 and Chrome
