@@ -1,0 +1,60 @@
+// Generated from openapi.json by scripts/GenerateApi.java. Do not edit.
+package io.joshuasalcedo.wikijs.api.model;
+
+import com.fasterxml.jackson.annotation.JsonValue;
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.UUID;
+
+/// @param action What happened to the page. `moved` is a change of path or title.
+/// @param changedFields Which page fields the change touched, named as the page stores them. Empty for a creation or a deletion, where the whole page is the change.
+/// @param reason Why the change was made, in the author's words. Empty when the site does not ask for a reason — see the `reasonForChange` site feature — or asked and was not answered.
+/// @param via `mcp` for a version an AI assistant wrote through the MCP server, on behalf of its `author`; null for a change made any other way. Always recorded; whether the interface marks it is the `showAiBadge` flag on the site payload.
+/// @param versionDate RFC 3339 Date Time
+/// @param path Where the page was at the time, which is not necessarily where it is now.
+/// @param author Who made the change. Null id and empty name once that account is deleted.
+public record PageHistoryEntry(
+        UUID id,
+        Action action,
+        List<String> changedFields,
+        String reason,
+        String via,
+        OffsetDateTime versionDate,
+        String path,
+        String title,
+        Author author
+) {
+
+    /// What happened to the page. `moved` is a change of path or title.
+    public enum Action {
+        CREATED("created"),
+        UPDATED("updated"),
+        MOVED("moved"),
+        DELETED("deleted"),
+        RESTORED("restored");
+
+        private final String value;
+
+        Action(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String value() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return value;
+        }
+    }
+
+    /// Who made the change. Null id and empty name once that account is deleted.
+    public record Author(
+            UUID id,
+            String name,
+            String email
+    ) {
+    }
+}
