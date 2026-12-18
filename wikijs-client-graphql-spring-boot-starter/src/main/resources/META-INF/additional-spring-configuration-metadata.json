@@ -1,0 +1,16 @@
+{
+  "properties": [
+    {
+      "name": "wikijs.graphql.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to add the wiki to the GraphQL schema of the application.",
+      "defaultValue": true
+    },
+    {
+      "name": "wikijs.graphql.mutations",
+      "type": "java.lang.Boolean",
+      "description": "Whether the schema also has the methods that change the wiki.",
+      "defaultValue": true
+    }
+  ]
+}

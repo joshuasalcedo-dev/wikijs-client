@@ -1,0 +1,326 @@
+apiKeys.getApiKeys	List all API keys	
+apiKeys.postApiKeys	Create a new API key	body.name,body.expiration,body.groups
+apiKeys.postApiKeysRevoke	Revoke an API key	keyId
+analytics.getAnalytics	Get the analytics configuration of a site	siteId
+analytics.putAnalytics	Update the analytics configuration of a site	siteId
+approvals.getApprovalsRules	List the approval rules of a site	siteId
+approvals.postApprovalsRules	Create an approval rule	siteId,body.path,body.name,body.match
+approvals.putApprovalsRulesByRuleId	Update an approval rule	siteId,ruleId
+approvals.deleteApprovalsRulesByRuleId	Delete an approval rule	siteId,ruleId
+approvals.getApprovalsSubmissions	List the edit suggestions waiting for the caller to review	siteId
+approvals.getApprovalsSubmissionsBySubmissionId	Get an edit suggestion, with both sides of the diff	siteId,submissionId
+approvals.postApprovalsSubmissionsApprove	Approve an edit suggestion and write it to the page	siteId,submissionId
+approvals.postApprovalsSubmissionsReject	Decline an edit suggestion	siteId,submissionId
+approvals.getPagesSubmissions	Edit suggestions waiting on a page, for that page's reviewers	siteId,pageId
+approvals.getPagesSuggestionsSelf	Whether the caller may suggest edits to a page, and what they already suggested	siteId,pageId
+approvals.putPagesSuggestionsSelf	Submit an edit suggestion for a page	siteId,pageId,body.content
+assets.getAssetsByAssetId	Get a single asset	siteId,assetId
+assets.patchAssetsByAssetId	Rename an asset or move it to another folder	siteId,assetId
+assets.deleteAssetsByAssetId	Delete an asset	siteId,assetId
+assets.getAssetsContent	Download an asset	siteId,assetId
+assets.getAssetsEditing	Check whether an image can be edited	siteId,assetId
+assets.postAssetsEdit	Edit an image	siteId,assetId,body.operations,body.mode
+assets.postAssetsResize	Resize an image	siteId,assetId,body.width,body.height,body.mode
+assets.postAssets	Upload an asset	fileName,siteId
+auditLog.getAudit	List audit log entries	
+auditLog.getAuditExport	Download the audit log as JSONL	
+auditLog.getAuditActions	List every action the wiki records, by area	
+auditLog.getAuditConfig	Get the audit log retention settings	
+auditLog.putAuditConfig	Set how long audit log entries are kept	body.retentionDays
+authentication.getAuthStrategies	List all site authentication strategies	siteId
+authentication.putAuthLogin	Login	siteId,body.strategyId
+authentication.putAuthChangePassword	Change Password From Login	siteId,body.strategyId,body.continuationToken,body.newPassword
+authentication.postAuthRegister	Register a new account	siteId,body.strategyId,body.name,body.email,body.password
+authentication.postAuthVerifyEmail	Confirm an email address	siteId,body.token
+authentication.postAuthForgotPassword	Request a password reset link	siteId,body.strategyId,body.email
+authentication.postAuthResetPassword	Set a new password from a reset link	siteId,body.token,body.newPassword
+authentication.putAuthTfa	Submit a 2FA Security Code From Login	siteId,body.strategyId,body.continuationToken,body.securityCode
+authentication.postAuthPasskeyChallenge	Get the options for logging in with a passkey	siteId
+authentication.putAuthPasskeyLogin	Login With a Passkey	siteId,body.authResponse
+authentication.getAuthAuthorize	Start a login at an identity provider	strategyId
+authentication.getAuthCallback	Finish a login at an identity provider	strategyId
+authentication.postAuthCallback	Finish a login at an identity provider that answers with a form POST	strategyId
+authentication.getAuthMetadata	Service provider metadata for a strategy	strategyId
+authentication.postAuthLogout	Logout	siteId
+authentication.getAuthenticationConfig	Get the instance-wide authentication settings	
+authentication.putAuthenticationConfig	Update the instance-wide authentication settings	
+authentication.getAuthenticationModules	List the authentication modules available on this server	
+authentication.getAuthenticationStrategies	List the configured authentication strategies	
+authentication.postAuthenticationStrategies	Configure a new authentication strategy	body.module
+authentication.getAuthenticationStrategiesByStrategyId	Get a single configured authentication strategy	strategyId
+authentication.putAuthenticationStrategiesByStrategyId	Update an authentication strategy	strategyId
+authentication.deleteAuthenticationStrategiesByStrategyId	Delete an authentication strategy	strategyId
+blocks.getBlocks	List the blocks available to a site	siteId
+blocks.putBlocks	Enable, disable and configure site blocks	siteId,body.states
+blocks.postBlocksImport	Import a packaged block	siteId
+blocks.deleteBlocksByBlockId	Delete a custom block	siteId,blockId
+comments.getComments	Get the comments configuration of a site	siteId
+comments.putComments	Update the comments configuration of a site	siteId
+comments.getPagesComments	List the comments of a page	siteId,pageId
+comments.postPagesComments	Post a comment on a page	siteId,pageId,body.content
+comments.getUsersComments	List the comments a user has written	siteId,userId
+comments.putCommentsByCommentId	Edit a comment	siteId,commentId,body.content
+comments.deleteCommentsByCommentId	Delete a comment	siteId,commentId
+comments.putAnnotationsByAnnotationId	Edit the note of an annotation	siteId,annotationId,body.note
+comments.deleteAnnotationsByAnnotationId	Delete an annotation	siteId,annotationId
+comments.putAnnotationsResolved	Resolve or reopen an annotation	siteId,annotationId,body.resolved
+comments.getCommentsMentions	Find users to mention in a comment	siteId
+glossary.getGlossaryAccess	What the caller may do with the glossary	siteId
+glossary.getGlossary	List the glossary terms of a locale	locale,siteId
+glossary.postGlossary	Create a glossary term	siteId,body.locale,body.term
+glossary.getGlossaryCategories	List the glossary categories of a locale	locale,siteId
+glossary.getGlossaryAutolink	List the glossary terms linked in page text	locale,siteId
+glossary.getGlossaryLookup	Find a glossary term by name	locale,name,siteId
+glossary.getGlossaryByTermId	Get a glossary term	siteId,termId
+glossary.putGlossaryByTermId	Update a glossary term	siteId,termId,body.term,body.expectedUpdatedAt
+glossary.deleteGlossaryByTermId	Delete a glossary term	siteId,termId
+groups.getFeedbackBoards	List every feedback board	
+groups.getGroups	List all groups	
+groups.postGroups	Create a new group	body.name
+groups.getGroupsLookup	Find groups by name, for a picker	
+groups.getGroupsByGroupId	Get a single group	groupId
+groups.putGroupsByGroupId	Update a group	groupId
+groups.deleteGroupsByGroupId	Delete a group	groupId
+groups.getGroupsUsers	List the users assigned to a group	groupId
+groups.postGroupsUsersByUserId	Assign a user to a group	groupId,userId
+groups.deleteGroupsUsersByUserId	Unassign a user from a group	groupId,userId
+icons.getIconsSets	List the icon sets added to this wiki	
+icons.postIconsSets	Add an icon set	body.prefix
+icons.putIconsSetsByPrefix	Enable or disable an icon set	prefix,body.isEnabled
+icons.deleteIconsSetsByPrefix	Delete an icon set	prefix
+icons.getIconsAvailableSets	List the icon sets offered by the Iconify API	
+icons.postIconsSetsRefresh	Refresh the metadata of every added icon set	
+icons.getIconsSearch	Search icons across the enabled icon sets	query
+icons.getIconsSetsIcons	List every icon name in an enabled set	prefix
+icons.postIconsMaterialize	Store icons so this instance can serve them	body.icons
+icons.getIconsCache	Report what this instance holds and has cached	
+icons.deleteIconsCache	Purge the icon cache of this instance	
+import_.postImportPreflight	Check a backup package before importing it	body.manifest,body.siteId
+import_.postImportSessions	Open an import session	body.source,body.sites,body.includes
+import_.getImportSessionsBySessionId	Read an import session	sessionId
+import_.postImportSessionsBlobsByDigest	Upload one of a package’s blobs	sessionId,digest
+import_.postImportSessionsUploads	Upload a file the sender has not hashed	sessionId
+import_.postImportMatchUsers	Find the accounts that match a source's authors	body.emails
+import_.postImportSessionsStreamsByStream	Write a batch of instance-wide records	sessionId,stream,body.records
+import_.postImportSessionsSitesStreamsByStream	Write a batch of records belonging to one site	sessionId,siteId,stream,body.records
+import_.postImportSessionsFinish	Close an import session	sessionId
+import_.postImportSessionsAbandon	Close an import session that failed	sessionId
+import_.postImportHedgedoc	Import a HedgeDoc instance as live notes	body.connectionString,body.siteId
+liveNotes.getNotesAccess	What the caller may do with live notes	siteId
+liveNotes.getNotesResolve	Find a live note by any name it answers to	ref,siteId
+liveNotes.getNotes	List my live notes	siteId
+liveNotes.postNotes	Create a live note	siteId
+liveNotes.getNotesByKey	Get a live note	siteId,key
+liveNotes.deleteNotesByKey	Delete a live note	siteId,key
+liveNotes.getNotesRevisions	List the revisions of a live note	siteId,key
+liveNotes.getNotesRevisionsByRevisionId	Get a revision of a live note	siteId,key,revisionId
+liveNotes.postNotesImages	Add an image to a live note	siteId,key
+liveNotes.putNotesAccess	Change who may read and write a live note	siteId,key,body.access
+liveNotes.getNotesReview	List live notes for spam review	siteId
+liveNotes.getNotesReviewByNoteId	Get a live note’s content for spam review	siteId,noteId
+liveNotes.postNotesReviewPurge	Delete live notes marked as spam	siteId,body.noteIds
+locales.getLocales	List all locales	
+locales.postLocalesFetch	Fetch the latest locales from the Wiki.js repository	
+locales.postLocalesInstall	Download the strings of an available locale	code
+locales.postLocalesUpload	Install a locale from an uploaded strings file	fileName
+locales.putLocalesAliases	Set what a locale is called and addressed as	code
+locales.deleteLocalesByCode	Delete an installed locale	code
+locales.getLocalesStrings	Get locale strings	code
+mail.getMailConfig	Get mail configuration	
+mail.putMailConfig	Update mail configuration	
+mail.postMailTest	Send a test email	body.recipient
+navigation.getNavigation	List the navigation menus of a site	siteId
+navigation.deleteNavigationByNavId	Delete a navigation menu	siteId,navId
+navigation.getNavigationByNavId	Get a navigation menu	siteId,navId
+navigation.putNavigationByNavId	Replace the items of a navigation menu	siteId,navId,body.items
+navigation.getNavigationParent	Get the parent of a navigation menu	siteId,navId
+navigation.getNavigationPath	Get the navigation at a path with no page	path,locale,siteId
+navigation.getNavigationTargets	List the menus a menu item may open	locale,siteId
+navigation.getNavigationPagesInherited	Get the menu a page inherits	siteId,pageId
+navigation.putNavigationPagesByPageId	Set how a page resolves its navigation	siteId,pageId,body.mode
+notifications.getNotifications	List the caller's notifications	siteId
+notifications.getNotificationsSummary	Count the caller's unread notifications	siteId
+notifications.putNotificationsRead	Mark notifications read	siteId
+notifications.deleteNotificationsByNotificationId	Dismiss a notification	siteId,notificationId
+notifications.getUsersProfileNotifications	Get the logged in user's notification preferences	
+notifications.putUsersProfileNotifications	Update the logged in user's notification preferences	body.preferences
+notifications.postNotificationsUnsubscribe	Unsubscribe from notification email	
+notifications.getNotificationsUnsubscribe	Open an unsubscribe link	
+notifications.getNotificationsUnsubscribeInfo	Describe an unsubscribe link	
+notifications.getSystemNotifications	Get the notification settings and delivery status	
+notifications.putSystemNotifications	Update the notification settings	
+oauth.getOauthAuthorize	Describe an OAuth sign-in request	
+oauth.postOauthAuthorize	Approve or deny an OAuth sign-in request	body.request,body.approve
+pages.getBlogsPosts	List a blog's posts	path,siteId
+pages.getFeedbackIdeas	List a feedback board's ideas	path,siteId
+pages.postFeedbackIdeas	Submit an idea to a feedback board	siteId,body.path,body.title,body.content,body.render
+pages.getFeedbackSimilar	Find ideas like the one about to be submitted	path,title,siteId
+pages.getFeedbackIdeasByPageId	Get an idea to edit it	siteId,pageId
+pages.patchFeedbackIdeasByPageId	Edit an idea through the submission form	siteId,pageId
+pages.deleteFeedbackIdeasByPageId	Withdraw an idea you submitted	siteId,pageId
+pages.putFeedbackIdeasStatus	Change an idea's status	siteId,pageId,body.status
+pages.getPagesRecent	List the most recently edited pages	
+pages.getPagesNewest	List the newest pages	
+pages.getPages	List all pages	siteId
+pages.postPages	Create a page	siteId,body.path,body.editor,body.title,body.content
+pages.getPagesSearch	Search pages	siteId
+pages.getPagesSuggest	Suggest pages while a query is typed	query,locale,siteId
+pages.getPagesTemplates	List the templates a new page can be started from	siteId
+pages.getPagesSuggestPath	Suggest pages by the start of their path	locale,siteId
+pages.getPagesInclude	Get a page for inclusion	path,siteId
+pages.getPagesLocaleRelations	Get the translation set a page belongs to	path,siteId
+pages.getPagesByPageIdOrHash	Get a single page	siteId,pageIdOrHash
+pages.postPagesUnlock	Unlock a password-protected page	siteId,pageIdOrHash,body.password
+pages.patchPagesByPageId	Update a page	siteId,pageId
+pages.deletePagesByPageId	Delete a page	siteId,pageId
+pages.putPagesEditor	Change which editor a page is written with	siteId,pageId,body.editor
+pages.putPagesPath	Move a page to another path	siteId,pageId,body.path
+pages.postPagesRender	Queue a page to be rendered again from its source	siteId,pageId
+pages.putPagesEditLock	Lock a page against edits, or unlock it	siteId,pageId,body.isEditLocked
+pages.getPagesDeleted	List deleted pages	locale,siteId
+pages.postPagesRestore	Restore a deleted page	siteId,pageId,body.versionId
+pages.getPagesHistory	Get a page's version history	siteId,pageId
+pages.getPagesHistoryByVersionId	Get a single version of a page	siteId,pageId,versionId
+pages.getVersionsByVersionId	Get a page version by its ID alone	siteId,versionId
+pages.getPagesAliasByAlias	Resolve a page alias to its path	siteId,alias
+pages.getPagesIdByPageId	Resolve a page id to its path	siteId,pageId
+pages.getPagesBacklinks	List the pages linking to a page	siteId,pageId
+pages.getPagesLinks	List the links written on a page	siteId,pageId
+pages.getPagesBrokenLinks	List the broken links on the pages the caller may edit	siteId
+pages.postPagesUserPermissions	Get page user permissions	siteId,body.path
+pages.putPagesLifecycleRules	Set a page's lifecycle rules	siteId,pageId,body.rules
+pages.putPagesReviewed	Mark a page as reviewed	siteId,pageId
+pages.putPagesOwnership	Set a page's owners	siteId,pageId,body.mode
+pages.putPagesRating	Rate a page	siteId,pageId,body.value
+pages.deletePagesRating	Withdraw a rating	siteId,pageId
+pages.getSitesBySiteIdTags	List the tags in use on a site	siteId
+pages.getTags	List the tags in use across every site	
+pages.putPagesWatch	Watch a page	siteId,pageId
+pages.deletePagesWatch	Stop watching a page	siteId,pageId
+pages.getWatching	List the pages the caller is watching	siteId
+personalAccessTokens.getUsersProfileTokens	List the logged in user's personal access tokens	
+personalAccessTokens.postUsersProfileTokens	Create a personal access token	body.name,body.expiration,body.scopes
+personalAccessTokens.deleteUsersProfileTokensByTokenId	Delete a personal access token	tokenId
+personalAccessTokens.getUsersTokens	List a user's personal access tokens	userId
+personalAccessTokens.deleteUsersTokensByTokenId	Delete a user's personal access token	userId,tokenId
+scheduler.getSchedulerSchedule	List the cron schedule	
+scheduler.postSchedulerScheduleRun	Run a scheduled task now	scheduleId
+scheduler.getSchedulerUpcoming	List the pending job queue	
+scheduler.deleteSchedulerUpcomingByJobId	Cancel a pending job	jobId
+scheduler.getSchedulerJobs	List job execution history	
+scheduler.postSchedulerJobsRetry	Run a past job again	jobId
+sites.getMcp	Get a site's MCP settings	siteId
+sites.putMcp	Update a site's MCP settings	siteId,body.guidelinesPath
+sites.getSites	List all sites	
+sites.postSites	Create a new site	body.hostname,body.title
+sites.getSitesBySiteIdorHostname	Get site info	siteIdorHostname
+sites.putSitesBySiteId	Update a site	siteId
+sites.deleteSitesBySiteId	Delete a site	siteId
+sites.putTheme	Update a site's theme	siteId
+sites.postDefaultsTocDepthApply	Apply a ToC depth to every page of a site	siteId,body.min,body.max
+sites.putImagesByKind	Replace one of a site's images	siteId,kind
+sites.deleteImagesByKind	Remove one of a site's images	siteId,kind
+storage.getStorage	Get the storage configuration of a site	siteId
+storage.putStorage	Update the storage configuration of a site	siteId
+storage.getStorageStatus	Get the health of a site's storage targets	siteId
+storage.postStorageTargetsActionsByAction	Run an action on a storage target	siteId,targetId,action
+system.getBootstrap	Everything the app needs to start	
+system.getSystemMcp	Get the MCP server configuration	
+system.putSystemMcp	Update the MCP server configuration	
+system.getSystemMcpStatus	Get what the MCP server depends on	
+system.getSystemMcpContributions	List what AI assistants have written lately	
+system.getSystemMcpClients	List the OAuth clients that have registered	
+system.deleteSystemMcpClientsByClientId	Delete an OAuth client	clientId
+system.getSystemInfo	System Info	
+system.getSystemFlags	System Flags	
+system.putSystemFlags	Update the system flags	
+system.getSystemSecurity	Get the security configuration	
+system.putSystemSecurity	Update the security configuration	
+system.postSystemSecurityCspPreview	Preview the Content-Security-Policy each site would send	body.csp,body.framing
+system.getSystemSecurityCspReports	List what browsers reported the Content-Security-Policy blocking	
+system.deleteSystemSecurityCspReports	Forget every Content-Security-Policy violation report	
+system.getSystemSearch	Get the search configuration	
+system.putSystemSearch	Update the search configuration	
+system.postSystemSearchRebuild	Rebuild the search index	
+system.getSystemExtensions	List optional extensions	
+system.postSystemExtensionsInstall	Install or reinstall an extension	extensionKey
+system.getSystemApi	Get the API state	
+system.putSystemApi	Turn the API on or off	body.isEnabled
+system.getSystemMetrics	Get the metrics endpoint configuration	
+system.putSystemMetrics	Update the metrics endpoint configuration	
+system.getSystemScim	Get the SCIM provisioning configuration	
+system.putSystemScim	Update the SCIM provisioning configuration	
+system.getSystemScimStatus	Get the SCIM provisioning status	
+system.getSystemMetricsPreview	Preview the metrics exposition	
+system.getSystemInstances	List System Instances	
+system.postSystemWebsocketsDisconnect	Close every websocket connection, on every instance	
+system.postSystemCacheFlush	Flush the caches, on every instance	
+system.getSystemCertificates	When the API key signing certificates were generated	
+system.postSystemCertificates	Replace the API key signing certificates	
+system.postSystemApiKeysPurge	Delete every revoked API key	
+system.postSystemUnboundUsersPurge	Delete every user nothing is bound to	
+system.postSystemSessionsInvalidate	Rotate the session secret and end every session	
+system.postSystemHistoryPurge	Purge page history older than a timeframe	body.olderThan
+system.postSystemSampleContentPurge	Delete every page tagged `test` on a site	body.siteId
+system.postSystemSampleContentIcons	Store the icons the sample content uses	body.icons
+system.postSystemSampleContentComments	Write the sample discussion onto a page	body.siteId,body.pageId,body.authors,body.threads
+system.postSystemEmptyFoldersPurge	Delete every folder with no page or asset in it	
+system.postSystemPageRatingsRebuild	Recount the ratings cached on every page	
+system.getSystemPageProblems	Scan pages for problems, one batch at a time	
+system.getSystemPageProblemsChecks	List the checks the page problem scan runs	
+system.postSystemPageRenders	Start re-rendering every page from its source	
+system.postSystemPageRendersSources	Fetch the sources of a batch of pages to re-render	body.ids
+system.putSystemPageRendersByPageId	Store a page render produced by the browser	pageId,body.render,body.contentHash
+system.postSystemContentFixes	Start checking and fixing the content of a site	body.siteId,body.fixes
+system.postSystemContentFixesPreview	Work out what the fixes would change in a batch of pages	body.siteId,body.ids,body.fixes
+system.putSystemContentFixesByPageId	Apply the fixes to a page and save it	pageId,body.siteId,body.runId,body.fixes,body.contentHash
+system.postSystemPageLinksRebuild	Rebuild the page link index	
+system.postSystemCheckForUpdate	Check for Updates	
+tree.getTree	Browse the tree	siteId
+tree.getTreeGraph	Get the page graph	siteId
+tree.getTreeBrowse	Browse the tree as a reader	siteId
+tree.getTreePages	List pages as a reader	siteId
+tree.getTreeFoldersByFolderId	Get a single folder	siteId,folderId
+tree.patchTreeFoldersByFolderId	Rename a folder	siteId,folderId,body.pathName,body.title
+tree.deleteTreeFoldersByFolderId	Delete a folder	siteId,folderId
+tree.postTreeFolders	Create a folder	siteId,body.pathName,body.title
+tree.putTreeFoldersPath	Move a folder to another parent	siteId,folderId,body.folderPath
+tree.postTreeFoldersDuplicate	Duplicate a folder	siteId,folderId,body.pathName,body.title
+tree.putTreeFoldersColor	Set a folder's colour	siteId,folderId,body.hue
+users.getUsers	List all users	
+users.postUsers	Create a new user	body.name,body.email,body.password
+users.getUsersLookup	Find users by name, for a picker	
+users.getUsersRecentLogins	List the most recent logins	
+users.getUsersNewest	List the newest users	
+users.getUsersWhoami	Get currently logged in user info	
+users.getUsersProfile	Get the logged in user's own profile	
+users.putUsersProfile	Update the logged in user's own profile	
+users.putUsersProfileAvatar	Replace the logged in user's own avatar	
+users.deleteUsersProfileAvatar	Remove the logged in user's own avatar	
+users.getUsersProfileGroups	Get the groups the logged in user belongs to	
+users.getUsersProfileEditorSettingsByEditor	Get the logged in user's settings for one editor	editor
+users.putUsersProfileEditorSettingsByEditor	Update the logged in user's settings for one editor	editor
+users.getUsersProfileAuth	Get the logged in user's authentication methods	
+users.putUsersProfilePassword	Change the logged in user's own password	body.strategyId,body.currentPassword,body.newPassword
+users.putUsersProfilePasswordLogin	Turn password login on or off for the logged in user's own account	body.strategyId,body.isEnabled
+users.postUsersProfileTfa	Start setting up 2FA on the logged in user's account	body.strategyId
+users.putUsersProfileTfa	Activate the 2FA secret the logged in user just set up	body.strategyId,body.continuationToken,body.securityCode
+users.deleteUsersProfileTfaByStrategyId	Turn 2FA off on the logged in user's account	strategyId
+users.postUsersProfilePasskeysChallenge	Get the options for registering a new passkey	
+users.postUsersProfilePasskeys	Register the passkey an authenticator just created	body.name,body.registrationResponse
+users.deleteUsersProfilePasskeysByPasskeyId	Remove one of the logged in user’s passkeys	passkeyId
+users.getUsersDefaults	Get the defaults applied to new users	
+users.putUsersDefaults	Update the defaults applied to new users	
+users.getUsersByUserIdProfile	Get a user public profile	userId
+users.getUsersByUserId	Get user info	userId
+users.putUsersByUserId	Update a user	userId
+users.deleteUsersByUserId	Delete a user	userId
+users.putUsersPassword	Set a user's password	userId,body.newPassword
+users.deleteUsersTfa	Reset a user's 2FA	userId
+users.postUsersSendWelcomeEmail	Send a welcome email to a user	userId
+webhooks.getHooks	List all webhooks	
+webhooks.postHooks	Create a new webhook	body.name,body.events,body.url
+webhooks.getHooksEvents	List the events a webhook can subscribe to	
+webhooks.getHooksByHookId	Get a single webhook	hookId
+webhooks.putHooksByHookId	Update a webhook	hookId
+webhooks.deleteHooksByHookId	Delete a webhook	hookId

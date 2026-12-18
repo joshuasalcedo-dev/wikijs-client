@@ -26,6 +26,8 @@ class GenerateApi {
 
     private static final Path SPEC = Path.of("scripts/openapi.json");
     private static final Path OUTPUT = Path.of("wikijs-client/src/main/java/io/joshuasalcedo/wikijs/api");
+    private static final Path OPERATIONS = Path.of(
+            "wikijs-client/src/main/resources/io/joshuasalcedo/wikijs/api/operations.tsv");
     private static final String PACKAGE = "io.joshuasalcedo.wikijs.api";
     private static final String MARKER = "// Generated from openapi.json by scripts/GenerateApi.java. Do not edit.";
 
@@ -57,6 +59,8 @@ class GenerateApi {
     private final Set<String> reservedTypeNames = new HashSet<>(IMPORTS.keySet());
     private final Set<String> requestRefs = new HashSet<>();
     private final Map<Path, String> files = new LinkedHashMap<>();
+    /** What the command line client and GraphQL cannot see in the classes: summary and required parameters. */
+    private final StringBuilder operationTable = new StringBuilder();
 
     private GenerateApi(Json spec) {
         this.spec = spec;
@@ -125,6 +129,8 @@ class GenerateApi {
             Files.createDirectories(file.getKey().getParent());
             Files.writeString(file.getKey(), file.getValue());
         }
+        Files.createDirectories(OPERATIONS.getParent());
+        Files.writeString(OPERATIONS, operationTable);
     }
 
     // ---- Operations ----
@@ -184,6 +190,7 @@ class GenerateApi {
                 throw new IllegalStateException("Duplicate method " + name + " for " + operation.path());
             }
             methods.append(method(name, operation, types));
+            describe(componentName(camel(tag)) + "." + name, operation.node());
         }
         return """
                 public final class %1$s {
@@ -195,6 +202,21 @@ class GenerateApi {
                     }
                 %2$s%3$s}
                 """.formatted(apiClass(tag), methods, indent(String.join("", types.definitions)));
+    }
+
+    private void describe(String method, Json node) {
+        List<String> required = new ArrayList<>();
+        for (Json parameter : node.path("parameters")) {
+            if (parameter.path("required").asBoolean(false)) {
+                required.add(identifier(text(parameter.path("name")), new HashSet<>()));
+            }
+        }
+        for (Json content : node.path("requestBody").path("content")) {
+            flatten(content.path("schema")).path("required").forEach(name ->
+                    required.add("body." + componentName(text(name))));
+        }
+        operationTable.append(method).append('\t').append(oneLine(node.path("summary"))).append('\t')
+                .append(required.stream().distinct().collect(Collectors.joining(","))).append('\n');
     }
 
     private String method(String name, Operation operation, Scope types) {
@@ -493,12 +515,16 @@ class GenerateApi {
         return isEnum(schema) ? defineEnum(name, schema) : defineRecord(name, schema, scope);
     }
 
-    private static String defineEnum(String name, Json schema) {
+    private static List<String> enumConstants(Json schema) {
         List<String> values = list(schema.path("enum")).stream().filter(Json::isString).map(GenerateApi::text).toList();
         List<String> constants = values.stream().map(value -> constant(value, false)).toList();
-        if (new HashSet<>(constants).size() < constants.size()) {
-            constants = values.stream().map(value -> constant(value, true)).toList();
-        }
+        return new HashSet<>(constants).size() == constants.size() ? constants
+                : values.stream().map(value -> constant(value, true)).toList();
+    }
+
+    private static String defineEnum(String name, Json schema) {
+        List<String> values = list(schema.path("enum")).stream().filter(Json::isString).map(GenerateApi::text).toList();
+        List<String> constants = enumConstants(schema);
         List<String> lines = new ArrayList<>();
         for (int i = 0; i < values.size(); i++) {
             lines.add(constants.get(i) + "(" + literal(values.get(i)) + ")");

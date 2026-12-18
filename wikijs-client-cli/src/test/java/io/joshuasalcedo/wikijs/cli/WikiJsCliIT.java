@@ -1,0 +1,100 @@
+package io.joshuasalcedo.wikijs.cli;
+
+import io.joshuasalcedo.spring.wikijs.test.WikiJsContainer;
+import io.joshuasalcedo.wikijs.client.PageHash;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+/** With a real Wiki.js. */
+class WikiJsCliIT {
+
+    @TempDir
+    private Path directory;
+
+    @Test
+    void writesFindsAndDeletesAPage() throws Exception {
+        try (WikiJsContainer container = new WikiJsContainer()) {
+            container.start();
+            Path content = Files.writeString(directory.resolve("page.md"), "# Größe");
+
+            String id = run(container, "pages", "post", "--path=guides/cli", "--title=CLI", "--editor=markdown",
+                    "--locale=en", "--content=@" + content).at("/page/id").asString();
+            assertThat(run(container, "pages", "get-by-page-id-or-hash", "--page-id-or-hash", id, "--with-content")
+                    .path("content").asString()).isEqualTo("# Größe");
+            assertThat(run(container, "pages", "get-search", "--path=guides").path("totalHits").asInt()).isEqualTo(1);
+            run(container, "pages", "delete-by-page-id", "--page-id", id);
+            assertThat(run(container, "pages", "get-search", "--path=guides").path("totalHits").asInt()).isZero();
+        }
+    }
+
+    @Test
+    void addsPagesFromFiles() throws Exception {
+        try (WikiJsContainer container = new WikiJsContainer()) {
+            container.start();
+            Path markdown = Files.writeString(directory.resolve("a.md"), "```\n# no\n```\n# Größe\n\nSome **bold** text");
+            Path asciidoc = Files.writeString(directory.resolve("b.adoc"), "= Guide\n\nSome *bold* text");
+            Path html = Files.writeString(directory.resolve("c.html"), "<html><head><title>A &amp; B</title></head>"
+                    + "<body><p>Some <strong>bold</strong> text</p></body></html>");
+
+            assertThat(text(container, "add", markdown.toString(), "--path=/files/a", "--tags=x,y")).startsWith("Created files/a");
+            for (String start : List.of("Created", "Updated")) {
+                assertThat(text(container, "add", markdown.toString(), "--path=/Other Files/_My  page - 1"))
+                        .startsWith(start + " other-files/my-page-1 ");
+            }
+            assertThat(text(container, "add", asciidoc.toString(), "--path=files/b")).startsWith("Created files/b");
+            assertThat(text(container, "add", html.toString(), "--path=files/c")).startsWith("Created files/c");
+            assertThat(page(container, "files/a").path("title").asString()).isEqualTo("Größe");
+            assertThat(page(container, "files/b").path("title").asString()).isEqualTo("Guide");
+            assertThat(page(container, "files/c").path("title").asString()).isEqualTo("A & B");
+            for (String path : List.of("files/a", "files/b", "files/c")) {
+                assertThat(rendered(container, path, "bold")).as(path).contains("<strong>bold</strong>");
+            }
+
+            Files.writeString(markdown, "# Other\n\nNow *changed*");
+            assertThat(text(container, "add", markdown.toString(), "--path=files/a")).startsWith("Updated files/a");
+            assertThat(rendered(container, "files/a", "changed")).contains("<em>changed</em>");
+            assertThat(page(container, "files/a").path("title").asString()).isEqualTo("Größe");
+            assertThat(run(container, "pages", "get-search", "--path=files").path("totalHits").asInt()).isEqualTo(3);
+        }
+    }
+
+    private static JsonNode page(WikiJsContainer container, String path) {
+        return run(container, "pages", "get-by-page-id-or-hash", "--page-id-or-hash", PageHash.of(path));
+    }
+
+    /** The wiki renders one page after another, in a browser of its own. */
+    private static String rendered(WikiJsContainer container, String path, String expected) throws Exception {
+        String html = "";
+        for (int i = 0; i < 60 && !html.contains(expected); i++) {
+            Thread.sleep(i == 0 ? 0 : 500);
+            html = page(container, path).path("render").asString("");
+        }
+        return html;
+    }
+
+    private static JsonNode run(WikiJsContainer container, String... arguments) {
+        String text = text(container, arguments);
+        return new JsonMapper().readTree(text.isBlank() ? "null" : text);
+    }
+
+    private static String text(WikiJsContainer container, String... arguments) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        int status = WikiJsCli.commandLine(Map.of("WIKIJS_HOST", container.wiki().url(),
+                "WIKIJS_PAT", container.wiki().userToken()), new PrintStream(out, true, StandardCharsets.UTF_8))
+                .execute(arguments);
+        assertThat(status).isZero();
+        return out.toString(StandardCharsets.UTF_8);
+    }
+}

@@ -19,7 +19,6 @@
 
     <properties>
         <testcontainers.version>2.0.5</testcontainers.version>
-        <maven-failsafe-plugin.version>3.5.4</maven-failsafe-plugin.version>
     </properties>
 
     <dependencies>
@@ -60,29 +59,5 @@
         </dependency>
 
     </dependencies>
-
-    <profiles>
-        <!-- Needs Docker: mvn -Pintegration verify -->
-        <profile>
-            <id>integration</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-failsafe-plugin</artifactId>
-                        <version>${maven-failsafe-plugin.version}</version>
-                        <executions>
-                            <execution>
-                                <goals>
-                                    <goal>integration-test</goal>
-                                    <goal>verify</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
 
 </project>

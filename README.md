@@ -12,7 +12,7 @@ the OpenAPI spec of Wiki.js 3.10.1. It does not work with Wiki.js 2, which has a
 All modules have the version of Wiki.js whose API they are generated from. A fix in between adds a fourth number, such as
 `3.10.1.1`.
 
-| Version | Wiki.js | Spring Boot (starter) | Java |
+| Version | Wiki.js | Spring Boot (starters) | Java |
 |---|---|---|---|
 | 3.10.1 | 3.10.1 | 4.2.0 | 25 |
 
@@ -58,6 +58,8 @@ Some endpoints accept neither, only a signed-in browser: live notes, and your ow
 
 For a second wiki, `WikiJsClient.create(...)` makes a client that is independent of the singleton.
 
+Wiki.js finds a page by its ID or the hash of its path: `getPagesByPageIdOrHash(siteId, PageHash.of("guides/install"), null, null)`.
+
 A page created or changed without `render` has no visible content until `pages().postPagesRender(...)` is called.
 
 ### Errors
@@ -97,6 +99,11 @@ try {
 answers 401 to every token until you turn it on in the administration area.
 
 `client.send(...)` is the raw alternative: it returns the response whatever its status.
+
+### Threads
+
+No thread waits for the wiki. Answers are decoded, and handlers and the steps after a future run, on virtual threads, so
+they may block. Only the few network threads of Netty are platform threads.
 
 ### Every response in one place
 
@@ -140,6 +147,56 @@ wikijs:
 Then inject `WikiJsApi`. Every `ResponseHandler` bean is registered with the publisher; a `ResponseHandler<Page>` only
 receives pages. `wikijs.enabled=false` turns the client off.
 
+### GraphQL
+
+This starter adds all 326 methods to the GraphQL schema of your application. The schema is made from the typed Java
+classes when the application starts: every record is a type, methods that read are queries, and all others are mutations.
+
+<!-- dependency: wikijs-client-graphql-spring-boot-starter -->
+```xml
+<dependency>
+    <groupId>io.joshuasalcedo</groupId>
+    <artifactId>wikijs-client-graphql-spring-boot-starter</artifactId>
+    <version>3.10.1-SNAPSHOT</version>
+</dependency>
+```
+<!-- /dependency -->
+
+It needs a web starter such as `spring-boot-starter-webmvc` to answer over HTTP, and the same properties as above. With
+`spring.threads.virtual.enabled=true`, your own controllers run on virtual threads too.
+
+```graphql
+{
+  wiki {
+    page(path: "guides/install") { title content comments { comments { authorName content } } }
+    search(options: {query: "docker", limit: 5}) { totalHits results { title path } }
+  }
+}
+```
+
+`wiki` is the site at `wikijs.host`. Every method is also there under its own name, such as `getSystemInfo` as
+`wikiGetSystemInfo`:
+
+```graphql
+mutation {
+  wikiPostPages(siteId: "...", body: {path: "guides/new", title: "New", editor: "markdown", content: "Hello", locale: "en"}) {
+    page { id }
+  }
+}
+```
+
+> **Everyone who can reach `/graphql` can do what your token can, such as delete pages.** Protect the endpoint, for
+> example with Spring Security, and give the token only the scopes you need.
+
+| Property | Default | |
+|---|---|---|
+| `wikijs.graphql.mutations` | `true` | `false` leaves out everything that changes the wiki |
+| `wikijs.graphql.enabled` | `true` | `false` leaves out the wiki |
+
+Reading something that does not exist gives null. Files are sent as `{contentType, base64}`. Add fields to the types with
+`extend type WikiPage` in your own schema, and print the whole schema at `/graphql/schema` with
+`spring.graphql.schema.printer.enabled=true`.
+
 ### Tests
 
 `wikijs-client-spring-boot-starter-test` runs your tests against a real Wiki.js in a container. It needs Docker:
@@ -169,9 +226,49 @@ Without Spring, `TestWiki.prepare(...)` in `wikijs-client-test` turns on the API
 
 The tests of this project that need Docker only run with `mvn -Pintegration verify`.
 
+## Command line
+
+`mvn package` writes one file to run, `wikijs-client-cli/target/wikijs-client-cli-<version>-all.jar`. It has a command
+for every method, made from the API classes when it starts:
+
+```bash
+alias wikijs='java -jar /path/to/wikijs-client-cli-<version>-all.jar'
+export WIKIJS_HOST=https://wiki.example.com WIKIJS_PAT=...
+
+wikijs add install.md --path guides/install     # or .adoc, .html
+wikijs pages --help
+wikijs pages get-search --query docker --limit 5
+wikijs assets post --file photo.png --file-name photo.png
+```
+
+`add` makes a page of a file, or updates the page at that path. The title is the first heading. Wiki.js needs its
+Puppeteer extension to show Markdown and AsciiDoc that did not come from its editor, and `add` tells you if it is missing.
+
+Answers are JSON. `--site-id` is the site at `WIKIJS_HOST` if you leave it out, except for commands that change or delete
+a site. `--body` takes the whole input as JSON, for fields without an option.
+
+A whole folder, in which `index.md` becomes the page of its folder. Running it again updates the pages:
+
+```bash
+cd docs
+find . -type f \( -name '*.md' -o -name '*.adoc' -o -name '*.html' \) | while IFS= read -r file; do
+  path="${file#./}"; path="${path%.*}"; path="${path%/index}"
+  wikijs add "$file" --path "$path" < /dev/null
+done
+```
+
+It also connects AI tools to the wiki. Other content of the files stays, and your token is never written to them:
+
+```bash
+wikijs mcp install claude-code     # or cursor, vs-code, gemini, codex, windsurf
+wikijs skill install claude-code   # or codex; --user for all projects
+wikijs agents install              # a section in AGENTS.md
+```
+
 ## Regenerate the API
 
-The classes in `io.joshuasalcedo.wikijs.api` are generated, so do not edit them. The script needs only a JDK, and Docker
+The classes in `io.joshuasalcedo.wikijs.api` are generated, so do not edit them. The commands and the GraphQL schema
+are made from them and follow on their own. The script needs only a JDK, and Docker
 if you give it a version:
 
 ```bash
