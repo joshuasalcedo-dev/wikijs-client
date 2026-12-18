@@ -7,6 +7,7 @@ import org.junit.jupiter.api.io.TempDir;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
@@ -97,6 +98,43 @@ class WikiJsCliIT {
                 }
             }
         }
+    }
+
+    @Test
+    void connectsAnAiToolWithTheSavedLogin() throws Exception {
+        try (WikiJsContainer container = new WikiJsContainer()) {
+            container.start();
+            var store = new Credentials.Store(directory.resolve("credentials.json"));
+            store.write(new Credentials(container.wiki().url(), container.wiki().userToken()));
+            assertThat(mcp(store).at("/error/message").asString()).contains("not enabled");
+
+            Map<String, String> admin = Map.of("WIKIJS_HOST", container.wiki().url(),
+                    "WIKIJS_PAT", container.wiki().apiKey());
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            WikiJsCli.commandLine(admin, new PrintStream(out, true, StandardCharsets.UTF_8), null, null)
+                    .execute("system", "get-mcp");
+            Path body = Files.write(directory.resolve("mcp.json"), out.toByteArray());
+            assertThat(WikiJsCli.commandLine(admin, System.out, null, null)
+                    .execute("system", "put-mcp", "--body=@" + body, "--is-enabled=true")).isZero();
+
+            assertThat(mcp(store).at("/result/tools").size()).isPositive();
+        }
+    }
+
+    private static JsonNode mcp(Credentials.Store store) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        var in = System.in;
+        try {
+            System.setIn(new ByteArrayInputStream("{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/list\"}\n"
+                    .getBytes(StandardCharsets.UTF_8)));
+            assertThat(WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store, null)
+                    .execute("mcp", "run")).isZero();
+        } finally {
+            System.setIn(in);
+        }
+        JsonNode answer = new JsonMapper().readTree(out.toString(StandardCharsets.UTF_8));
+        assertThat(answer.path("id").asInt()).isEqualTo(7);
+        return answer;
     }
 
     private static JsonNode page(WikiJsContainer container, String path) {

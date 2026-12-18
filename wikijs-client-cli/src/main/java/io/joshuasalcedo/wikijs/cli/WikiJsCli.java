@@ -65,7 +65,7 @@ public final class WikiJsCli implements Runnable {
         commandLine.addSubcommand(new AuthCommand(cli, out));
         commandLine.addSubcommand(new AddCommand(cli, out));
         commandLine.addSubcommand(new McpCommand(cli, out));
-        commandLine.addSubcommand(new SkillCommand(cli, out));
+        commandLine.addSubcommand(new SkillCommand(out));
         commandLine.addSubcommand(new AgentsCommand(cli, out));
         new ApiCommands(cli, out).addTo(commandLine);
         // A value such as @page.md is read by the commands themselves.
@@ -115,7 +115,13 @@ public final class WikiJsCli implements Runnable {
         return address.contains("://") ? address : "https://" + address;
     }
 
-    WikiJsClient client() {
+    /** Only what was given as an option, or null. */
+    String hostOption() {
+        return host;
+    }
+
+    /** From the environment, or else what "wikijs auth" saved. */
+    Credentials login() {
         String address = host();
         String token = environment.get("WIKIJS_PAT");
         if (token == null || token.isBlank()) {
@@ -130,7 +136,12 @@ public final class WikiJsCli implements Runnable {
             }
             token = saved.token();
         }
-        return WikiJsClient.create(new ClientConfiguration(address, token));
+        return new Credentials(address, token.strip());
+    }
+
+    WikiJsClient client() {
+        Credentials login = login();
+        return WikiJsClient.create(new ClientConfiguration(login.host(), login.token()));
     }
 
     @Override

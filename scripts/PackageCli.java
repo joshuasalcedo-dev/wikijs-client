@@ -57,6 +57,12 @@ final class PackageCli {
         if (status != 0) {
             throw new IllegalStateException("jpackage failed");
         }
+        if (windows) {
+            // jpackage makes files read-only, and "mvn clean" cannot delete those on Windows.
+            try (var files = Files.walk(dist)) {
+                files.forEach(file -> file.toFile().setWritable(true));
+            }
+        }
 
         // The names have no version, so that the links in the README always lead to the latest release.
         String processor = System.getProperty("os.arch").equals("aarch64") ? "arm64" : "x64";

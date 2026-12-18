@@ -2,66 +2,68 @@ package io.joshuasalcedo.wikijs.cli;
 
 import io.joshuasalcedo.wikijs.client.McpSetup;
 import picocli.CommandLine.Command;
-import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
 
 import java.io.IOException;
 import java.io.PrintStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 @Command(name = "skill", mixinStandardHelpOptions = true,
         description = "Teach AI tools how to work with the wiki. Install the MCP server as well.")
 final class SkillCommand {
 
-    enum Tool {
-        CLAUDE_CODE(".claude"), CODEX(".agents");
+    /** The directory skills/wikijs of this repository on GitHub. */
+    private static final String SOURCE = "joshuasalcedo-dev/wikijs-client";
 
-        private final String directory;
-
-        Tool(String directory) {
-            this.directory = directory;
-        }
-
-        @Override
-        public String toString() {
-            return name().toLowerCase().replace('_', '-');
-        }
-    }
-
-    private final WikiJsCli cli;
     private final PrintStream out;
 
-    SkillCommand(WikiJsCli cli, PrintStream out) {
-        this.cli = cli;
+    SkillCommand(PrintStream out) {
         this.out = out;
     }
 
     @Command(name = "show", mixinStandardHelpOptions = true, description = "Print the SKILL.md.")
     void show() {
-        out.print(new McpSetup(cli.host() + "/_mcp").skill());
+        out.print(new McpSetup("").skill());
     }
 
-    @Command(name = "install", mixinStandardHelpOptions = true, description = "Write the SKILL.md.")
-    void install(
-            @Parameters(paramLabel = "TOOL", description = "${COMPLETION-CANDIDATES}") Tool tool,
-            @Option(names = "--user", description = "For all projects, in the home directory, instead of this one.")
-            boolean user,
-            @Option(names = "--force", description = "Replace a SKILL.md that is different.") boolean force)
-            throws IOException {
-        Path target = Path.of(user ? System.getProperty("user.home") : "")
-                .resolve(tool.directory).resolve("skills/wikijs/SKILL.md").toAbsolutePath();
-        String skill = new McpSetup(cli.host() + "/_mcp").skill();
-        if (Files.exists(target)) {
-            if (Files.readString(target).replace("\r\n", "\n").equals(skill)) {
-                out.println("Already installed in " + target);
-                return;
-            }
-            if (!force) {
-                throw new CliException(target + " is different. Use --force to replace it");
-            }
+    @Command(name = "install", mixinStandardHelpOptions = true,
+            description = "Install the skill for all your projects, with \"npx skills\". It needs Node.js.",
+            footer = {"", "Without a TOOL, it finds the tools on this computer and lets you choose."})
+    void install(@Parameters(paramLabel = "TOOL", arity = "0..*",
+            description = "Such as claude, codex, cursor, gemini, copilot, windsurf, or any other name that"
+                    + " \"npx skills\" knows.") List<String> tools) throws InterruptedException {
+        List<String> command = command(tools == null ? List.of() : tools);
+        List<String> started = new ArrayList<>(command);
+        if (System.getProperty("os.name").startsWith("Windows")) {
+            started.addAll(0, List.of("cmd.exe", "/c")); // There, npx is a script.
         }
-        TextFiles.write(target, skill);
-        out.println("Installed in " + target);
+        int status;
+        try {
+            status = new ProcessBuilder(started).inheritIO().start().waitFor();
+        } catch (IOException e) {
+            status = -1;
+        }
+        if (status != 0) {
+            throw new CliException("The skill was not installed. This needs Node.js (https://nodejs.org), and runs:\n  "
+                    + String.join(" ", command));
+        }
+    }
+
+    static List<String> command(List<String> tools) {
+        List<String> command = new ArrayList<>(
+                List.of("npx", "-y", "skills", "add", SOURCE, "--skill", "wikijs", "-g"));
+        if (!tools.isEmpty()) {
+            command.add("-a");
+            for (String name : tools) {
+                if (!name.matches("[A-Za-z0-9][A-Za-z0-9-]*")) { // Also keeps it safe for cmd.exe.
+                    throw new CliException("Not the name of a tool: " + name);
+                }
+                AiTool tool = AiTool.find(name);
+                command.add(tool == null ? name : tool.skillsName);
+            }
+            command.add("-y");
+        }
+        return command;
     }
 }

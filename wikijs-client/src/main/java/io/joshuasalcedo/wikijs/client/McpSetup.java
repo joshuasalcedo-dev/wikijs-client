@@ -152,6 +152,9 @@ public record McpSetup(String url) {
 
                 # Working with the wiki
 
+                If the `wiki` MCP server is not connected, the user can connect it with the `wikijs` program from
+                https://github.com/joshuasalcedo-dev/wikijs-client: `wikijs auth`, then `wikijs mcp install`.
+
                 """ + INSTRUCTIONS;
     }
 

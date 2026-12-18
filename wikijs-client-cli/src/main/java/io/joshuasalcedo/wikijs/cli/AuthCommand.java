@@ -36,8 +36,7 @@ final class AuthCommand implements Callable<Integer> {
         static Prompt console() {
             Console console = System.console();
             if (console == null || !console.isTerminal()) {
-                throw new CliException("\"wikijs auth\" asks questions, so it needs a terminal. Elsewhere, set"
-                        + " WIKIJS_HOST and WIKIJS_PAT");
+                throw new CliException("This command asks questions, so it needs a terminal");
             }
             return new Prompt() {
                 @Override

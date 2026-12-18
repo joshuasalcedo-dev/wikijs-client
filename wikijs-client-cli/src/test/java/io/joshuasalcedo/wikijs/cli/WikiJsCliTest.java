@@ -1,12 +1,14 @@
 package io.joshuasalcedo.wikijs.cli;
 
 import com.sun.net.httpserver.HttpServer;
+import io.joshuasalcedo.wikijs.client.McpSetup;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import picocli.CommandLine;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.io.PrintWriter;
@@ -141,7 +143,7 @@ class WikiJsCliTest {
                 commands++;
             }
         }
-        assertThat(commands).isEqualTo(326 + 6); // And show and install of mcp, skill and agents.
+        assertThat(commands).isEqualTo(326 + 7); // And show and install of mcp, skill and agents, and mcp run.
     }
 
     @Test
@@ -182,30 +184,83 @@ class WikiJsCliTest {
         assertThat(err.toString()).contains("Not for you").doesNotContain("\tat ");
     }
 
-    @Test
-    void installsTheMcpServerNextToOthers() throws Exception {
-        Path file = Files.writeString(directory.resolve("mcp.json"),
-                "{\"other\":1,\"mcpServers\":{\"mine\":{\"url\":\"x\"}}}");
-        assertThat(run("mcp", "install", "claude-code", "--file", file.toString())).isZero();
-        String installed = Files.readString(file);
-        assertThat(installed).contains("\"mine\"", "\"other\"", "/_mcp", "${WIKIJS_PAT}").doesNotContain("secret");
+    /** With the temporary directory as the home directory, so that the real one is never changed. */
+    private int runAtHome(AuthCommand.Prompt prompt, String... arguments) {
+        String home = System.setProperty("user.home", directory.toString());
+        try {
+            return runWith(prompt, arguments);
+        } finally {
+            System.setProperty("user.home", home);
+        }
+    }
 
-        assertThat(run("mcp", "install", "claude-code", "--file", file.toString())).isZero();
-        assertThat(file).hasContent(installed);
-        assertThat(run("--host=https://other.example.com", "mcp", "install", "claude-code", "--file",
-                file.toString())).isEqualTo(1);
-        assertThat(file).hasContent(installed);
-        assertThat(run("--host=https://other.example.com", "mcp", "install", "claude-code", "--force", "--file",
-                file.toString())).isZero();
-        assertThat(file).content().contains("https://other.example.com/_mcp", "\"mine\"");
+    private String signIn() throws Exception {
+        String host = "http://localhost:" + server.getAddress().getPort();
+        store().write(new Credentials(host, "my-token"));
+        return host;
     }
 
     @Test
-    void installsTheMcpServerForEveryTool() {
-        for (McpCommand.Tool tool : McpCommand.Tool.values()) {
-            Path file = directory.resolve("new/" + tool);
-            assertThat(run("mcp", "install", tool.toString(), "--file", file.toString())).isZero();
-            assertThat(file).content().contains("/_mcp");
+    void installsTheMcpServerNextToOthers() throws Exception {
+        assertThat(runAtHome(null, "mcp", "install", "claude")).isEqualTo(1);
+        assertThat(err.toString()).contains("wikijs auth");
+        signIn();
+        Path file = Files.writeString(directory.resolve(".claude.json"),
+                "{\"other\":1.5,\"mcpServers\":{\"mine\":{\"url\":\"x\"}}}");
+        assertThat(runAtHome(null, "mcp", "install", "claude")).isZero();
+        String installed = Files.readString(file);
+        assertThat(installed).contains("\"mine\"", "\"other\" : 1.5", "\"mcp\", \"run\"").doesNotContain("my-token");
+        assertThat(runAtHome(null, "mcp", "install", "claude-code")).isZero();
+        assertThat(file).hasContent(installed);
+
+        Files.writeString(file, "{\"mcpServers\":{\"wiki\":{\"url\":\"x\"}}}");
+        assertThat(runAtHome(null, "mcp", "install", "claude", "cursor")).isEqualTo(1);
+        assertThat(file).content().contains("\"x\"");
+        assertThat(directory.resolve(".cursor/mcp.json")).exists(); // Although the other one failed.
+        assertThat(runAtHome(null, "mcp", "install", "claude", "--force")).isZero();
+        assertThat(file).content().contains("\"run\"").doesNotContain("\"x\"");
+    }
+
+    @Test
+    void installsTheMcpServerForTheToolsThatAreChosen() throws Exception {
+        signIn();
+        Files.createDirectories(directory.resolve(".codex"));
+        Files.createDirectories(directory.resolve(".gemini"));
+        assertThat(runAtHome(prompt("", ""), "mcp", "install")).isZero(); // Enter: all that were found.
+        assertThat(out.toString(StandardCharsets.UTF_8)).containsPattern("2\\. codex +found");
+        assertThat(directory.resolve(".codex/config.toml")).content().contains("[mcp_servers.wiki]", "\"mcp\",\"run\"");
+        assertThat(directory.resolve(".gemini/settings.json")).content().contains("\"run\"");
+        assertThat(directory.resolve(".cursor")).doesNotExist();
+
+        assertThat(runAtHome(prompt("1, windsurf 4 3", ""), "mcp", "install")).isZero();
+        for (AiTool tool : AiTool.values()) {
+            assertThat(directory.resolve(Path.of(System.getProperty("user.home")).relativize(tool.file()))).exists();
+        }
+        assertThat(runAtHome(prompt("9", ""), "mcp", "install")).isEqualTo(1);
+        assertThat(err.toString()).contains("Unknown tool \"9\"");
+    }
+
+    @Test
+    void passesMcpMessagesOnWithTheSavedLogin() throws Exception {
+        signIn();
+        var in = System.in;
+        try {
+            System.setIn(new ByteArrayInputStream("{\"id\":1,\"method\":\"Größe\"}\n\n{\"method\":\"note\"}\n"
+                    .getBytes(StandardCharsets.UTF_8)));
+            assertThat(runWith(null, "mcp", "run")).isZero();
+            assertThat(requests).contains("POST /_mcp {\"id\":1,\"method\":\"Größe\"}");
+            assertThat(authorizations).containsOnly("Bearer my-token");
+            assertThat(out.toString(StandardCharsets.UTF_8).lines()).allMatch(line -> line.startsWith("{"));
+
+            out.reset();
+            status = 403;
+            System.setIn(new ByteArrayInputStream("{\"id\":\"a\",\"method\":\"x\"}\n{\"method\":\"note\"}\n"
+                    .getBytes(StandardCharsets.UTF_8)));
+            assertThat(runWith(null, "mcp", "run")).isZero();
+            assertThat(out.toString(StandardCharsets.UTF_8).lines()).singleElement().asString()
+                    .contains("\"id\":\"a\"", "HTTP 403"); // None for the message without an ID.
+        } finally {
+            System.setIn(in);
         }
     }
 
@@ -216,21 +271,24 @@ class WikiJsCliTest {
         assertThat(json).hasContent("{ // mine\n}");
         Path toml = Files.writeString(directory.resolve("config.toml"), "[mcp_servers.wiki]\nurl = \"x\"\n");
         assertThat(run("mcp", "install", "codex", "--file", toml.toString())).isEqualTo(1);
+        assertThat(run("mcp", "install", "codex", "cursor", "--file", toml.toString())).isEqualTo(1);
         assertThat(toml).hasContent("[mcp_servers.wiki]\nurl = \"x\"\n");
     }
 
     @Test
-    void installsTheSkill() throws Exception {
-        String home = System.setProperty("user.home", directory.toString());
-        try {
-            assertThat(run("skill", "install", "claude-code", "--user")).isZero();
-            Path skill = directory.resolve(".claude/skills/wikijs/SKILL.md");
-            assertThat(skill).content().startsWith("---\nname: wikijs");
-            Files.writeString(skill, "mine");
-            assertThat(run("skill", "install", "claude-code", "--user")).isEqualTo(1);
-            assertThat(skill).hasContent("mine");
-        } finally {
-            System.setProperty("user.home", home);
-        }
+    void installsTheSkillForAllProjects() {
+        String start = "npx -y skills add joshuasalcedo-dev/wikijs-client --skill wikijs -g";
+        assertThat(String.join(" ", SkillCommand.command(List.of()))).isEqualTo(start);
+        assertThat(String.join(" ", SkillCommand.command(List.of("claude", "codex", "goose"))))
+                .isEqualTo(start + " -a claude-code codex goose -y");
+        assertThat(run("skill", "install", "x&calc")).isEqualTo(1);
+        assertThat(err.toString()).contains("Not the name of a tool");
+    }
+
+    /** "npx skills" and skills.sh read the one in the repository. */
+    @Test
+    void hasTheSameSkillInTheRepository() {
+        assertThat(Path.of("../skills/wikijs/SKILL.md")).content()
+                .satisfies(text -> assertThat(text.replace("\r\n", "\n")).isEqualTo(new McpSetup("").skill()));
     }
 }

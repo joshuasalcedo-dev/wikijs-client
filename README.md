@@ -279,13 +279,18 @@ find . -type f \( -name '*.md' -o -name '*.adoc' -o -name '*.html' \) | while IF
 done
 ```
 
-It also connects AI tools to the wiki. Other content of the files stays, and your token is never written to them:
+It also connects AI tools to the wiki, for all your projects:
 
 ```bash
-wikijs mcp install claude-code     # or cursor, vs-code, gemini, codex, windsurf
-wikijs skill install claude-code   # or codex; --user for all projects
-wikijs agents install              # a section in AGENTS.md
+wikijs mcp install       # finds your AI tools and asks which ones; or name them: claude codex copilot cursor gemini windsurf
+wikijs skill install     # the same, with "npx skills", which needs Node.js
+wikijs agents install    # a section in the AGENTS.md of this directory
 ```
+
+The tools start `wikijs mcp run`, which uses what `wikijs auth` saved, so your token is never in their files. An
+administrator has to turn on the MCP server of the wiki, which needs a personal access token with an `mcp` scope.
+
+Without the program, install the skill with `npx skills add joshuasalcedo-dev/wikijs-client`.
 
 ## Regenerate the API
 
