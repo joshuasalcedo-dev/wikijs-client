@@ -1,4 +1,4 @@
-package io.joshuasalcedo.wikijs.spring;
+package io.joshuasalcedo.spring.wikijs;
 
 import com.sun.net.httpserver.HttpServer;
 import io.joshuasalcedo.wikijs.api.WikiJsApi;

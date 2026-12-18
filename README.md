@@ -58,7 +58,40 @@ A page created or changed without `render` has no visible content until `pages()
 
 ### Errors
 
-Typed calls fail with a `WikiJsApiException` on an HTTP error, both in the future and in the handler's `onError`.
+Every failure is a `WikiJsException`. It is sealed, so the compiler can check that a `switch` covers everything:
+
+| Exception | When |
+|---|---|
+| `WikiJsApiException` | The wiki answered with an error. One of: |
+| · `WikiJsBadRequestException` | 400 and other 4xx: invalid input |
+| · `WikiJsUnauthorizedException` | 401: bad token, API turned off, or an API key where a user is needed |
+| · `WikiJsForbiddenException` | 403: missing scope or permission |
+| · `WikiJsNotFoundException` | 404 |
+| · `WikiJsConflictException` | 409, and a duplicate user email or site hostname |
+| · `WikiJsLockedException` | 423: the page is locked |
+| · `WikiJsRateLimitException` | 429, with `retryAfter()` |
+| · `WikiJsServerException` | 5xx |
+| · `WikiJsUnexpectedStatusException` | Anything else, such as a redirect to a login page |
+| `WikiJsConnectionException` | No answer: unreachable, or `isTimeout()` |
+| `WikiJsInvalidResponseException` | An answer that is not what the client expects |
+
+A handler receives the exception directly. `join()` wraps it in a `CompletionException`:
+
+```java
+try {
+    page = api.pages().getPagesByPageIdOrHash(siteId, pageId, null, null).join();
+} catch (CompletionException e) {
+    switch (e.getCause()) {
+        case WikiJsNotFoundException _ -> page = null;
+        case WikiJsApiException api -> log.warn("{}: {}", api.error(), api.serverMessage());
+        default -> throw e;
+    }
+}
+```
+
+`error()` is the name Wiki.js gives the error, such as `pageDuplicatePath`. A new Wiki.js has its API turned off and
+answers 401 to every token until you turn it on in the administration area.
+
 `client.send(...)` is the raw alternative: it returns the response whatever its status.
 
 ### Every response in one place
@@ -109,6 +142,16 @@ if you give it a version:
 ```bash
 java scripts/GenerateApi.java           # from scripts/openapi.json
 java scripts/GenerateApi.java 3.10.1    # from that Wiki.js version, started in a throwaway container
+```
+
+## Capture errors
+
+The spec of Wiki.js does not describe its errors. This sends invalid requests to every operation of a Wiki.js in a
+throwaway container and saves the answers, and the errors in its source code that were not triggered, to
+`scripts/errors.json`:
+
+```bash
+java scripts/CaptureErrors.java 3.10.1
 ```
 
 ## License

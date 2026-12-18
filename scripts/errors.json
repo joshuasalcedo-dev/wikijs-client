@@ -1,0 +1,6326 @@
+{
+  "wikiVersion": "3.10.1",
+  "errors": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "ERR_INVALID_STRATEGY"
+      },
+      "causes": [
+        "no token",
+        "token without the scope"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/auth/forgotPassword",
+        "POST /_api/sites/{siteId}/auth/register"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "ERR_INVALID_VALIDATION_TOKEN"
+      },
+      "causes": [
+        "no token",
+        "token without the scope"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/auth/verifyEmail",
+        "PUT /_api/sites/{siteId}/auth/changePassword"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "ERR_LOGIN_FAILED"
+      },
+      "causes": [
+        "no token",
+        "token without the scope"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/auth/login"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "Invalid Site ID"
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{id}/auth/strategies"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "Invalid upload destination."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{id}/assets"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "Locale * does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PUT /_api/locales/{id}/aliases"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "Locale not-an-id does not exist."
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "PUT /_api/locales/not-an-id/aliases"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "No SMTP server is configured, so no welcome email can be sent."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/users/{id}/send-welcome-email"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "The * icon set is not available."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/icons/sets/{id}/icons"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "The not-an-id icon set is not available."
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "GET /_api/icons/sets/not-an-id/icons"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "There are no changes to save."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/assets/{id}/edit"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "This unsubscribe link is not valid."
+      },
+      "causes": [
+        "no token",
+        "token without the scope"
+      ],
+      "requests": [
+        "POST /_api/notifications/unsubscribe"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "BadRequestError",
+        "statusCode": 400,
+        "message": "fetch failed"
+      },
+      "causes": [
+        "malformed id",
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/locales/not-an-id/install",
+        "POST /_api/locales/{id}/install"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must be object"
+      },
+      "causes": [
+        "body is a list"
+      ],
+      "requests": [
+        "PATCH /_api/sites/{siteId}/assets/{id}",
+        "PATCH /_api/sites/{siteId}/feedback/ideas/{id}",
+        "PATCH /_api/sites/{siteId}/pages/{id}",
+        "PATCH /_api/sites/{siteId}/tree/folders/{id}",
+        "POST /_api/api-keys",
+        "POST /_api/authentication/strategies",
+        "POST /_api/groups",
+        "POST /_api/hooks",
+        "POST /_api/icons/materialize",
+        "POST /_api/icons/sets",
+        "POST /_api/import/hedgedoc",
+        "POST /_api/import/match-users",
+        "POST /_api/import/preflight",
+        "POST /_api/import/sessions",
+        "POST /_api/mail/test",
+        "POST /_api/notifications/unsubscribe",
+        "POST /_api/oauth/authorize",
+        "POST /_api/sites",
+        "POST /_api/sites/{siteId}/approvals/rules",
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/approve",
+        "POST /_api/sites/{siteId}/assets/{id}/edit",
+        "POST /_api/sites/{siteId}/assets/{id}/resize",
+        "POST /_api/sites/{siteId}/defaults/toc-depth/apply",
+        "POST /_api/sites/{siteId}/feedback/ideas",
+        "POST /_api/sites/{siteId}/glossary",
+        "POST /_api/sites/{siteId}/notes/_review/purge",
+        "POST /_api/sites/{siteId}/pages",
+        "POST /_api/sites/{siteId}/pages/userPermissions",
+        "POST /_api/sites/{siteId}/pages/{id}/comments",
+        "POST /_api/sites/{siteId}/pages/{id}/restore",
+        "POST /_api/sites/{siteId}/tree/folders",
+        "POST /_api/sites/{siteId}/tree/folders/{id}/duplicate",
+        "POST /_api/system/content-fixes",
+        "POST /_api/system/content-fixes/preview",
+        "POST /_api/system/history/purge",
+        "POST /_api/system/page-renders/sources",
+        "POST /_api/system/sample-content/comments",
+        "POST /_api/system/sample-content/icons",
+        "POST /_api/system/sample-content/purge",
+        "POST /_api/system/security/csp-preview",
+        "POST /_api/users",
+        "POST /_api/users/profile/passkeys",
+        "POST /_api/users/profile/tfa",
+        "POST /_api/users/profile/tokens",
+        "POST /_api/users/{id}/send-welcome-email",
+        "PUT /_api/audit/config",
+        "PUT /_api/authentication/config",
+        "PUT /_api/authentication/strategies/{id}",
+        "PUT /_api/groups/{id}",
+        "PUT /_api/hooks/{id}",
+        "PUT /_api/icons/sets/{id}",
+        "PUT /_api/locales/{id}/aliases",
+        "PUT /_api/mail/config",
+        "PUT /_api/sites/{siteId}",
+        "PUT /_api/sites/{siteId}/analytics",
+        "PUT /_api/sites/{siteId}/annotations/{id}",
+        "PUT /_api/sites/{siteId}/annotations/{id}/resolved",
+        "PUT /_api/sites/{siteId}/approvals/rules/{id}",
+        "PUT /_api/sites/{siteId}/blocks",
+        "PUT /_api/sites/{siteId}/comments",
+        "PUT /_api/sites/{siteId}/comments/{id}",
+        "PUT /_api/sites/{siteId}/feedback/ideas/{id}/status",
+        "PUT /_api/sites/{siteId}/glossary/{id}",
+        "PUT /_api/sites/{siteId}/mcp",
+        "PUT /_api/sites/{siteId}/navigation/pages/{id}",
+        "PUT /_api/sites/{siteId}/navigation/{id}",
+        "PUT /_api/sites/{siteId}/notes/{id}/access",
+        "PUT /_api/sites/{siteId}/notifications/read",
+        "PUT /_api/sites/{siteId}/pages/{id}/edit-lock",
+        "PUT /_api/sites/{siteId}/pages/{id}/editor",
+        "PUT /_api/sites/{siteId}/pages/{id}/lifecycle-rules",
+        "PUT /_api/sites/{siteId}/pages/{id}/ownership",
+        "PUT /_api/sites/{siteId}/pages/{id}/path",
+        "PUT /_api/sites/{siteId}/pages/{id}/rating",
+        "PUT /_api/sites/{siteId}/pages/{id}/suggestions/self",
+        "PUT /_api/sites/{siteId}/storage",
+        "PUT /_api/sites/{siteId}/theme",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/color",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/path",
+        "PUT /_api/system/api",
+        "PUT /_api/system/content-fixes/{id}",
+        "PUT /_api/system/flags",
+        "PUT /_api/system/mcp",
+        "PUT /_api/system/metrics",
+        "PUT /_api/system/notifications",
+        "PUT /_api/system/page-renders/{id}",
+        "PUT /_api/system/scim",
+        "PUT /_api/system/search",
+        "PUT /_api/system/security",
+        "PUT /_api/users/defaults",
+        "PUT /_api/users/profile",
+        "PUT /_api/users/profile/editor-settings/{id}",
+        "PUT /_api/users/profile/notifications",
+        "PUT /_api/users/profile/password",
+        "PUT /_api/users/profile/password-login",
+        "PUT /_api/users/profile/tfa",
+        "PUT /_api/users/{id}",
+        "PUT /_api/users/{id}/password"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must be object,null"
+      },
+      "causes": [
+        "body is a list"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/notes"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'access'"
+      },
+      "causes": [
+        "missing fields",
+        "wrong content type"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/notes/{id}/access"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'connectionString'"
+      },
+      "causes": [
+        "missing fields",
+        "wrong content type"
+      ],
+      "requests": [
+        "POST /_api/import/hedgedoc"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'content'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages/{id}/comments",
+        "PUT /_api/sites/{siteId}/comments/{id}",
+        "PUT /_api/sites/{siteId}/pages/{id}/suggestions/self"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'csp'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/system/security/csp-preview"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'editor'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/editor"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'emails'"
+      },
+      "causes": [
+        "missing fields",
+        "wrong content type"
+      ],
+      "requests": [
+        "POST /_api/import/match-users"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'folderPath'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/path"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'guidelinesPath'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/mcp"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'hostname'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/sites"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'hue'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/color"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'icons'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/icons/materialize",
+        "POST /_api/system/sample-content/icons"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'ids'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/system/page-renders/sources"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'isEditLocked'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/edit-lock"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'isEnabled'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/icons/sets/{id}",
+        "PUT /_api/system/api"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'items'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/navigation/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'locale'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/glossary"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'manifest'"
+      },
+      "causes": [
+        "missing fields",
+        "wrong content type"
+      ],
+      "requests": [
+        "POST /_api/import/preflight"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'min'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/defaults/toc-depth/apply"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'mode'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/navigation/pages/{id}",
+        "PUT /_api/sites/{siteId}/pages/{id}/ownership"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'module'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/authentication/strategies"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'name'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/api-keys",
+        "POST /_api/groups",
+        "POST /_api/hooks",
+        "POST /_api/sites/{siteId}/approvals/rules",
+        "POST /_api/users",
+        "POST /_api/users/profile/passkeys",
+        "POST /_api/users/profile/tokens"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'newPassword'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/users/{id}/password"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'note'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/annotations/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'noteIds'"
+      },
+      "causes": [
+        "missing fields",
+        "wrong content type"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/notes/_review/purge"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'olderThan'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/system/history/purge"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'operations'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/assets/{id}/edit"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'path'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/feedback/ideas",
+        "POST /_api/sites/{siteId}/pages",
+        "POST /_api/sites/{siteId}/pages/userPermissions",
+        "PUT /_api/sites/{siteId}/pages/{id}/path"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'pathName'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PATCH /_api/sites/{siteId}/tree/folders/{id}",
+        "POST /_api/sites/{siteId}/tree/folders",
+        "POST /_api/sites/{siteId}/tree/folders/{id}/duplicate"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'preferences'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/users/profile/notifications"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'prefix'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/icons/sets"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'recipient'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/mail/test"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'render'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/system/page-renders/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'request'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/oauth/authorize"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'resolved'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/annotations/{id}/resolved"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'retentionDays'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/audit/config"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'rules'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/lifecycle-rules"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'siteId'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/system/content-fixes",
+        "POST /_api/system/content-fixes/preview",
+        "POST /_api/system/sample-content/comments",
+        "POST /_api/system/sample-content/purge",
+        "PUT /_api/system/content-fixes/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'source'"
+      },
+      "causes": [
+        "missing fields",
+        "wrong content type"
+      ],
+      "requests": [
+        "POST /_api/import/sessions"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'states'"
+      },
+      "causes": [
+        "missing fields",
+        "wrong content type"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/blocks"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'status'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/feedback/ideas/{id}/status"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'strategyId'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/users/profile/tfa",
+        "PUT /_api/users/profile/password",
+        "PUT /_api/users/profile/password-login",
+        "PUT /_api/users/profile/tfa"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'term'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/glossary/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'value'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/rating"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'versionId'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages/{id}/restore"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body must have required property 'width'"
+      },
+      "causes": [
+        "missing fields"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/assets/{id}/resize"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/access must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/notes/{id}/access"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/allowPasskeys must be boolean"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/authentication/config"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/approve must be boolean"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/oauth/authorize"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/connectionString must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/import/hedgedoc"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/content must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/approve",
+        "POST /_api/sites/{siteId}/pages/{id}/comments",
+        "PUT /_api/sites/{siteId}/comments/{id}",
+        "PUT /_api/sites/{siteId}/pages/{id}/suggestions/self"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/corsMode must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/system/security"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/csp must have required property 'mode'"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/system/security/csp-preview"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/customName must be string,null"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/locales/{id}/aliases"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/dark must be boolean"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/theme"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/editor must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/editor"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/emails must be array"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/import/match-users"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/experimental must be boolean"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/system/flags"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/fileName must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PATCH /_api/sites/{siteId}/assets/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/folderPath must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/path"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/guidelinesPath must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/mcp"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/hostname must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/sites"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/hue must be integer"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/color"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/icons must be array"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/icons/materialize",
+        "POST /_api/system/sample-content/icons"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/ids must be array"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/system/page-renders/sources",
+        "PUT /_api/sites/{siteId}/notifications/read"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/isEditLocked must be boolean"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/edit-lock"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/isEnabled must be boolean"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/icons/sets/{id}",
+        "PUT /_api/sites/{siteId}",
+        "PUT /_api/system/api",
+        "PUT /_api/system/mcp",
+        "PUT /_api/system/metrics",
+        "PUT /_api/system/scim"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/items must be array"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/navigation/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/key must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/notes"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/largeThreshold must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/storage"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/locale must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/glossary"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/min must be integer"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/defaults/toc-depth/apply"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/mode must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/navigation/pages/{id}",
+        "PUT /_api/sites/{siteId}/pages/{id}/ownership"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/module must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/authentication/strategies",
+        "PUT /_api/authentication/strategies/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/name must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/api-keys",
+        "POST /_api/groups",
+        "POST /_api/hooks",
+        "POST /_api/sites/{siteId}/approvals/rules",
+        "POST /_api/users",
+        "POST /_api/users/profile/passkeys",
+        "POST /_api/users/profile/tokens",
+        "PUT /_api/groups/{id}",
+        "PUT /_api/hooks/{id}",
+        "PUT /_api/sites/{siteId}/approvals/rules/{id}",
+        "PUT /_api/users/profile",
+        "PUT /_api/users/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/newPassword must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/users/{id}/password"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/note must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/annotations/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/noteIds must be array"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/notes/_review/purge"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/olderThan must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/system/history/purge"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/operations must be array"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/assets/{id}/edit"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/path must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PATCH /_api/sites/{siteId}/pages/{id}",
+        "POST /_api/sites/{siteId}/feedback/ideas",
+        "POST /_api/sites/{siteId}/pages",
+        "POST /_api/sites/{siteId}/pages/userPermissions",
+        "PUT /_api/sites/{siteId}/pages/{id}/path"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/path must match pattern \"^/?[\\p{L}\\p{M}\\p{N}\\s_/-]*$\""
+      },
+      "causes": [
+        "unusable value"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/pathName must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PATCH /_api/sites/{siteId}/tree/folders/{id}",
+        "POST /_api/sites/{siteId}/tree/folders",
+        "POST /_api/sites/{siteId}/tree/folders/{id}/duplicate"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/preferences/wrong must be object"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/users/profile/notifications"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/prefix must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/icons/sets"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/provider must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/comments"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/providers must be array"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/analytics"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/recipient must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/mail/test"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/render must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/system/page-renders/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/resolved must be boolean"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/annotations/{id}/resolved"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/retentionDays must be integer"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/audit/config",
+        "PUT /_api/system/notifications"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/rules must be array"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/lifecycle-rules"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/securityCode must match pattern \"^[0-9]{6}$\""
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "PUT /_api/users/profile/tfa"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/senderName must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/mail/config"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/siteId must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/import/preflight",
+        "POST /_api/system/content-fixes",
+        "POST /_api/system/content-fixes/preview",
+        "POST /_api/system/sample-content/comments",
+        "POST /_api/system/sample-content/purge",
+        "POST /_api/users/{id}/send-welcome-email",
+        "PUT /_api/system/content-fixes/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/source must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/import/sessions"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/states must be array"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/blocks"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/status must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/feedback/ideas/{id}/status"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/strategyId must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/users/profile/tfa",
+        "PUT /_api/users/profile/password",
+        "PUT /_api/users/profile/password-login",
+        "PUT /_api/users/profile/tfa"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/t must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/notifications/unsubscribe"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/term must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/glossary/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/termHighlighting must be boolean"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/system/search"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/timezone must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/users/defaults"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/title must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PATCH /_api/sites/{siteId}/feedback/ideas/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/value must be integer"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/rating"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/versionId must be string"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages/{id}/restore"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "body/width must be integer"
+      },
+      "causes": [
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/assets/{id}/resize"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/clientId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "DELETE /_api/system/mcp/clients/not-an-id"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/digest must match pattern \"^[0-9a-f]{64}$\""
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/import/sessions/{id}/blobs/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/groupId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "DELETE /_api/groups/not-an-id",
+        "DELETE /_api/groups/not-an-id/users/not-an-id",
+        "GET /_api/groups/not-an-id",
+        "GET /_api/groups/not-an-id/users",
+        "POST /_api/groups/not-an-id/users/not-an-id",
+        "PUT /_api/groups/not-an-id"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/hookId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "DELETE /_api/hooks/not-an-id",
+        "GET /_api/hooks/not-an-id",
+        "PUT /_api/hooks/not-an-id"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/jobId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "DELETE /_api/scheduler/upcoming/not-an-id",
+        "POST /_api/scheduler/jobs/not-an-id/retry"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/keyId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "POST /_api/api-keys/not-an-id/revoke"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/kind must be equal to one of the allowed values"
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/images/{id}",
+        "PUT /_api/sites/{siteId}/images/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/pageId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "PUT /_api/system/content-fixes/not-an-id",
+        "PUT /_api/system/page-renders/not-an-id"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/scheduleId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "POST /_api/scheduler/schedule/not-an-id/run"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/sessionId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "GET /_api/import/sessions/not-an-id",
+        "POST /_api/import/sessions/not-an-id/abandon",
+        "POST /_api/import/sessions/not-an-id/blobs/not-an-id",
+        "POST /_api/import/sessions/not-an-id/finish",
+        "POST /_api/import/sessions/not-an-id/sites/not-an-id/streams/not-an-id",
+        "POST /_api/import/sessions/not-an-id/streams/not-an-id",
+        "POST /_api/import/sessions/not-an-id/uploads"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/siteId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/not-an-id",
+        "DELETE /_api/sites/not-an-id/annotations/not-an-id",
+        "DELETE /_api/sites/not-an-id/approvals/rules/not-an-id",
+        "DELETE /_api/sites/not-an-id/assets/not-an-id",
+        "DELETE /_api/sites/not-an-id/blocks/not-an-id",
+        "DELETE /_api/sites/not-an-id/comments/not-an-id",
+        "DELETE /_api/sites/not-an-id/feedback/ideas/not-an-id",
+        "DELETE /_api/sites/not-an-id/glossary/not-an-id",
+        "DELETE /_api/sites/not-an-id/images/not-an-id",
+        "DELETE /_api/sites/not-an-id/navigation/not-an-id",
+        "DELETE /_api/sites/not-an-id/notes/not-an-id",
+        "DELETE /_api/sites/not-an-id/notifications/not-an-id",
+        "DELETE /_api/sites/not-an-id/pages/not-an-id",
+        "DELETE /_api/sites/not-an-id/pages/not-an-id/rating",
+        "DELETE /_api/sites/not-an-id/pages/not-an-id/watch",
+        "DELETE /_api/sites/not-an-id/tree/folders/not-an-id",
+        "GET /_api/sites/not-an-id/analytics",
+        "GET /_api/sites/not-an-id/approvals/rules",
+        "GET /_api/sites/not-an-id/approvals/submissions",
+        "GET /_api/sites/not-an-id/approvals/submissions/not-an-id",
+        "GET /_api/sites/not-an-id/assets/not-an-id",
+        "GET /_api/sites/not-an-id/assets/not-an-id/content",
+        "GET /_api/sites/not-an-id/assets/not-an-id/editing",
+        "GET /_api/sites/not-an-id/auth/strategies",
+        "GET /_api/sites/not-an-id/blocks",
+        "GET /_api/sites/not-an-id/blogs/posts",
+        "GET /_api/sites/not-an-id/comments",
+        "GET /_api/sites/not-an-id/comments/mentions",
+        "GET /_api/sites/not-an-id/feedback/ideas",
+        "GET /_api/sites/not-an-id/feedback/ideas/not-an-id",
+        "GET /_api/sites/not-an-id/feedback/similar",
+        "GET /_api/sites/not-an-id/glossary",
+        "GET /_api/sites/not-an-id/glossary/access",
+        "GET /_api/sites/not-an-id/glossary/autolink",
+        "GET /_api/sites/not-an-id/glossary/categories",
+        "GET /_api/sites/not-an-id/glossary/lookup",
+        "GET /_api/sites/not-an-id/glossary/not-an-id",
+        "GET /_api/sites/not-an-id/mcp",
+        "GET /_api/sites/not-an-id/navigation",
+        "GET /_api/sites/not-an-id/navigation/not-an-id",
+        "GET /_api/sites/not-an-id/navigation/not-an-id/parent",
+        "GET /_api/sites/not-an-id/navigation/pages/not-an-id/inherited",
+        "GET /_api/sites/not-an-id/navigation/path",
+        "GET /_api/sites/not-an-id/navigation/targets",
+        "GET /_api/sites/not-an-id/notes",
+        "GET /_api/sites/not-an-id/notes/_access",
+        "GET /_api/sites/not-an-id/notes/_resolve",
+        "GET /_api/sites/not-an-id/notes/_review",
+        "GET /_api/sites/not-an-id/notes/_review/not-an-id",
+        "GET /_api/sites/not-an-id/notes/not-an-id",
+        "GET /_api/sites/not-an-id/notes/not-an-id/revisions",
+        "GET /_api/sites/not-an-id/notes/not-an-id/revisions/not-an-id",
+        "GET /_api/sites/not-an-id/notifications",
+        "GET /_api/sites/not-an-id/notifications/summary",
+        "GET /_api/sites/not-an-id/pages",
+        "GET /_api/sites/not-an-id/pages/alias/not-an-id",
+        "GET /_api/sites/not-an-id/pages/brokenLinks",
+        "GET /_api/sites/not-an-id/pages/deleted",
+        "GET /_api/sites/not-an-id/pages/id/not-an-id",
+        "GET /_api/sites/not-an-id/pages/include",
+        "GET /_api/sites/not-an-id/pages/locale-relations",
+        "GET /_api/sites/not-an-id/pages/not-an-id",
+        "GET /_api/sites/not-an-id/pages/not-an-id/backlinks",
+        "GET /_api/sites/not-an-id/pages/not-an-id/comments",
+        "GET /_api/sites/not-an-id/pages/not-an-id/history",
+        "GET /_api/sites/not-an-id/pages/not-an-id/history/not-an-id",
+        "GET /_api/sites/not-an-id/pages/not-an-id/links",
+        "GET /_api/sites/not-an-id/pages/not-an-id/submissions",
+        "GET /_api/sites/not-an-id/pages/not-an-id/suggestions/self",
+        "GET /_api/sites/not-an-id/pages/search",
+        "GET /_api/sites/not-an-id/pages/suggest",
+        "GET /_api/sites/not-an-id/pages/suggest-path",
+        "GET /_api/sites/not-an-id/pages/templates",
+        "GET /_api/sites/not-an-id/storage",
+        "GET /_api/sites/not-an-id/storage/status",
+        "GET /_api/sites/not-an-id/tags",
+        "GET /_api/sites/not-an-id/tree",
+        "GET /_api/sites/not-an-id/tree/browse",
+        "GET /_api/sites/not-an-id/tree/folders/not-an-id",
+        "GET /_api/sites/not-an-id/tree/graph",
+        "GET /_api/sites/not-an-id/tree/pages",
+        "GET /_api/sites/not-an-id/users/not-an-id/comments",
+        "GET /_api/sites/not-an-id/versions/not-an-id",
+        "GET /_api/sites/not-an-id/watching",
+        "PATCH /_api/sites/not-an-id/assets/not-an-id",
+        "PATCH /_api/sites/not-an-id/feedback/ideas/not-an-id",
+        "PATCH /_api/sites/not-an-id/pages/not-an-id",
+        "PATCH /_api/sites/not-an-id/tree/folders/not-an-id",
+        "POST /_api/sites/not-an-id/approvals/rules",
+        "POST /_api/sites/not-an-id/approvals/submissions/not-an-id/approve",
+        "POST /_api/sites/not-an-id/approvals/submissions/not-an-id/reject",
+        "POST /_api/sites/not-an-id/assets/not-an-id/edit",
+        "POST /_api/sites/not-an-id/assets/not-an-id/resize",
+        "POST /_api/sites/not-an-id/auth/logout",
+        "POST /_api/sites/not-an-id/blocks/import",
+        "POST /_api/sites/not-an-id/defaults/toc-depth/apply",
+        "POST /_api/sites/not-an-id/feedback/ideas",
+        "POST /_api/sites/not-an-id/glossary",
+        "POST /_api/sites/not-an-id/notes",
+        "POST /_api/sites/not-an-id/notes/_review/purge",
+        "POST /_api/sites/not-an-id/pages",
+        "POST /_api/sites/not-an-id/pages/not-an-id/comments",
+        "POST /_api/sites/not-an-id/pages/not-an-id/render",
+        "POST /_api/sites/not-an-id/pages/not-an-id/restore",
+        "POST /_api/sites/not-an-id/pages/userPermissions",
+        "POST /_api/sites/not-an-id/storage/targets/not-an-id/actions/not-an-id",
+        "POST /_api/sites/not-an-id/tree/folders",
+        "POST /_api/sites/not-an-id/tree/folders/not-an-id/duplicate",
+        "PUT /_api/sites/not-an-id",
+        "PUT /_api/sites/not-an-id/analytics",
+        "PUT /_api/sites/not-an-id/annotations/not-an-id",
+        "PUT /_api/sites/not-an-id/annotations/not-an-id/resolved",
+        "PUT /_api/sites/not-an-id/approvals/rules/not-an-id",
+        "PUT /_api/sites/not-an-id/blocks",
+        "PUT /_api/sites/not-an-id/comments",
+        "PUT /_api/sites/not-an-id/comments/not-an-id",
+        "PUT /_api/sites/not-an-id/feedback/ideas/not-an-id/status",
+        "PUT /_api/sites/not-an-id/glossary/not-an-id",
+        "PUT /_api/sites/not-an-id/images/not-an-id",
+        "PUT /_api/sites/not-an-id/mcp",
+        "PUT /_api/sites/not-an-id/navigation/not-an-id",
+        "PUT /_api/sites/not-an-id/navigation/pages/not-an-id",
+        "PUT /_api/sites/not-an-id/notes/not-an-id/access",
+        "PUT /_api/sites/not-an-id/notifications/read",
+        "PUT /_api/sites/not-an-id/pages/not-an-id/edit-lock",
+        "PUT /_api/sites/not-an-id/pages/not-an-id/editor",
+        "PUT /_api/sites/not-an-id/pages/not-an-id/lifecycle-rules",
+        "PUT /_api/sites/not-an-id/pages/not-an-id/ownership",
+        "PUT /_api/sites/not-an-id/pages/not-an-id/path",
+        "PUT /_api/sites/not-an-id/pages/not-an-id/rating",
+        "PUT /_api/sites/not-an-id/pages/not-an-id/reviewed",
+        "PUT /_api/sites/not-an-id/pages/not-an-id/suggestions/self",
+        "PUT /_api/sites/not-an-id/pages/not-an-id/watch",
+        "PUT /_api/sites/not-an-id/storage",
+        "PUT /_api/sites/not-an-id/theme",
+        "PUT /_api/sites/not-an-id/tree/folders/not-an-id/color",
+        "PUT /_api/sites/not-an-id/tree/folders/not-an-id/path"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/strategyId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "DELETE /_api/authentication/strategies/not-an-id",
+        "DELETE /_api/users/profile/tfa/not-an-id",
+        "GET /_api/auth/not-an-id/authorize",
+        "GET /_api/auth/not-an-id/metadata",
+        "GET /_api/authentication/strategies/not-an-id",
+        "PUT /_api/authentication/strategies/not-an-id"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/stream must be equal to one of the allowed values"
+      },
+      "causes": [
+        "body is a list",
+        "missing fields",
+        "unknown id",
+        "wrong content type",
+        "wrong types"
+      ],
+      "requests": [
+        "POST /_api/import/sessions/{id}/sites/{siteId}/streams/{id}",
+        "POST /_api/import/sessions/{id}/streams/{id}"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/tokenId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "DELETE /_api/users/profile/tokens/not-an-id"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "params/userId must match format \"uuid\""
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "DELETE /_api/users/not-an-id",
+        "DELETE /_api/users/not-an-id/tfa",
+        "DELETE /_api/users/not-an-id/tokens/not-an-id",
+        "GET /_api/users/not-an-id",
+        "GET /_api/users/not-an-id/profile",
+        "GET /_api/users/not-an-id/tokens",
+        "POST /_api/users/not-an-id/send-welcome-email",
+        "PUT /_api/users/not-an-id",
+        "PUT /_api/users/not-an-id/password"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring must have required property 'locale'"
+      },
+      "causes": [
+        "invalid query",
+        "no token",
+        "token without the scope",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{id}/glossary",
+        "GET /_api/sites/{id}/glossary/autolink",
+        "GET /_api/sites/{id}/glossary/categories",
+        "GET /_api/sites/{id}/glossary/lookup",
+        "GET /_api/sites/{id}/navigation/targets",
+        "GET /_api/sites/{id}/pages/deleted",
+        "GET /_api/sites/{id}/pages/suggest-path",
+        "GET /_api/sites/{siteId}/glossary",
+        "GET /_api/sites/{siteId}/glossary/autolink",
+        "GET /_api/sites/{siteId}/glossary/categories",
+        "GET /_api/sites/{siteId}/glossary/lookup",
+        "GET /_api/sites/{siteId}/navigation/targets",
+        "GET /_api/sites/{siteId}/pages/deleted",
+        "GET /_api/sites/{siteId}/pages/suggest-path",
+        "GET /_api/sites/{siteId}/pages/suggest-path?limit=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring must have required property 'path'"
+      },
+      "causes": [
+        "invalid query",
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{id}/blogs/posts",
+        "GET /_api/sites/{id}/feedback/ideas",
+        "GET /_api/sites/{id}/feedback/similar",
+        "GET /_api/sites/{id}/navigation/path",
+        "GET /_api/sites/{id}/pages/include",
+        "GET /_api/sites/{id}/pages/locale-relations",
+        "GET /_api/sites/{siteId}/blogs/posts",
+        "GET /_api/sites/{siteId}/blogs/posts?year=%7Bx",
+        "GET /_api/sites/{siteId}/feedback/ideas",
+        "GET /_api/sites/{siteId}/feedback/ideas?page=%7Bx",
+        "GET /_api/sites/{siteId}/feedback/similar",
+        "GET /_api/sites/{siteId}/navigation/path",
+        "GET /_api/sites/{siteId}/pages/include",
+        "GET /_api/sites/{siteId}/pages/locale-relations"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring must have required property 'query'"
+      },
+      "causes": [
+        "invalid query",
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/icons/search",
+        "GET /_api/icons/search?limit=%7Bx",
+        "GET /_api/sites/{id}/pages/suggest",
+        "GET /_api/sites/{siteId}/pages/suggest",
+        "GET /_api/sites/{siteId}/pages/suggest?limit=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring must have required property 'ref'"
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{id}/notes/_resolve",
+        "GET /_api/sites/{siteId}/notes/_resolve"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/excludeSystem must be boolean"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/users?excludeSystem=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/force must be boolean"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}?force=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/full must be boolean"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/navigation/{id}?full=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/includeRuntime must be boolean"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/system/metrics/preview?includeRuntime=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/limit must be integer"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/groups/lookup?limit=%7Bx",
+        "GET /_api/pages/newest?limit=%7Bx",
+        "GET /_api/pages/recent?limit=%7Bx",
+        "GET /_api/sites/{siteId}/tags?limit=%7Bx",
+        "GET /_api/sites/{siteId}/tree/pages?limit=%7Bx",
+        "GET /_api/sites/{siteId}/tree?limit=%7Bx",
+        "GET /_api/tags?limit=%7Bx",
+        "GET /_api/users/lookup?limit=%7Bx",
+        "GET /_api/users/newest?limit=%7Bx",
+        "GET /_api/users/recent-logins?limit=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/offset must be integer"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/pages/search?offset=%7Bx",
+        "GET /_api/sites/{siteId}/users/{id}/comments?offset=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/page must be integer"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/audit?page=%7Bx",
+        "GET /_api/groups/{id}/users?page=%7Bx",
+        "GET /_api/sites/{siteId}/navigation?page=%7Bx",
+        "GET /_api/sites/{siteId}/notes/_review?page=%7Bx",
+        "GET /_api/sites/{siteId}/notes?page=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/states/0 must be equal to one of the allowed values"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/scheduler/jobs?states=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/strict must be boolean"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/sites/{id}?strict=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/unread must be boolean"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/notifications?unread=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/visibleOnly must be boolean"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/auth/strategies?visibleOnly=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/withContent must be boolean"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/pages/{id}/suggestions/self?withContent=%7Bx",
+        "GET /_api/sites/{siteId}/pages/{id}?withContent=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Error",
+        "statusCode": 400,
+        "message": "querystring/withReplies must be boolean"
+      },
+      "causes": [
+        "invalid query"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/comments/{id}?withReplies=%7Bx"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "FastifyError",
+        "statusCode": 400,
+        "message": "Body is not valid JSON but content-type is set to 'application/json'"
+      },
+      "causes": [
+        "malformed JSON"
+      ],
+      "requests": [
+        "PATCH /_api/sites/{siteId}/assets/{id}",
+        "PATCH /_api/sites/{siteId}/feedback/ideas/{id}",
+        "PATCH /_api/sites/{siteId}/pages/{id}",
+        "PATCH /_api/sites/{siteId}/tree/folders/{id}",
+        "POST /_api/api-keys",
+        "POST /_api/authentication/strategies",
+        "POST /_api/groups",
+        "POST /_api/hooks",
+        "POST /_api/icons/materialize",
+        "POST /_api/icons/sets",
+        "POST /_api/import/hedgedoc",
+        "POST /_api/import/match-users",
+        "POST /_api/import/preflight",
+        "POST /_api/import/sessions",
+        "POST /_api/import/sessions/{id}/sites/{siteId}/streams/{id}",
+        "POST /_api/import/sessions/{id}/streams/{id}",
+        "POST /_api/mail/test",
+        "POST /_api/notifications/unsubscribe",
+        "POST /_api/oauth/authorize",
+        "POST /_api/sites",
+        "POST /_api/sites/{siteId}/approvals/rules",
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/approve",
+        "POST /_api/sites/{siteId}/assets/{id}/edit",
+        "POST /_api/sites/{siteId}/assets/{id}/resize",
+        "POST /_api/sites/{siteId}/defaults/toc-depth/apply",
+        "POST /_api/sites/{siteId}/feedback/ideas",
+        "POST /_api/sites/{siteId}/glossary",
+        "POST /_api/sites/{siteId}/notes",
+        "POST /_api/sites/{siteId}/notes/_review/purge",
+        "POST /_api/sites/{siteId}/pages",
+        "POST /_api/sites/{siteId}/pages/userPermissions",
+        "POST /_api/sites/{siteId}/pages/{id}/comments",
+        "POST /_api/sites/{siteId}/pages/{id}/restore",
+        "POST /_api/sites/{siteId}/tree/folders",
+        "POST /_api/sites/{siteId}/tree/folders/{id}/duplicate",
+        "POST /_api/system/content-fixes",
+        "POST /_api/system/content-fixes/preview",
+        "POST /_api/system/history/purge",
+        "POST /_api/system/page-renders/sources",
+        "POST /_api/system/sample-content/comments",
+        "POST /_api/system/sample-content/icons",
+        "POST /_api/system/sample-content/purge",
+        "POST /_api/system/security/csp-preview",
+        "POST /_api/users",
+        "POST /_api/users/profile/passkeys",
+        "POST /_api/users/profile/tfa",
+        "POST /_api/users/profile/tokens",
+        "POST /_api/users/{id}/send-welcome-email",
+        "PUT /_api/audit/config",
+        "PUT /_api/authentication/config",
+        "PUT /_api/authentication/strategies/{id}",
+        "PUT /_api/groups/{id}",
+        "PUT /_api/hooks/{id}",
+        "PUT /_api/icons/sets/{id}",
+        "PUT /_api/locales/{id}/aliases",
+        "PUT /_api/mail/config",
+        "PUT /_api/sites/{siteId}",
+        "PUT /_api/sites/{siteId}/analytics",
+        "PUT /_api/sites/{siteId}/annotations/{id}",
+        "PUT /_api/sites/{siteId}/annotations/{id}/resolved",
+        "PUT /_api/sites/{siteId}/approvals/rules/{id}",
+        "PUT /_api/sites/{siteId}/blocks",
+        "PUT /_api/sites/{siteId}/comments",
+        "PUT /_api/sites/{siteId}/comments/{id}",
+        "PUT /_api/sites/{siteId}/feedback/ideas/{id}/status",
+        "PUT /_api/sites/{siteId}/glossary/{id}",
+        "PUT /_api/sites/{siteId}/mcp",
+        "PUT /_api/sites/{siteId}/navigation/pages/{id}",
+        "PUT /_api/sites/{siteId}/navigation/{id}",
+        "PUT /_api/sites/{siteId}/notes/{id}/access",
+        "PUT /_api/sites/{siteId}/notifications/read",
+        "PUT /_api/sites/{siteId}/pages/{id}/edit-lock",
+        "PUT /_api/sites/{siteId}/pages/{id}/editor",
+        "PUT /_api/sites/{siteId}/pages/{id}/lifecycle-rules",
+        "PUT /_api/sites/{siteId}/pages/{id}/ownership",
+        "PUT /_api/sites/{siteId}/pages/{id}/path",
+        "PUT /_api/sites/{siteId}/pages/{id}/rating",
+        "PUT /_api/sites/{siteId}/pages/{id}/suggestions/self",
+        "PUT /_api/sites/{siteId}/storage",
+        "PUT /_api/sites/{siteId}/theme",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/color",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/path",
+        "PUT /_api/system/api",
+        "PUT /_api/system/content-fixes/{id}",
+        "PUT /_api/system/flags",
+        "PUT /_api/system/mcp",
+        "PUT /_api/system/metrics",
+        "PUT /_api/system/notifications",
+        "PUT /_api/system/page-renders/{id}",
+        "PUT /_api/system/scim",
+        "PUT /_api/system/search",
+        "PUT /_api/system/security",
+        "PUT /_api/users/defaults",
+        "PUT /_api/users/profile",
+        "PUT /_api/users/profile/editor-settings/{id}",
+        "PUT /_api/users/profile/notifications",
+        "PUT /_api/users/profile/password",
+        "PUT /_api/users/profile/password-login",
+        "PUT /_api/users/profile/tfa",
+        "PUT /_api/users/{id}",
+        "PUT /_api/users/{id}/password"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "groupCreateInvalidName",
+        "statusCode": 400,
+        "message": "There is already a group named \"Errors\"."
+      },
+      "causes": [
+        "duplicate"
+      ],
+      "requests": [
+        "POST /_api/groups"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "siteCreateDuplicateHostname",
+        "statusCode": 400,
+        "message": "A site with a this hostname already exists! Cannot have duplicate hostnames."
+      },
+      "causes": [
+        "duplicate"
+      ],
+      "requests": [
+        "POST /_api/sites"
+      ]
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "userCreateDuplicateEmail",
+        "statusCode": 400,
+        "message": "A user with this email already exists."
+      },
+      "causes": [
+        "duplicate"
+      ],
+      "requests": [
+        "POST /_api/users"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Adding an image to a live note requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/notes/{id}/images"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Adding an image to a live note requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/notes/{id}/images"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Changing a page's lifecycle rules requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/lifecycle-rules"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Changing a page's lifecycle rules requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/lifecycle-rules"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Changing a page's owners requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/ownership"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Changing a page's owners requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/ownership"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Changing an idea's status requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/feedback/ideas/{id}/status"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Changing an idea's status requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/feedback/ideas/{id}/status"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Converting a page requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/editor"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Converting a page requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/editor"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Deleting a folder requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/tree/folders/{id}"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Deleting a folder requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/tree/folders/{id}"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Deleting a page requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/pages/{id}"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Deleting a page requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/pages/{id}"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Duplicating a folder requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/tree/folders/{id}/duplicate"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Duplicating a folder requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/tree/folders/{id}/duplicate"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Editing an idea requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/feedback/ideas/{id}",
+        "PATCH /_api/sites/{siteId}/feedback/ideas/{id}"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Editing an idea requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/feedback/ideas/{id}",
+        "PATCH /_api/sites/{siteId}/feedback/ideas/{id}"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Locking a page requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/edit-lock"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Locking a page requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/edit-lock"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Marking a page reviewed requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/reviewed"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Marking a page reviewed requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/reviewed"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Moving a page requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/path"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Moving a page requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/pages/{id}/path"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Notifications belong to a signed-in user."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/notifications/{id}",
+        "GET /_api/sites/{id}/notifications",
+        "GET /_api/sites/{id}/notifications/summary",
+        "GET /_api/sites/{siteId}/notifications",
+        "GET /_api/sites/{siteId}/notifications/summary",
+        "GET /_api/users/profile/notifications",
+        "PUT /_api/sites/{id}/notifications/read",
+        "PUT /_api/sites/{siteId}/notifications/read",
+        "PUT /_api/users/profile/notifications"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Personal access tokens are managed from a signed-in session."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/users/profile/tokens/{id}",
+        "GET /_api/users/profile/tokens",
+        "POST /_api/users/profile/tokens"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Rating a page requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/pages/{id}/rating",
+        "PUT /_api/sites/{siteId}/pages/{id}/rating"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Rating a page requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/pages/{id}/rating",
+        "PUT /_api/sites/{siteId}/pages/{id}/rating"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Reading live notes on this site requires a signed-in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/notes/{id}",
+        "GET /_api/sites/{siteId}/notes",
+        "GET /_api/sites/{siteId}/notes/{id}",
+        "GET /_api/sites/{siteId}/notes/{id}/revisions",
+        "GET /_api/sites/{siteId}/notes/{id}/revisions/{id}",
+        "POST /_api/sites/{siteId}/notes",
+        "PUT /_api/sites/{siteId}/notes/{id}/access"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Rendering a page requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages/{id}/render"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Rendering a page requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages/{id}/render"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Resizing an image requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/assets/{id}/resize"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Resizing an image requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/assets/{id}/resize"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Restoring a page requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages/{id}/restore"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Restoring a page requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages/{id}/restore"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Reviewing live notes requires a logged in user."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/notes/_review/{id}"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Saving a page requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PATCH /_api/sites/{siteId}/pages/{id}",
+        "POST /_api/sites/{id}/pages"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Saving a page requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "PATCH /_api/sites/{siteId}/pages/{id}",
+        "POST /_api/sites/{siteId}/pages"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Sign in to answer this request."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "GET /_api/oauth/authorize",
+        "POST /_api/oauth/authorize"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Submitting an idea requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{id}/feedback/ideas"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Submitting an idea requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/feedback/ideas"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "The API is disabled."
+      },
+      "causes": [
+        "API turned off"
+      ],
+      "requests": [
+        "GET /_api/sites"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Token is malformed."
+      },
+      "causes": [
+        "invalid token"
+      ],
+      "requests": [
+        "DELETE /_api/authentication/strategies/{id}",
+        "DELETE /_api/groups/{id}",
+        "DELETE /_api/groups/{id}/users/{id}",
+        "DELETE /_api/hooks/{id}",
+        "DELETE /_api/icons/cache",
+        "DELETE /_api/icons/sets/{id}",
+        "DELETE /_api/locales/{id}",
+        "DELETE /_api/scheduler/upcoming/{id}",
+        "DELETE /_api/sites/{siteId}",
+        "DELETE /_api/sites/{siteId}/annotations/{id}",
+        "DELETE /_api/sites/{siteId}/approvals/rules/{id}",
+        "DELETE /_api/sites/{siteId}/assets/{id}",
+        "DELETE /_api/sites/{siteId}/blocks/{id}",
+        "DELETE /_api/sites/{siteId}/comments/{id}",
+        "DELETE /_api/sites/{siteId}/feedback/ideas/{id}",
+        "DELETE /_api/sites/{siteId}/glossary/{id}",
+        "DELETE /_api/sites/{siteId}/images/{id}",
+        "DELETE /_api/sites/{siteId}/navigation/{id}",
+        "DELETE /_api/sites/{siteId}/notes/{id}",
+        "DELETE /_api/sites/{siteId}/notifications/{id}",
+        "DELETE /_api/sites/{siteId}/pages/{id}",
+        "DELETE /_api/sites/{siteId}/pages/{id}/rating",
+        "DELETE /_api/sites/{siteId}/pages/{id}/watch",
+        "DELETE /_api/sites/{siteId}/tree/folders/{id}",
+        "DELETE /_api/system/mcp/clients/{id}",
+        "DELETE /_api/system/security/csp-reports",
+        "DELETE /_api/users/profile/avatar",
+        "DELETE /_api/users/profile/passkeys/{id}",
+        "DELETE /_api/users/profile/tfa/{id}",
+        "DELETE /_api/users/profile/tokens/{id}",
+        "DELETE /_api/users/{id}",
+        "DELETE /_api/users/{id}/tfa",
+        "DELETE /_api/users/{id}/tokens/{id}",
+        "GET /_api/api-keys",
+        "GET /_api/audit",
+        "GET /_api/audit/actions",
+        "GET /_api/audit/config",
+        "GET /_api/audit/export",
+        "GET /_api/auth/{id}/authorize",
+        "GET /_api/auth/{id}/callback",
+        "GET /_api/auth/{id}/metadata",
+        "GET /_api/authentication/config",
+        "GET /_api/authentication/modules",
+        "GET /_api/authentication/strategies",
+        "GET /_api/authentication/strategies/{id}",
+        "GET /_api/bootstrap",
+        "GET /_api/feedback/boards",
+        "GET /_api/groups",
+        "GET /_api/groups/lookup",
+        "GET /_api/groups/{id}",
+        "GET /_api/groups/{id}/users",
+        "GET /_api/hooks",
+        "GET /_api/hooks/events",
+        "GET /_api/hooks/{id}",
+        "GET /_api/icons/available-sets",
+        "GET /_api/icons/cache",
+        "GET /_api/icons/search",
+        "GET /_api/icons/sets",
+        "GET /_api/icons/sets/{id}/icons",
+        "GET /_api/import/sessions/{id}",
+        "GET /_api/locales",
+        "GET /_api/locales/{id}/strings",
+        "GET /_api/mail/config",
+        "GET /_api/notifications/unsubscribe",
+        "GET /_api/notifications/unsubscribe/info",
+        "GET /_api/oauth/authorize",
+        "GET /_api/pages/newest",
+        "GET /_api/pages/recent",
+        "GET /_api/scheduler/jobs",
+        "GET /_api/scheduler/schedule",
+        "GET /_api/scheduler/upcoming",
+        "GET /_api/sites",
+        "GET /_api/sites/{id}",
+        "GET /_api/sites/{siteId}/analytics",
+        "GET /_api/sites/{siteId}/approvals/rules",
+        "GET /_api/sites/{siteId}/approvals/submissions",
+        "GET /_api/sites/{siteId}/approvals/submissions/{id}",
+        "GET /_api/sites/{siteId}/assets/{id}",
+        "GET /_api/sites/{siteId}/assets/{id}/content",
+        "GET /_api/sites/{siteId}/assets/{id}/editing",
+        "GET /_api/sites/{siteId}/auth/strategies",
+        "GET /_api/sites/{siteId}/blocks",
+        "GET /_api/sites/{siteId}/blogs/posts",
+        "GET /_api/sites/{siteId}/comments",
+        "GET /_api/sites/{siteId}/comments/mentions",
+        "GET /_api/sites/{siteId}/feedback/ideas",
+        "GET /_api/sites/{siteId}/feedback/ideas/{id}",
+        "GET /_api/sites/{siteId}/feedback/similar",
+        "GET /_api/sites/{siteId}/glossary",
+        "GET /_api/sites/{siteId}/glossary/access",
+        "GET /_api/sites/{siteId}/glossary/autolink",
+        "GET /_api/sites/{siteId}/glossary/categories",
+        "GET /_api/sites/{siteId}/glossary/lookup",
+        "GET /_api/sites/{siteId}/glossary/{id}",
+        "GET /_api/sites/{siteId}/mcp",
+        "GET /_api/sites/{siteId}/navigation",
+        "GET /_api/sites/{siteId}/navigation/pages/{id}/inherited",
+        "GET /_api/sites/{siteId}/navigation/path",
+        "GET /_api/sites/{siteId}/navigation/targets",
+        "GET /_api/sites/{siteId}/navigation/{id}",
+        "GET /_api/sites/{siteId}/navigation/{id}/parent",
+        "GET /_api/sites/{siteId}/notes",
+        "GET /_api/sites/{siteId}/notes/_access",
+        "GET /_api/sites/{siteId}/notes/_resolve",
+        "GET /_api/sites/{siteId}/notes/_review",
+        "GET /_api/sites/{siteId}/notes/_review/{id}",
+        "GET /_api/sites/{siteId}/notes/{id}",
+        "GET /_api/sites/{siteId}/notes/{id}/revisions",
+        "GET /_api/sites/{siteId}/notes/{id}/revisions/{id}",
+        "GET /_api/sites/{siteId}/notifications",
+        "GET /_api/sites/{siteId}/notifications/summary",
+        "GET /_api/sites/{siteId}/pages",
+        "GET /_api/sites/{siteId}/pages/alias/{id}",
+        "GET /_api/sites/{siteId}/pages/brokenLinks",
+        "GET /_api/sites/{siteId}/pages/deleted",
+        "GET /_api/sites/{siteId}/pages/id/{id}",
+        "GET /_api/sites/{siteId}/pages/include",
+        "GET /_api/sites/{siteId}/pages/locale-relations",
+        "GET /_api/sites/{siteId}/pages/search",
+        "GET /_api/sites/{siteId}/pages/suggest",
+        "GET /_api/sites/{siteId}/pages/suggest-path",
+        "GET /_api/sites/{siteId}/pages/templates",
+        "GET /_api/sites/{siteId}/pages/{id}",
+        "GET /_api/sites/{siteId}/pages/{id}/backlinks",
+        "GET /_api/sites/{siteId}/pages/{id}/comments",
+        "GET /_api/sites/{siteId}/pages/{id}/history",
+        "GET /_api/sites/{siteId}/pages/{id}/history/{id}",
+        "GET /_api/sites/{siteId}/pages/{id}/links",
+        "GET /_api/sites/{siteId}/pages/{id}/submissions",
+        "GET /_api/sites/{siteId}/pages/{id}/suggestions/self",
+        "GET /_api/sites/{siteId}/storage",
+        "GET /_api/sites/{siteId}/storage/status",
+        "GET /_api/sites/{siteId}/tags",
+        "GET /_api/sites/{siteId}/tree",
+        "GET /_api/sites/{siteId}/tree/browse",
+        "GET /_api/sites/{siteId}/tree/folders/{id}",
+        "GET /_api/sites/{siteId}/tree/graph",
+        "GET /_api/sites/{siteId}/tree/pages",
+        "GET /_api/sites/{siteId}/users/{id}/comments",
+        "GET /_api/sites/{siteId}/versions/{id}",
+        "GET /_api/sites/{siteId}/watching",
+        "GET /_api/system/api",
+        "GET /_api/system/certificates",
+        "GET /_api/system/extensions",
+        "GET /_api/system/flags",
+        "GET /_api/system/info",
+        "GET /_api/system/instances",
+        "GET /_api/system/mcp",
+        "GET /_api/system/mcp/clients",
+        "GET /_api/system/mcp/contributions",
+        "GET /_api/system/mcp/status",
+        "GET /_api/system/metrics",
+        "GET /_api/system/metrics/preview",
+        "GET /_api/system/notifications",
+        "GET /_api/system/page-problems",
+        "GET /_api/system/page-problems/checks",
+        "GET /_api/system/scim",
+        "GET /_api/system/scim/status",
+        "GET /_api/system/search",
+        "GET /_api/system/security",
+        "GET /_api/system/security/csp-reports",
+        "GET /_api/tags",
+        "GET /_api/users",
+        "GET /_api/users/defaults",
+        "GET /_api/users/lookup",
+        "GET /_api/users/newest",
+        "GET /_api/users/profile",
+        "GET /_api/users/profile/auth",
+        "GET /_api/users/profile/editor-settings/{id}",
+        "GET /_api/users/profile/groups",
+        "GET /_api/users/profile/notifications",
+        "GET /_api/users/profile/tokens",
+        "GET /_api/users/recent-logins",
+        "GET /_api/users/whoami",
+        "GET /_api/users/{id}",
+        "GET /_api/users/{id}/profile",
+        "GET /_api/users/{id}/tokens",
+        "PATCH /_api/sites/{siteId}/assets/{id}",
+        "PATCH /_api/sites/{siteId}/feedback/ideas/{id}",
+        "PATCH /_api/sites/{siteId}/pages/{id}",
+        "PATCH /_api/sites/{siteId}/tree/folders/{id}",
+        "POST /_api/api-keys",
+        "POST /_api/api-keys/{id}/revoke",
+        "POST /_api/auth/{id}/callback",
+        "POST /_api/authentication/strategies",
+        "POST /_api/groups",
+        "POST /_api/groups/{id}/users/{id}",
+        "POST /_api/hooks",
+        "POST /_api/icons/materialize",
+        "POST /_api/icons/sets",
+        "POST /_api/icons/sets/refresh",
+        "POST /_api/import/hedgedoc",
+        "POST /_api/import/match-users",
+        "POST /_api/import/preflight",
+        "POST /_api/import/sessions",
+        "POST /_api/import/sessions/{id}/abandon",
+        "POST /_api/import/sessions/{id}/blobs/{id}",
+        "POST /_api/import/sessions/{id}/finish",
+        "POST /_api/import/sessions/{id}/sites/{siteId}/streams/{id}",
+        "POST /_api/import/sessions/{id}/streams/{id}",
+        "POST /_api/import/sessions/{id}/uploads",
+        "POST /_api/locales/fetch",
+        "POST /_api/locales/upload",
+        "POST /_api/locales/{id}/install",
+        "POST /_api/mail/test",
+        "POST /_api/notifications/unsubscribe",
+        "POST /_api/oauth/authorize",
+        "POST /_api/scheduler/jobs/{id}/retry",
+        "POST /_api/scheduler/schedule/{id}/run",
+        "POST /_api/sites",
+        "POST /_api/sites/{siteId}/approvals/rules",
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/approve",
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/reject",
+        "POST /_api/sites/{siteId}/assets",
+        "POST /_api/sites/{siteId}/assets/{id}/edit",
+        "POST /_api/sites/{siteId}/assets/{id}/resize",
+        "POST /_api/sites/{siteId}/auth/forgotPassword",
+        "POST /_api/sites/{siteId}/auth/logout",
+        "POST /_api/sites/{siteId}/auth/passkey/challenge",
+        "POST /_api/sites/{siteId}/auth/register",
+        "POST /_api/sites/{siteId}/auth/resetPassword",
+        "POST /_api/sites/{siteId}/auth/verifyEmail",
+        "POST /_api/sites/{siteId}/blocks/import",
+        "POST /_api/sites/{siteId}/defaults/toc-depth/apply",
+        "POST /_api/sites/{siteId}/feedback/ideas",
+        "POST /_api/sites/{siteId}/glossary",
+        "POST /_api/sites/{siteId}/notes",
+        "POST /_api/sites/{siteId}/notes/_review/purge",
+        "POST /_api/sites/{siteId}/notes/{id}/images",
+        "POST /_api/sites/{siteId}/pages",
+        "POST /_api/sites/{siteId}/pages/userPermissions",
+        "POST /_api/sites/{siteId}/pages/{id}/comments",
+        "POST /_api/sites/{siteId}/pages/{id}/render",
+        "POST /_api/sites/{siteId}/pages/{id}/restore",
+        "POST /_api/sites/{siteId}/pages/{id}/unlock",
+        "POST /_api/sites/{siteId}/storage/targets/{id}/actions/{id}",
+        "POST /_api/sites/{siteId}/tree/folders",
+        "POST /_api/sites/{siteId}/tree/folders/{id}/duplicate",
+        "POST /_api/system/api-keys/purge",
+        "POST /_api/system/cache/flush",
+        "POST /_api/system/certificates",
+        "POST /_api/system/checkForUpdate",
+        "POST /_api/system/content-fixes",
+        "POST /_api/system/content-fixes/preview",
+        "POST /_api/system/empty-folders/purge",
+        "POST /_api/system/extensions/{id}/install",
+        "POST /_api/system/history/purge",
+        "POST /_api/system/page-links/rebuild",
+        "POST /_api/system/page-ratings/rebuild",
+        "POST /_api/system/page-renders",
+        "POST /_api/system/page-renders/sources",
+        "POST /_api/system/sample-content/comments",
+        "POST /_api/system/sample-content/icons",
+        "POST /_api/system/sample-content/purge",
+        "POST /_api/system/search/rebuild",
+        "POST /_api/system/security/csp-preview",
+        "POST /_api/system/sessions/invalidate",
+        "POST /_api/system/unbound-users/purge",
+        "POST /_api/system/websockets/disconnect",
+        "POST /_api/users",
+        "POST /_api/users/profile/passkeys",
+        "POST /_api/users/profile/passkeys/challenge",
+        "POST /_api/users/profile/tfa",
+        "POST /_api/users/profile/tokens",
+        "POST /_api/users/{id}/send-welcome-email",
+        "PUT /_api/audit/config",
+        "PUT /_api/authentication/config",
+        "PUT /_api/authentication/strategies/{id}",
+        "PUT /_api/groups/{id}",
+        "PUT /_api/hooks/{id}",
+        "PUT /_api/icons/sets/{id}",
+        "PUT /_api/locales/{id}/aliases",
+        "PUT /_api/mail/config",
+        "PUT /_api/sites/{siteId}",
+        "PUT /_api/sites/{siteId}/analytics",
+        "PUT /_api/sites/{siteId}/annotations/{id}",
+        "PUT /_api/sites/{siteId}/annotations/{id}/resolved",
+        "PUT /_api/sites/{siteId}/approvals/rules/{id}",
+        "PUT /_api/sites/{siteId}/auth/changePassword",
+        "PUT /_api/sites/{siteId}/auth/login",
+        "PUT /_api/sites/{siteId}/auth/passkey/login",
+        "PUT /_api/sites/{siteId}/auth/tfa",
+        "PUT /_api/sites/{siteId}/blocks",
+        "PUT /_api/sites/{siteId}/comments",
+        "PUT /_api/sites/{siteId}/comments/{id}",
+        "PUT /_api/sites/{siteId}/feedback/ideas/{id}/status",
+        "PUT /_api/sites/{siteId}/glossary/{id}",
+        "PUT /_api/sites/{siteId}/images/{id}",
+        "PUT /_api/sites/{siteId}/mcp",
+        "PUT /_api/sites/{siteId}/navigation/pages/{id}",
+        "PUT /_api/sites/{siteId}/navigation/{id}",
+        "PUT /_api/sites/{siteId}/notes/{id}/access",
+        "PUT /_api/sites/{siteId}/notifications/read",
+        "PUT /_api/sites/{siteId}/pages/{id}/edit-lock",
+        "PUT /_api/sites/{siteId}/pages/{id}/editor",
+        "PUT /_api/sites/{siteId}/pages/{id}/lifecycle-rules",
+        "PUT /_api/sites/{siteId}/pages/{id}/ownership",
+        "PUT /_api/sites/{siteId}/pages/{id}/path",
+        "PUT /_api/sites/{siteId}/pages/{id}/rating",
+        "PUT /_api/sites/{siteId}/pages/{id}/reviewed",
+        "PUT /_api/sites/{siteId}/pages/{id}/suggestions/self",
+        "PUT /_api/sites/{siteId}/pages/{id}/watch",
+        "PUT /_api/sites/{siteId}/storage",
+        "PUT /_api/sites/{siteId}/theme",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/color",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/path",
+        "PUT /_api/system/api",
+        "PUT /_api/system/content-fixes/{id}",
+        "PUT /_api/system/flags",
+        "PUT /_api/system/mcp",
+        "PUT /_api/system/metrics",
+        "PUT /_api/system/notifications",
+        "PUT /_api/system/page-renders/{id}",
+        "PUT /_api/system/scim",
+        "PUT /_api/system/search",
+        "PUT /_api/system/security",
+        "PUT /_api/users/defaults",
+        "PUT /_api/users/profile",
+        "PUT /_api/users/profile/avatar",
+        "PUT /_api/users/profile/editor-settings/{id}",
+        "PUT /_api/users/profile/notifications",
+        "PUT /_api/users/profile/password",
+        "PUT /_api/users/profile/password-login",
+        "PUT /_api/users/profile/tfa",
+        "PUT /_api/users/{id}",
+        "PUT /_api/users/{id}/password"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Unauthorized"
+      },
+      "causes": [
+        "malformed id",
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/authentication/strategies/{id}",
+        "DELETE /_api/groups/{id}",
+        "DELETE /_api/groups/{id}/users/{id}",
+        "DELETE /_api/hooks/{id}",
+        "DELETE /_api/icons/cache",
+        "DELETE /_api/icons/sets/{id}",
+        "DELETE /_api/locales/{id}",
+        "DELETE /_api/scheduler/upcoming/{id}",
+        "DELETE /_api/sites/{siteId}",
+        "DELETE /_api/sites/{siteId}/approvals/rules/{id}",
+        "DELETE /_api/sites/{siteId}/blocks/{id}",
+        "DELETE /_api/sites/{siteId}/images/{id}",
+        "DELETE /_api/sites/{siteId}/navigation/{id}",
+        "DELETE /_api/system/mcp/clients/{id}",
+        "DELETE /_api/system/security/csp-reports",
+        "DELETE /_api/users/profile/avatar",
+        "DELETE /_api/users/profile/passkeys/not-an-id",
+        "DELETE /_api/users/profile/passkeys/{id}",
+        "DELETE /_api/users/profile/tfa/{id}",
+        "DELETE /_api/users/{id}",
+        "DELETE /_api/users/{id}/tfa",
+        "DELETE /_api/users/{id}/tokens/{id}",
+        "GET /_api/api-keys",
+        "GET /_api/audit",
+        "GET /_api/audit/actions",
+        "GET /_api/audit/config",
+        "GET /_api/audit/export",
+        "GET /_api/authentication/config",
+        "GET /_api/authentication/modules",
+        "GET /_api/authentication/strategies",
+        "GET /_api/authentication/strategies/{id}",
+        "GET /_api/feedback/boards",
+        "GET /_api/groups/lookup",
+        "GET /_api/groups/{id}",
+        "GET /_api/groups/{id}/users",
+        "GET /_api/hooks",
+        "GET /_api/hooks/events",
+        "GET /_api/hooks/{id}",
+        "GET /_api/icons/available-sets",
+        "GET /_api/icons/cache",
+        "GET /_api/import/sessions/{id}",
+        "GET /_api/mail/config",
+        "GET /_api/pages/newest",
+        "GET /_api/pages/recent",
+        "GET /_api/scheduler/jobs",
+        "GET /_api/scheduler/schedule",
+        "GET /_api/scheduler/upcoming",
+        "GET /_api/sites",
+        "GET /_api/sites/{siteId}/analytics",
+        "GET /_api/sites/{siteId}/approvals/rules",
+        "GET /_api/sites/{siteId}/comments",
+        "GET /_api/sites/{siteId}/mcp",
+        "GET /_api/sites/{siteId}/navigation",
+        "GET /_api/sites/{siteId}/notes/_review",
+        "GET /_api/sites/{siteId}/notes/_review/{id}",
+        "GET /_api/sites/{siteId}/storage",
+        "GET /_api/sites/{siteId}/storage/status",
+        "GET /_api/system/api",
+        "GET /_api/system/certificates",
+        "GET /_api/system/extensions",
+        "GET /_api/system/info",
+        "GET /_api/system/instances",
+        "GET /_api/system/mcp",
+        "GET /_api/system/mcp/clients",
+        "GET /_api/system/mcp/contributions",
+        "GET /_api/system/mcp/status",
+        "GET /_api/system/metrics",
+        "GET /_api/system/metrics/preview",
+        "GET /_api/system/notifications",
+        "GET /_api/system/page-problems",
+        "GET /_api/system/page-problems/checks",
+        "GET /_api/system/scim",
+        "GET /_api/system/scim/status",
+        "GET /_api/system/search",
+        "GET /_api/system/security",
+        "GET /_api/system/security/csp-reports",
+        "GET /_api/tags",
+        "GET /_api/users",
+        "GET /_api/users/defaults",
+        "GET /_api/users/lookup",
+        "GET /_api/users/newest",
+        "GET /_api/users/profile",
+        "GET /_api/users/profile/auth",
+        "GET /_api/users/profile/editor-settings/not-an-id",
+        "GET /_api/users/profile/editor-settings/{id}",
+        "GET /_api/users/profile/groups",
+        "GET /_api/users/recent-logins",
+        "GET /_api/users/{id}",
+        "GET /_api/users/{id}/tokens",
+        "POST /_api/api-keys",
+        "POST /_api/api-keys/{id}/revoke",
+        "POST /_api/authentication/strategies",
+        "POST /_api/groups",
+        "POST /_api/groups/{id}/users/{id}",
+        "POST /_api/hooks",
+        "POST /_api/icons/sets",
+        "POST /_api/icons/sets/refresh",
+        "POST /_api/import/hedgedoc",
+        "POST /_api/import/match-users",
+        "POST /_api/import/preflight",
+        "POST /_api/import/sessions",
+        "POST /_api/import/sessions/{id}/abandon",
+        "POST /_api/import/sessions/{id}/blobs/{id}",
+        "POST /_api/import/sessions/{id}/finish",
+        "POST /_api/import/sessions/{id}/sites/{siteId}/streams/{id}",
+        "POST /_api/import/sessions/{id}/streams/{id}",
+        "POST /_api/import/sessions/{id}/uploads",
+        "POST /_api/locales/fetch",
+        "POST /_api/locales/upload",
+        "POST /_api/locales/{id}/install",
+        "POST /_api/mail/test",
+        "POST /_api/scheduler/jobs/{id}/retry",
+        "POST /_api/scheduler/schedule/{id}/run",
+        "POST /_api/sites",
+        "POST /_api/sites/{siteId}/approvals/rules",
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/approve",
+        "POST /_api/sites/{siteId}/blocks/import",
+        "POST /_api/sites/{siteId}/defaults/toc-depth/apply",
+        "POST /_api/sites/{siteId}/notes/_review/purge",
+        "POST /_api/sites/{siteId}/storage/targets/{id}/actions/{id}",
+        "POST /_api/system/api-keys/purge",
+        "POST /_api/system/cache/flush",
+        "POST /_api/system/certificates",
+        "POST /_api/system/checkForUpdate",
+        "POST /_api/system/content-fixes",
+        "POST /_api/system/content-fixes/preview",
+        "POST /_api/system/empty-folders/purge",
+        "POST /_api/system/extensions/{id}/install",
+        "POST /_api/system/history/purge",
+        "POST /_api/system/page-links/rebuild",
+        "POST /_api/system/page-ratings/rebuild",
+        "POST /_api/system/page-renders",
+        "POST /_api/system/page-renders/sources",
+        "POST /_api/system/sample-content/comments",
+        "POST /_api/system/sample-content/icons",
+        "POST /_api/system/sample-content/purge",
+        "POST /_api/system/search/rebuild",
+        "POST /_api/system/security/csp-preview",
+        "POST /_api/system/sessions/invalidate",
+        "POST /_api/system/unbound-users/purge",
+        "POST /_api/system/websockets/disconnect",
+        "POST /_api/users",
+        "POST /_api/users/profile/passkeys",
+        "POST /_api/users/profile/passkeys/challenge",
+        "POST /_api/users/profile/tfa",
+        "POST /_api/users/{id}/send-welcome-email",
+        "PUT /_api/audit/config",
+        "PUT /_api/authentication/config",
+        "PUT /_api/authentication/strategies/{id}",
+        "PUT /_api/groups/{id}",
+        "PUT /_api/hooks/{id}",
+        "PUT /_api/icons/sets/{id}",
+        "PUT /_api/locales/{id}/aliases",
+        "PUT /_api/mail/config",
+        "PUT /_api/sites/{siteId}",
+        "PUT /_api/sites/{siteId}/analytics",
+        "PUT /_api/sites/{siteId}/approvals/rules/{id}",
+        "PUT /_api/sites/{siteId}/blocks",
+        "PUT /_api/sites/{siteId}/comments",
+        "PUT /_api/sites/{siteId}/images/{id}",
+        "PUT /_api/sites/{siteId}/mcp",
+        "PUT /_api/sites/{siteId}/navigation/{id}",
+        "PUT /_api/sites/{siteId}/storage",
+        "PUT /_api/sites/{siteId}/theme",
+        "PUT /_api/system/api",
+        "PUT /_api/system/content-fixes/{id}",
+        "PUT /_api/system/flags",
+        "PUT /_api/system/mcp",
+        "PUT /_api/system/metrics",
+        "PUT /_api/system/notifications",
+        "PUT /_api/system/page-renders/{id}",
+        "PUT /_api/system/scim",
+        "PUT /_api/system/search",
+        "PUT /_api/system/security",
+        "PUT /_api/users/defaults",
+        "PUT /_api/users/profile",
+        "PUT /_api/users/profile/avatar",
+        "PUT /_api/users/profile/editor-settings/not-an-id",
+        "PUT /_api/users/profile/editor-settings/{id}",
+        "PUT /_api/users/profile/password",
+        "PUT /_api/users/profile/password-login",
+        "PUT /_api/users/{id}",
+        "PUT /_api/users/{id}/password"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Uploading an asset requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "malformed id",
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/not-an-id/assets",
+        "POST /_api/sites/{id}/assets"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Uploading an asset requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/assets"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Using live notes requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id",
+        "wrong content type"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/notes/{id}",
+        "GET /_api/sites/{siteId}/notes/{id}",
+        "GET /_api/sites/{siteId}/notes/{id}/revisions",
+        "GET /_api/sites/{siteId}/notes/{id}/revisions/{id}",
+        "POST /_api/sites/{siteId}/notes",
+        "PUT /_api/sites/{siteId}/notes/{id}/access"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Watching a page requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/pages/{id}/watch",
+        "GET /_api/sites/{id}/watching",
+        "PUT /_api/sites/{siteId}/pages/{id}/watch"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Watching a page requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/pages/{id}/watch",
+        "GET /_api/sites/{siteId}/watching",
+        "PUT /_api/sites/{siteId}/pages/{id}/watch"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Withdrawing an idea requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/feedback/ideas/{id}"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "Withdrawing an idea requires a logged in user."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/feedback/ideas/{id}"
+      ]
+    },
+    {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "UnauthorizedError",
+        "statusCode": 401,
+        "message": "You must be signed in to look up users to mention."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{id}/comments/mentions",
+        "GET /_api/sites/{siteId}/comments/mentions"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "Fixing content requires a logged in user. API keys act for groups rather than for a user, so they cannot be used for this — use a personal access token instead."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PUT /_api/system/content-fixes/{id}"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This endpoint cannot be used with a personal access token."
+      },
+      "causes": [
+        "token without the scope",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/authentication/strategies/{id}",
+        "DELETE /_api/groups/{id}",
+        "DELETE /_api/groups/{id}/users/{id}",
+        "DELETE /_api/hooks/{id}",
+        "DELETE /_api/icons/cache",
+        "DELETE /_api/icons/sets/{id}",
+        "DELETE /_api/locales/{id}",
+        "DELETE /_api/scheduler/upcoming/{id}",
+        "DELETE /_api/sites/{id}",
+        "DELETE /_api/sites/{siteId}",
+        "DELETE /_api/sites/{siteId}/approvals/rules/{id}",
+        "DELETE /_api/sites/{siteId}/blocks/{id}",
+        "DELETE /_api/sites/{siteId}/images/{id}",
+        "DELETE /_api/sites/{siteId}/navigation/{id}",
+        "DELETE /_api/sites/{siteId}/notes/{id}",
+        "DELETE /_api/system/mcp/clients/{id}",
+        "DELETE /_api/system/security/csp-reports",
+        "DELETE /_api/users/profile/passkeys/{id}",
+        "DELETE /_api/users/profile/tfa/{id}",
+        "DELETE /_api/users/profile/tokens/{id}",
+        "DELETE /_api/users/{id}",
+        "DELETE /_api/users/{id}/tfa",
+        "DELETE /_api/users/{id}/tokens/{id}",
+        "GET /_api/api-keys",
+        "GET /_api/audit",
+        "GET /_api/audit/actions",
+        "GET /_api/audit/config",
+        "GET /_api/audit/export",
+        "GET /_api/authentication/config",
+        "GET /_api/authentication/modules",
+        "GET /_api/authentication/strategies",
+        "GET /_api/authentication/strategies/{id}",
+        "GET /_api/feedback/boards",
+        "GET /_api/groups",
+        "GET /_api/groups/lookup",
+        "GET /_api/groups/{id}",
+        "GET /_api/groups/{id}/users",
+        "GET /_api/hooks",
+        "GET /_api/hooks/events",
+        "GET /_api/hooks/{id}",
+        "GET /_api/icons/available-sets",
+        "GET /_api/icons/cache",
+        "GET /_api/import/sessions/{id}",
+        "GET /_api/mail/config",
+        "GET /_api/oauth/authorize",
+        "GET /_api/pages/newest",
+        "GET /_api/pages/recent",
+        "GET /_api/scheduler/jobs",
+        "GET /_api/scheduler/schedule",
+        "GET /_api/scheduler/upcoming",
+        "GET /_api/sites",
+        "GET /_api/sites/{id}/analytics",
+        "GET /_api/sites/{id}/approvals/rules",
+        "GET /_api/sites/{id}/comments",
+        "GET /_api/sites/{id}/mcp",
+        "GET /_api/sites/{id}/navigation",
+        "GET /_api/sites/{id}/notes",
+        "GET /_api/sites/{id}/notes/_access",
+        "GET /_api/sites/{id}/notes/_resolve",
+        "GET /_api/sites/{id}/notes/_review",
+        "GET /_api/sites/{id}/storage",
+        "GET /_api/sites/{id}/storage/status",
+        "GET /_api/sites/{siteId}/analytics",
+        "GET /_api/sites/{siteId}/approvals/rules",
+        "GET /_api/sites/{siteId}/comments",
+        "GET /_api/sites/{siteId}/mcp",
+        "GET /_api/sites/{siteId}/navigation",
+        "GET /_api/sites/{siteId}/notes",
+        "GET /_api/sites/{siteId}/notes/_access",
+        "GET /_api/sites/{siteId}/notes/_resolve",
+        "GET /_api/sites/{siteId}/notes/_review",
+        "GET /_api/sites/{siteId}/notes/_review/{id}",
+        "GET /_api/sites/{siteId}/notes/{id}",
+        "GET /_api/sites/{siteId}/notes/{id}/revisions",
+        "GET /_api/sites/{siteId}/notes/{id}/revisions/{id}",
+        "GET /_api/sites/{siteId}/storage",
+        "GET /_api/sites/{siteId}/storage/status",
+        "GET /_api/system/api",
+        "GET /_api/system/certificates",
+        "GET /_api/system/extensions",
+        "GET /_api/system/info",
+        "GET /_api/system/instances",
+        "GET /_api/system/mcp",
+        "GET /_api/system/mcp/clients",
+        "GET /_api/system/mcp/contributions",
+        "GET /_api/system/mcp/status",
+        "GET /_api/system/metrics",
+        "GET /_api/system/metrics/preview",
+        "GET /_api/system/notifications",
+        "GET /_api/system/page-problems",
+        "GET /_api/system/page-problems/checks",
+        "GET /_api/system/scim",
+        "GET /_api/system/scim/status",
+        "GET /_api/system/search",
+        "GET /_api/system/security",
+        "GET /_api/system/security/csp-reports",
+        "GET /_api/tags",
+        "GET /_api/users",
+        "GET /_api/users/defaults",
+        "GET /_api/users/lookup",
+        "GET /_api/users/newest",
+        "GET /_api/users/profile/auth",
+        "GET /_api/users/profile/tokens",
+        "GET /_api/users/recent-logins",
+        "GET /_api/users/{id}",
+        "GET /_api/users/{id}/tokens",
+        "POST /_api/api-keys",
+        "POST /_api/api-keys/{id}/revoke",
+        "POST /_api/authentication/strategies",
+        "POST /_api/groups",
+        "POST /_api/groups/{id}/users/{id}",
+        "POST /_api/hooks",
+        "POST /_api/icons/sets",
+        "POST /_api/icons/sets/refresh",
+        "POST /_api/import/hedgedoc",
+        "POST /_api/import/match-users",
+        "POST /_api/import/preflight",
+        "POST /_api/import/sessions",
+        "POST /_api/import/sessions/{id}/abandon",
+        "POST /_api/import/sessions/{id}/blobs/{id}",
+        "POST /_api/import/sessions/{id}/finish",
+        "POST /_api/import/sessions/{id}/sites/{siteId}/streams/{id}",
+        "POST /_api/import/sessions/{id}/streams/{id}",
+        "POST /_api/import/sessions/{id}/uploads",
+        "POST /_api/locales/fetch",
+        "POST /_api/locales/upload",
+        "POST /_api/locales/{id}/install",
+        "POST /_api/mail/test",
+        "POST /_api/oauth/authorize",
+        "POST /_api/scheduler/jobs/{id}/retry",
+        "POST /_api/scheduler/schedule/{id}/run",
+        "POST /_api/sites",
+        "POST /_api/sites/{id}/approvals/rules",
+        "POST /_api/sites/{id}/blocks/import",
+        "POST /_api/sites/{id}/defaults/toc-depth/apply",
+        "POST /_api/sites/{id}/notes",
+        "POST /_api/sites/{id}/notes/_review/purge",
+        "POST /_api/sites/{siteId}/approvals/rules",
+        "POST /_api/sites/{siteId}/blocks/import",
+        "POST /_api/sites/{siteId}/defaults/toc-depth/apply",
+        "POST /_api/sites/{siteId}/notes",
+        "POST /_api/sites/{siteId}/notes/_review/purge",
+        "POST /_api/sites/{siteId}/notes/{id}/images",
+        "POST /_api/sites/{siteId}/pages/{id}/unlock",
+        "POST /_api/sites/{siteId}/storage/targets/{id}/actions/{id}",
+        "POST /_api/system/api-keys/purge",
+        "POST /_api/system/cache/flush",
+        "POST /_api/system/certificates",
+        "POST /_api/system/checkForUpdate",
+        "POST /_api/system/content-fixes",
+        "POST /_api/system/content-fixes/preview",
+        "POST /_api/system/empty-folders/purge",
+        "POST /_api/system/extensions/{id}/install",
+        "POST /_api/system/history/purge",
+        "POST /_api/system/page-links/rebuild",
+        "POST /_api/system/page-ratings/rebuild",
+        "POST /_api/system/page-renders",
+        "POST /_api/system/page-renders/sources",
+        "POST /_api/system/sample-content/comments",
+        "POST /_api/system/sample-content/icons",
+        "POST /_api/system/sample-content/purge",
+        "POST /_api/system/search/rebuild",
+        "POST /_api/system/security/csp-preview",
+        "POST /_api/system/sessions/invalidate",
+        "POST /_api/system/unbound-users/purge",
+        "POST /_api/system/websockets/disconnect",
+        "POST /_api/users",
+        "POST /_api/users/profile/passkeys",
+        "POST /_api/users/profile/passkeys/challenge",
+        "POST /_api/users/profile/tfa",
+        "POST /_api/users/profile/tokens",
+        "POST /_api/users/{id}/send-welcome-email",
+        "PUT /_api/audit/config",
+        "PUT /_api/authentication/config",
+        "PUT /_api/authentication/strategies/{id}",
+        "PUT /_api/groups/{id}",
+        "PUT /_api/hooks/{id}",
+        "PUT /_api/icons/sets/{id}",
+        "PUT /_api/locales/{id}/aliases",
+        "PUT /_api/mail/config",
+        "PUT /_api/sites/{id}",
+        "PUT /_api/sites/{id}/analytics",
+        "PUT /_api/sites/{id}/blocks",
+        "PUT /_api/sites/{id}/comments",
+        "PUT /_api/sites/{id}/mcp",
+        "PUT /_api/sites/{id}/storage",
+        "PUT /_api/sites/{id}/theme",
+        "PUT /_api/sites/{siteId}",
+        "PUT /_api/sites/{siteId}/analytics",
+        "PUT /_api/sites/{siteId}/approvals/rules/{id}",
+        "PUT /_api/sites/{siteId}/blocks",
+        "PUT /_api/sites/{siteId}/comments",
+        "PUT /_api/sites/{siteId}/images/{id}",
+        "PUT /_api/sites/{siteId}/mcp",
+        "PUT /_api/sites/{siteId}/navigation/{id}",
+        "PUT /_api/sites/{siteId}/notes/{id}/access",
+        "PUT /_api/sites/{siteId}/storage",
+        "PUT /_api/sites/{siteId}/theme",
+        "PUT /_api/system/api",
+        "PUT /_api/system/content-fixes/{id}",
+        "PUT /_api/system/flags",
+        "PUT /_api/system/mcp",
+        "PUT /_api/system/metrics",
+        "PUT /_api/system/notifications",
+        "PUT /_api/system/page-renders/{id}",
+        "PUT /_api/system/scim",
+        "PUT /_api/system/search",
+        "PUT /_api/system/security",
+        "PUT /_api/users/defaults",
+        "PUT /_api/users/profile/password",
+        "PUT /_api/users/profile/password-login",
+        "PUT /_api/users/profile/tfa",
+        "PUT /_api/users/{id}",
+        "PUT /_api/users/{id}/password"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the approvals:read scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/approvals/submissions",
+        "GET /_api/sites/{siteId}/approvals/submissions/{id}",
+        "GET /_api/sites/{siteId}/pages/{id}/submissions",
+        "GET /_api/sites/{siteId}/pages/{id}/suggestions/self"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the approvals:write scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/approve",
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/reject",
+        "PUT /_api/sites/{siteId}/pages/{id}/suggestions/self"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the assets:read scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/assets/{id}",
+        "GET /_api/sites/{siteId}/assets/{id}/content",
+        "GET /_api/sites/{siteId}/assets/{id}/editing"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the assets:write scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/assets/{id}",
+        "PATCH /_api/sites/{siteId}/assets/{id}",
+        "POST /_api/sites/{siteId}/assets",
+        "POST /_api/sites/{siteId}/assets/{id}/edit",
+        "POST /_api/sites/{siteId}/assets/{id}/resize"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the comments:read scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/comments/mentions",
+        "GET /_api/sites/{siteId}/pages/{id}/comments",
+        "GET /_api/sites/{siteId}/users/{id}/comments"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the comments:write scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/annotations/{id}",
+        "DELETE /_api/sites/{siteId}/comments/{id}",
+        "POST /_api/sites/{siteId}/pages/{id}/comments",
+        "PUT /_api/sites/{siteId}/annotations/{id}",
+        "PUT /_api/sites/{siteId}/annotations/{id}/resolved",
+        "PUT /_api/sites/{siteId}/comments/{id}"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the glossary:write scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/glossary/{id}",
+        "POST /_api/sites/{siteId}/glossary",
+        "PUT /_api/sites/{siteId}/glossary/{id}"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the navigation:read scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/navigation/pages/{id}/inherited",
+        "GET /_api/sites/{siteId}/navigation/path",
+        "GET /_api/sites/{siteId}/navigation/targets",
+        "GET /_api/sites/{siteId}/navigation/{id}",
+        "GET /_api/sites/{siteId}/navigation/{id}/parent"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the navigation:write scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "PUT /_api/sites/{siteId}/navigation/pages/{id}"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the pages:read scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "GET /_api/icons/search",
+        "GET /_api/icons/sets",
+        "GET /_api/icons/sets/{id}/icons",
+        "GET /_api/sites/{siteId}/blocks",
+        "GET /_api/sites/{siteId}/blogs/posts",
+        "GET /_api/sites/{siteId}/feedback/ideas",
+        "GET /_api/sites/{siteId}/feedback/ideas/{id}",
+        "GET /_api/sites/{siteId}/feedback/similar",
+        "GET /_api/sites/{siteId}/pages",
+        "GET /_api/sites/{siteId}/pages/alias/{id}",
+        "GET /_api/sites/{siteId}/pages/brokenLinks",
+        "GET /_api/sites/{siteId}/pages/deleted",
+        "GET /_api/sites/{siteId}/pages/id/{id}",
+        "GET /_api/sites/{siteId}/pages/include",
+        "GET /_api/sites/{siteId}/pages/locale-relations",
+        "GET /_api/sites/{siteId}/pages/search",
+        "GET /_api/sites/{siteId}/pages/suggest",
+        "GET /_api/sites/{siteId}/pages/suggest-path",
+        "GET /_api/sites/{siteId}/pages/templates",
+        "GET /_api/sites/{siteId}/pages/{id}",
+        "GET /_api/sites/{siteId}/pages/{id}/backlinks",
+        "GET /_api/sites/{siteId}/pages/{id}/history",
+        "GET /_api/sites/{siteId}/pages/{id}/history/{id}",
+        "GET /_api/sites/{siteId}/pages/{id}/links",
+        "GET /_api/sites/{siteId}/tags",
+        "GET /_api/sites/{siteId}/tree",
+        "GET /_api/sites/{siteId}/tree/browse",
+        "GET /_api/sites/{siteId}/tree/folders/{id}",
+        "GET /_api/sites/{siteId}/tree/graph",
+        "GET /_api/sites/{siteId}/tree/pages",
+        "GET /_api/sites/{siteId}/versions/{id}",
+        "POST /_api/sites/{siteId}/pages/userPermissions"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the pages:write scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/feedback/ideas/{id}",
+        "DELETE /_api/sites/{siteId}/pages/{id}",
+        "DELETE /_api/sites/{siteId}/pages/{id}/rating",
+        "DELETE /_api/sites/{siteId}/tree/folders/{id}",
+        "PATCH /_api/sites/{siteId}/feedback/ideas/{id}",
+        "PATCH /_api/sites/{siteId}/pages/{id}",
+        "PATCH /_api/sites/{siteId}/tree/folders/{id}",
+        "POST /_api/icons/materialize",
+        "POST /_api/sites/{siteId}/feedback/ideas",
+        "POST /_api/sites/{siteId}/pages",
+        "POST /_api/sites/{siteId}/pages/{id}/render",
+        "POST /_api/sites/{siteId}/pages/{id}/restore",
+        "POST /_api/sites/{siteId}/tree/folders",
+        "POST /_api/sites/{siteId}/tree/folders/{id}/duplicate",
+        "PUT /_api/sites/{siteId}/feedback/ideas/{id}/status",
+        "PUT /_api/sites/{siteId}/pages/{id}/edit-lock",
+        "PUT /_api/sites/{siteId}/pages/{id}/editor",
+        "PUT /_api/sites/{siteId}/pages/{id}/lifecycle-rules",
+        "PUT /_api/sites/{siteId}/pages/{id}/ownership",
+        "PUT /_api/sites/{siteId}/pages/{id}/path",
+        "PUT /_api/sites/{siteId}/pages/{id}/rating",
+        "PUT /_api/sites/{siteId}/pages/{id}/reviewed",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/color",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/path"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the profile:read scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/notifications",
+        "GET /_api/sites/{siteId}/notifications/summary",
+        "GET /_api/sites/{siteId}/watching",
+        "GET /_api/users/profile",
+        "GET /_api/users/profile/editor-settings/{id}",
+        "GET /_api/users/profile/groups",
+        "GET /_api/users/profile/notifications",
+        "GET /_api/users/whoami",
+        "GET /_api/users/{id}/profile"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "This personal access token does not have the profile:write scope."
+      },
+      "causes": [
+        "token without the scope"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/notifications/{id}",
+        "DELETE /_api/sites/{siteId}/pages/{id}/watch",
+        "DELETE /_api/users/profile/avatar",
+        "PUT /_api/sites/{siteId}/notifications/read",
+        "PUT /_api/sites/{siteId}/pages/{id}/watch",
+        "PUT /_api/users/profile",
+        "PUT /_api/users/profile/avatar",
+        "PUT /_api/users/profile/editor-settings/{id}",
+        "PUT /_api/users/profile/notifications"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "You are not allowed to create a folder here."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/tree/folders"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "You are not allowed to list groups."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "GET /_api/groups"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "You are not allowed to list the blocks of this site."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/blocks"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "You are not allowed to look up icons."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "GET /_api/icons/sets",
+        "GET /_api/icons/sets/{id}/icons",
+        "POST /_api/icons/materialize"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "You are not allowed to manage the navigation of this page."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/navigation/pages/{id}/inherited",
+        "PUT /_api/sites/{siteId}/navigation/pages/{id}"
+      ]
+    },
+    {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ForbiddenError",
+        "statusCode": 403,
+        "message": "You may not edit the glossary in this locale."
+      },
+      "causes": [
+        "no token"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/glossary"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "API key does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/api-keys/{id}/revoke"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Approval rule does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/approvals/rules/{id}",
+        "PUT /_api/sites/{siteId}/approvals/rules/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Authentication strategy does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/authentication/strategies/{id}",
+        "GET /_api/authentication/strategies/{id}",
+        "PUT /_api/authentication/strategies/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Block does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/blocks/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Extension does not exist."
+      },
+      "causes": [
+        "malformed id",
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/system/extensions/not-an-id/install",
+        "POST /_api/system/extensions/{id}/install"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Group does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/groups/{id}",
+        "DELETE /_api/groups/{id}/users/{id}",
+        "GET /_api/groups/{id}",
+        "GET /_api/groups/{id}/users",
+        "POST /_api/groups/{id}/users/{id}",
+        "PUT /_api/groups/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Icon set has not been added."
+      },
+      "causes": [
+        "malformed id",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/icons/sets/not-an-id",
+        "DELETE /_api/icons/sets/{id}",
+        "PUT /_api/icons/sets/not-an-id",
+        "PUT /_api/icons/sets/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Job does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/scheduler/jobs/{id}/retry"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "No page has this id."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/pages/id/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "No page uses this alias."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/pages/alias/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "No pending job with this ID."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/scheduler/upcoming/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "No such import session."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/import/sessions/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Not Found"
+      },
+      "causes": [
+        "no such method",
+        "no such route"
+      ],
+      "requests": [
+        "DELETE /_api/json",
+        "GET /_api/no-such-route"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Scheduled task does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/scheduler/schedule/{id}/run"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Site does not exist."
+      },
+      "causes": [
+        "malformed id",
+        "no token",
+        "token without the scope",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{id}",
+        "GET /_api/sites/{id}/analytics",
+        "GET /_api/sites/{id}/approvals/rules",
+        "GET /_api/sites/{id}/blocks",
+        "GET /_api/sites/{id}/comments",
+        "GET /_api/sites/{id}/glossary/access",
+        "GET /_api/sites/{id}/notes",
+        "GET /_api/sites/{id}/notes/_access",
+        "GET /_api/sites/{id}/notes/_review",
+        "GET /_api/sites/{id}/storage",
+        "GET /_api/sites/{id}/storage/status",
+        "POST /_api/sites/not-an-id/notes/not-an-id/images",
+        "POST /_api/sites/{id}/approvals/rules",
+        "POST /_api/sites/{id}/blocks/import",
+        "POST /_api/sites/{id}/defaults/toc-depth/apply",
+        "POST /_api/sites/{id}/notes",
+        "POST /_api/sites/{id}/notes/_review/purge",
+        "PUT /_api/sites/{id}",
+        "PUT /_api/sites/{id}/analytics",
+        "PUT /_api/sites/{id}/blocks",
+        "PUT /_api/sites/{id}/comments",
+        "PUT /_api/sites/{id}/storage",
+        "PUT /_api/sites/{id}/theme"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Storage target does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/storage/targets/{id}/actions/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "There is no such login provider."
+      },
+      "causes": [
+        "no token",
+        "token without the scope",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/auth/{id}/authorize"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This annotation does not exist."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/annotations/{id}",
+        "PUT /_api/sites/{siteId}/annotations/{id}",
+        "PUT /_api/sites/{siteId}/annotations/{id}/resolved"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This asset does not exist."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/assets/{id}",
+        "GET /_api/sites/{siteId}/assets/{id}",
+        "GET /_api/sites/{siteId}/assets/{id}/content",
+        "GET /_api/sites/{siteId}/assets/{id}/editing",
+        "PATCH /_api/sites/{siteId}/assets/{id}",
+        "POST /_api/sites/{siteId}/assets/{id}/resize"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This client does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/system/mcp/clients/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This comment does not exist."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/comments/{id}",
+        "PUT /_api/sites/{siteId}/comments/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This edit suggestion does not exist."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/approvals/submissions/{id}",
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/approve",
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/reject"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This folder does not exist."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/tree/folders/{id}",
+        "GET /_api/sites/{siteId}/tree/folders/{id}",
+        "PATCH /_api/sites/{siteId}/tree/folders/{id}",
+        "POST /_api/sites/{siteId}/tree/folders/{id}/duplicate",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/color",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/path"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This idea does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/feedback/ideas/{id}",
+        "GET /_api/sites/{siteId}/feedback/ideas/{id}",
+        "PATCH /_api/sites/{siteId}/feedback/ideas/{id}",
+        "PUT /_api/sites/{siteId}/feedback/ideas/{id}/status"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This login provider has no metadata to describe it."
+      },
+      "causes": [
+        "no token",
+        "token without the scope",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/auth/{id}/metadata"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This notification does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/notifications/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This page does not exist."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/pages/{id}",
+        "DELETE /_api/sites/{siteId}/pages/{id}/rating",
+        "GET /_api/sites/{siteId}/pages/{id}",
+        "GET /_api/sites/{siteId}/pages/{id}/backlinks",
+        "GET /_api/sites/{siteId}/pages/{id}/comments",
+        "GET /_api/sites/{siteId}/pages/{id}/history",
+        "GET /_api/sites/{siteId}/pages/{id}/history/{id}",
+        "GET /_api/sites/{siteId}/pages/{id}/links",
+        "GET /_api/sites/{siteId}/pages/{id}/submissions",
+        "GET /_api/sites/{siteId}/pages/{id}/suggestions/self",
+        "PATCH /_api/sites/{siteId}/pages/{id}",
+        "POST /_api/sites/{siteId}/pages/{id}/comments",
+        "POST /_api/sites/{siteId}/pages/{id}/render",
+        "PUT /_api/sites/{siteId}/pages/{id}/edit-lock",
+        "PUT /_api/sites/{siteId}/pages/{id}/editor",
+        "PUT /_api/sites/{siteId}/pages/{id}/lifecycle-rules",
+        "PUT /_api/sites/{siteId}/pages/{id}/ownership",
+        "PUT /_api/sites/{siteId}/pages/{id}/path",
+        "PUT /_api/sites/{siteId}/pages/{id}/rating",
+        "PUT /_api/sites/{siteId}/pages/{id}/reviewed",
+        "PUT /_api/sites/{siteId}/pages/{id}/suggestions/self",
+        "PUT /_api/sites/{siteId}/pages/{id}/watch"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This page is not in the recycle bin."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages/{id}/restore"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This page no longer exists."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "PUT /_api/system/page-renders/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This personal access token does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/users/{id}/tokens/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This site does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{id}/mcp",
+        "GET /_api/sites/{id}/notifications",
+        "GET /_api/sites/{id}/notifications/summary",
+        "GET /_api/sites/{id}/tree/browse",
+        "GET /_api/sites/{id}/tree/pages",
+        "POST /_api/sites/{id}/feedback/ideas",
+        "PUT /_api/sites/{id}/mcp",
+        "PUT /_api/sites/{id}/notifications/read"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This site has no glossary."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{id}/glossary"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This term does not exist."
+      },
+      "causes": [
+        "no token",
+        "token without the scope",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/glossary/{id}",
+        "GET /_api/sites/{siteId}/glossary/{id}",
+        "PUT /_api/sites/{siteId}/glossary/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "This version does not exist."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "GET /_api/sites/{siteId}/versions/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "User does not exist."
+      },
+      "causes": [
+        "no token",
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/users/{id}",
+        "DELETE /_api/users/{id}/tfa",
+        "GET /_api/users/{id}",
+        "GET /_api/users/{id}/profile",
+        "GET /_api/users/{id}/tokens",
+        "PUT /_api/users/{id}",
+        "PUT /_api/users/{id}/password"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "NotFoundError",
+        "statusCode": 404,
+        "message": "Webhook does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/hooks/{id}",
+        "GET /_api/hooks/{id}",
+        "PUT /_api/hooks/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "importNoSession",
+        "statusCode": 404,
+        "message": "No such import session."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/import/sessions/{id}/abandon",
+        "POST /_api/import/sessions/{id}/finish",
+        "POST /_api/import/sessions/{id}/uploads"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "localeNotInstalled",
+        "statusCode": 404,
+        "message": "Locale * is not installed."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/locales/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "localeNotInstalled",
+        "statusCode": 404,
+        "message": "Locale not-an-id is not installed."
+      },
+      "causes": [
+        "malformed id"
+      ],
+      "requests": [
+        "DELETE /_api/locales/not-an-id"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "navNotFound",
+        "statusCode": 404,
+        "message": "This navigation menu does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{siteId}/navigation/{id}",
+        "PUT /_api/sites/{siteId}/navigation/{id}"
+      ]
+    },
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "pageInvalidSite",
+        "statusCode": 404,
+        "message": "This site does not exist."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{id}/pages"
+      ]
+    },
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "ConflictError",
+        "statusCode": 409,
+        "message": "Cannot delete the last site. At least 1 site must exist at all times."
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "DELETE /_api/sites/{id}"
+      ]
+    },
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "pageDuplicatePath",
+        "statusCode": 409,
+        "message": "A page already exists at this path."
+      },
+      "causes": [
+        "duplicate",
+        "unusable value"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages"
+      ]
+    },
+    {
+      "status": 413,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "FastifyError",
+        "statusCode": 413,
+        "message": "Request body is too large"
+      },
+      "causes": [
+        "too large"
+      ],
+      "requests": [
+        "POST /_api/sites/{siteId}/pages"
+      ]
+    },
+    {
+      "status": 415,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "FastifyError",
+        "statusCode": 415,
+        "message": "Unsupported Media Type"
+      },
+      "causes": [
+        "wrong content type"
+      ],
+      "requests": [
+        "PATCH /_api/sites/{siteId}/assets/{id}",
+        "PATCH /_api/sites/{siteId}/feedback/ideas/{id}",
+        "PATCH /_api/sites/{siteId}/pages/{id}",
+        "PATCH /_api/sites/{siteId}/tree/folders/{id}",
+        "POST /_api/api-keys",
+        "POST /_api/authentication/strategies",
+        "POST /_api/groups",
+        "POST /_api/hooks",
+        "POST /_api/icons/materialize",
+        "POST /_api/icons/sets",
+        "POST /_api/mail/test",
+        "POST /_api/notifications/unsubscribe",
+        "POST /_api/oauth/authorize",
+        "POST /_api/sites",
+        "POST /_api/sites/{siteId}/approvals/rules",
+        "POST /_api/sites/{siteId}/approvals/submissions/{id}/approve",
+        "POST /_api/sites/{siteId}/assets/{id}/edit",
+        "POST /_api/sites/{siteId}/assets/{id}/resize",
+        "POST /_api/sites/{siteId}/defaults/toc-depth/apply",
+        "POST /_api/sites/{siteId}/feedback/ideas",
+        "POST /_api/sites/{siteId}/glossary",
+        "POST /_api/sites/{siteId}/pages",
+        "POST /_api/sites/{siteId}/pages/userPermissions",
+        "POST /_api/sites/{siteId}/pages/{id}/comments",
+        "POST /_api/sites/{siteId}/pages/{id}/restore",
+        "POST /_api/sites/{siteId}/tree/folders",
+        "POST /_api/sites/{siteId}/tree/folders/{id}/duplicate",
+        "POST /_api/system/content-fixes",
+        "POST /_api/system/content-fixes/preview",
+        "POST /_api/system/history/purge",
+        "POST /_api/system/page-renders/sources",
+        "POST /_api/system/sample-content/comments",
+        "POST /_api/system/sample-content/icons",
+        "POST /_api/system/sample-content/purge",
+        "POST /_api/system/security/csp-preview",
+        "POST /_api/users",
+        "POST /_api/users/profile/passkeys",
+        "POST /_api/users/profile/tfa",
+        "POST /_api/users/profile/tokens",
+        "POST /_api/users/{id}/send-welcome-email",
+        "PUT /_api/audit/config",
+        "PUT /_api/authentication/config",
+        "PUT /_api/authentication/strategies/{id}",
+        "PUT /_api/groups/{id}",
+        "PUT /_api/hooks/{id}",
+        "PUT /_api/icons/sets/{id}",
+        "PUT /_api/locales/{id}/aliases",
+        "PUT /_api/mail/config",
+        "PUT /_api/sites/{siteId}",
+        "PUT /_api/sites/{siteId}/analytics",
+        "PUT /_api/sites/{siteId}/annotations/{id}",
+        "PUT /_api/sites/{siteId}/annotations/{id}/resolved",
+        "PUT /_api/sites/{siteId}/approvals/rules/{id}",
+        "PUT /_api/sites/{siteId}/comments",
+        "PUT /_api/sites/{siteId}/comments/{id}",
+        "PUT /_api/sites/{siteId}/feedback/ideas/{id}/status",
+        "PUT /_api/sites/{siteId}/glossary/{id}",
+        "PUT /_api/sites/{siteId}/mcp",
+        "PUT /_api/sites/{siteId}/navigation/pages/{id}",
+        "PUT /_api/sites/{siteId}/navigation/{id}",
+        "PUT /_api/sites/{siteId}/notifications/read",
+        "PUT /_api/sites/{siteId}/pages/{id}/edit-lock",
+        "PUT /_api/sites/{siteId}/pages/{id}/editor",
+        "PUT /_api/sites/{siteId}/pages/{id}/lifecycle-rules",
+        "PUT /_api/sites/{siteId}/pages/{id}/ownership",
+        "PUT /_api/sites/{siteId}/pages/{id}/path",
+        "PUT /_api/sites/{siteId}/pages/{id}/rating",
+        "PUT /_api/sites/{siteId}/pages/{id}/suggestions/self",
+        "PUT /_api/sites/{siteId}/storage",
+        "PUT /_api/sites/{siteId}/theme",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/color",
+        "PUT /_api/sites/{siteId}/tree/folders/{id}/path",
+        "PUT /_api/system/api",
+        "PUT /_api/system/content-fixes/{id}",
+        "PUT /_api/system/flags",
+        "PUT /_api/system/mcp",
+        "PUT /_api/system/metrics",
+        "PUT /_api/system/notifications",
+        "PUT /_api/system/page-renders/{id}",
+        "PUT /_api/system/scim",
+        "PUT /_api/system/search",
+        "PUT /_api/system/security",
+        "PUT /_api/users/defaults",
+        "PUT /_api/users/profile",
+        "PUT /_api/users/profile/editor-settings/{id}",
+        "PUT /_api/users/profile/notifications",
+        "PUT /_api/users/profile/password",
+        "PUT /_api/users/profile/password-login",
+        "PUT /_api/users/profile/tfa",
+        "PUT /_api/users/{id}",
+        "PUT /_api/users/{id}/password"
+      ]
+    },
+    {
+      "status": 429,
+      "contentType": "application/json; charset=utf-8",
+      "retryAfter": "900",
+      "body": {
+        "ok": false,
+        "error": "TooManyRequestsError",
+        "statusCode": 429,
+        "message": "Too many attempts. Try again in 15 minute(s)."
+      },
+      "causes": [
+        "body is a list",
+        "malformed JSON",
+        "malformed id",
+        "missing fields",
+        "no token",
+        "repeated wrong password",
+        "token without the scope",
+        "unknown id",
+        "wrong content type",
+        "wrong types"
+      ],
+      "requests": [
+        "GET /_api/auth/not-an-id/callback",
+        "GET /_api/auth/{id}/callback",
+        "POST /_api/auth/not-an-id/callback",
+        "POST /_api/auth/{id}/callback",
+        "POST /_api/sites/not-an-id/auth/forgotPassword",
+        "POST /_api/sites/not-an-id/auth/passkey/challenge",
+        "POST /_api/sites/not-an-id/auth/register",
+        "POST /_api/sites/not-an-id/auth/resetPassword",
+        "POST /_api/sites/not-an-id/auth/verifyEmail",
+        "POST /_api/sites/not-an-id/pages/not-an-id/unlock",
+        "POST /_api/sites/{id}/auth/forgotPassword",
+        "POST /_api/sites/{id}/auth/passkey/challenge",
+        "POST /_api/sites/{id}/auth/register",
+        "POST /_api/sites/{id}/auth/resetPassword",
+        "POST /_api/sites/{id}/auth/verifyEmail",
+        "POST /_api/sites/{siteId}/auth/forgotPassword",
+        "POST /_api/sites/{siteId}/auth/passkey/challenge",
+        "POST /_api/sites/{siteId}/auth/register",
+        "POST /_api/sites/{siteId}/auth/resetPassword",
+        "POST /_api/sites/{siteId}/auth/verifyEmail",
+        "POST /_api/sites/{siteId}/pages/{id}/unlock",
+        "PUT /_api/sites/not-an-id/auth/changePassword",
+        "PUT /_api/sites/not-an-id/auth/login",
+        "PUT /_api/sites/not-an-id/auth/passkey/login",
+        "PUT /_api/sites/not-an-id/auth/tfa",
+        "PUT /_api/sites/{id}/auth/changePassword",
+        "PUT /_api/sites/{id}/auth/login",
+        "PUT /_api/sites/{id}/auth/passkey/login",
+        "PUT /_api/sites/{id}/auth/tfa",
+        "PUT /_api/sites/{siteId}/auth/changePassword",
+        "PUT /_api/sites/{siteId}/auth/login",
+        "PUT /_api/sites/{siteId}/auth/passkey/login",
+        "PUT /_api/sites/{siteId}/auth/tfa"
+      ]
+    },
+    {
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "ok": false,
+        "error": "Internal Server Error",
+        "statusCode": 500,
+        "message": "Internal Server error"
+      },
+      "causes": [
+        "unknown id"
+      ],
+      "requests": [
+        "POST /_api/sites/{id}/tree/folders"
+      ]
+    }
+  ],
+  "acceptedAnyway": {
+    "malformed id": [
+      "GET /_api/locales/not-an-id/strings",
+      "GET /_api/sites/not-an-id"
+    ],
+    "no token": [
+      "GET /_api/bootstrap",
+      "GET /_api/locales",
+      "GET /_api/locales/{id}/strings",
+      "GET /_api/notifications/unsubscribe",
+      "GET /_api/notifications/unsubscribe/info",
+      "GET /_api/sites/{siteId}/approvals/submissions",
+      "GET /_api/sites/{siteId}/auth/strategies",
+      "GET /_api/sites/{siteId}/glossary/access",
+      "GET /_api/sites/{siteId}/navigation/{id}",
+      "GET /_api/sites/{siteId}/navigation/{id}/parent",
+      "GET /_api/sites/{siteId}/notes/_access",
+      "GET /_api/sites/{siteId}/pages",
+      "GET /_api/sites/{siteId}/pages/brokenLinks",
+      "GET /_api/sites/{siteId}/pages/search",
+      "GET /_api/sites/{siteId}/pages/templates",
+      "GET /_api/sites/{siteId}/pages/{id}/submissions",
+      "GET /_api/sites/{siteId}/tags",
+      "GET /_api/sites/{siteId}/tree",
+      "GET /_api/sites/{siteId}/tree/browse",
+      "GET /_api/sites/{siteId}/tree/graph",
+      "GET /_api/sites/{siteId}/tree/pages",
+      "GET /_api/sites/{siteId}/users/{id}/comments",
+      "GET /_api/system/flags",
+      "GET /_api/users/whoami",
+      "POST /_api/sites/{siteId}/auth/logout",
+      "POST /_api/sites/{siteId}/pages/userPermissions"
+    ],
+    "token without the scope": [
+      "GET /_api/bootstrap",
+      "GET /_api/locales",
+      "GET /_api/locales/{id}/strings",
+      "GET /_api/notifications/unsubscribe",
+      "GET /_api/notifications/unsubscribe/info",
+      "GET /_api/sites/{siteId}/auth/strategies",
+      "GET /_api/sites/{siteId}/glossary/access",
+      "GET /_api/system/flags",
+      "POST /_api/sites/{siteId}/auth/logout"
+    ],
+    "unknown id": [
+      "DELETE /_api/sites/{siteId}/pages/{id}/watch",
+      "GET /_api/locales/{id}/strings",
+      "GET /_api/sites/{id}/approvals/submissions",
+      "GET /_api/sites/{id}/comments/mentions",
+      "GET /_api/sites/{id}/navigation",
+      "GET /_api/sites/{id}/pages",
+      "GET /_api/sites/{id}/pages/brokenLinks",
+      "GET /_api/sites/{id}/pages/search",
+      "GET /_api/sites/{id}/pages/templates",
+      "GET /_api/sites/{id}/tags",
+      "GET /_api/sites/{id}/tree",
+      "GET /_api/sites/{id}/tree/graph",
+      "GET /_api/sites/{id}/watching",
+      "GET /_api/sites/{siteId}/navigation/{id}",
+      "GET /_api/sites/{siteId}/navigation/{id}/parent",
+      "GET /_api/sites/{siteId}/pages/{id}/submissions",
+      "GET /_api/sites/{siteId}/users/{id}/comments",
+      "GET /_api/users/profile/editor-settings/{id}",
+      "POST /_api/sites/{id}/auth/logout",
+      "POST /_api/sites/{id}/pages/userPermissions",
+      "PUT /_api/users/profile/editor-settings/{id}"
+    ],
+    "unusable value": [
+      "POST /_api/sites/{siteId}/pages"
+    ]
+  },
+  "notTriggered": [
+    "ERR_ACCOUNT_ALREADY_EXISTS",
+    "ERR_ACCOUNT_NOT_ALLOWED",
+    "ERR_ACR_NOT_SATISFIED",
+    "ERR_CHANGE_PASSWORD_FAILED",
+    "ERR_EMAIL_NOT_ALLOWED",
+    "ERR_EMAIL_NOT_VERIFIED",
+    "ERR_EXPIRED_VALIDATION_TOKEN",
+    "ERR_FORGOT_PASSWORD_DISABLED",
+    "ERR_FORGOT_PASSWORD_FAILED",
+    "ERR_INACTIVE_USER",
+    "ERR_INCORRECT_CURRENT_PASSWORD",
+    "ERR_INVALID_NAME",
+    "ERR_INVALID_USER",
+    "ERR_LOGIN_EXPIRED",
+    "ERR_LOGIN_RESTRICTED",
+    "ERR_MAIL_NOT_CONFIGURED",
+    "ERR_MAIL_SEND_FAILED",
+    "ERR_NOTIFICATIONS_NO_SECRET",
+    "ERR_NO_AUTHORIZATION_CODE",
+    "ERR_NO_EMAIL_FROM_PROVIDER",
+    "ERR_NO_ID_TOKEN",
+    "ERR_NO_OTHER_LOGIN_METHOD",
+    "ERR_NO_PROVIDER_ACCOUNT",
+    "ERR_NO_VERIFIED_EMAIL_FROM_PROVIDER",
+    "ERR_PASSKEY_NOT_SETUP",
+    "ERR_PASSWORD_LOGIN_NOT_APPLICABLE",
+    "ERR_PASSWORD_TOO_SHORT",
+    "ERR_PK_ALREADY_REGISTERED",
+    "ERR_PK_HOSTNAME_MISSING",
+    "ERR_PK_INSECURE_ORIGIN",
+    "ERR_PK_NAME_MISSING_OR_INVALID",
+    "ERR_PK_VERIFICATION_FAILED",
+    "ERR_PROVIDER_REQUEST_FAILED",
+    "ERR_REGISTRATION_DISABLED",
+    "ERR_REGISTRATION_FAILED",
+    "ERR_STRATEGY_MISCONFIGURED",
+    "ERR_TFA_ALREADY_ACTIVE",
+    "ERR_TFA_ENFORCED",
+    "ERR_TFA_FAILED",
+    "ERR_TFA_INCORRECT_TOKEN",
+    "ERR_TFA_INVALID_REQUEST",
+    "ERR_TFA_NOT_ACTIVE",
+    "ERR_TOKEN_EXCHANGE_FAILED",
+    "ERR_USER_NOT_VERIFIED",
+    "approvalRuleEmpty",
+    "approvalRuleEmptyName",
+    "approvalRuleEmptyPath",
+    "approvalRuleInvalidRegex",
+    "approvalRuleNoReviewers",
+    "approvalRuleNoSubmitters",
+    "assetAlreadyExists",
+    "assetChanged",
+    "assetInvalidFileName",
+    "assetInvalidSvg",
+    "assetIsPageExtension",
+    "assetLocaleNotStored",
+    "assetNameTakenByEntry",
+    "assetNameTakenByPage",
+    "assetNoContent",
+    "assetNoStorageTarget",
+    "blockConfigInvalid",
+    "blockNotFound",
+    "blockPackageConflict",
+    "blockPackageInvalid",
+    "feedbackCategoriesNotAllowed",
+    "feedbackIdeasOnly",
+    "feedbackStatusUnchanged",
+    "feedbackUnknownCategory",
+    "groupMembershipElevatedProtected",
+    "groupMembershipForbidden",
+    "groupMembershipSystemProtected",
+    "groupUpdateDuplicateRuleId",
+    "groupUpdateEmpty",
+    "groupUpdateInvalidName",
+    "groupUpdateInvalidRedirect",
+    "groupUpdatePermissionsForbidden",
+    "groupUpdateRootAdminPermissions",
+    "groupUpdateSystemPermission",
+    "imageEditInvalid",
+    "imageEditSharpMissing",
+    "imageEditTooLarge",
+    "imageEditUnreadable",
+    "imageEditUnsupported",
+    "imageResizeEnlarge",
+    "importBadBlobName",
+    "importBatchTooLarge",
+    "importBlobChecksum",
+    "importBlobTooLarge",
+    "importInvalidSite",
+    "importMissingIndex",
+    "importNoActor",
+    "importNoSites",
+    "importNothingSelected",
+    "importSessionClosed",
+    "importStreamNotSelected",
+    "importUnknownStream",
+    "importUnmappedSite",
+    "importUnsupportedSource",
+    "lifecycleBannerEmpty",
+    "lifecycleBannerTaken",
+    "lifecycleDuplicateAction",
+    "lifecycleInvalidPath",
+    "lifecycleNameMissing",
+    "lifecycleNoAction",
+    "lifecycleOnlyRemove",
+    "lifecycleRemoveAfterInvalid",
+    "lifecycleTagsEmpty",
+    "lifecycleTooManyRules",
+    "localeInUse",
+    "localeIsSource",
+    "localesOffline",
+    "navDeleteRoot",
+    "navInvalidPage",
+    "navLinkTargetInvalid",
+    "navMenuNested",
+    "navMenuNoTarget",
+    "navMenuSelfTarget",
+    "navMenuTargetForbidden",
+    "navMenuTargetInvalid",
+    "navNoInheritedMenu",
+    "noteExists",
+    "noteImageInvalid",
+    "noteKeyInvalid",
+    "noteNotFound",
+    "notePrivate",
+    "noteWriteForbidden",
+    "notesForbidden",
+    "pageAlreadyUsesEditor",
+    "pageBlogIntroTooLong",
+    "pageBlogInvalidDepth",
+    "pageBlogInvalidPerPage",
+    "pageDuplicateAlias",
+    "pageEditLocked",
+    "pageEditorNotInterchangeable",
+    "pageEmptyContent",
+    "pageFeedbackIntroTooLong",
+    "pageFeedbackInvalidPerPage",
+    "pageFeedbackSubmitNoticeTooLong",
+    "pageFeedbackTooManyCategories",
+    "pageInvalidAlias",
+    "pageInvalidPath",
+    "pageLocaleRelationConflict",
+    "pageLocaleRelationDuplicate",
+    "pageLocaleRelationNotFound",
+    "pageMissingScheduledDates",
+    "pageNameTakenByAsset",
+    "pageNotDeleted",
+    "pageOwnerInvalid",
+    "pageOwnersTooMany",
+    "pageRedirectInvalid",
+    "pageRedirectInvalidPath",
+    "pageRedirectInvalidUrl",
+    "pageRedirectMissingTarget",
+    "pageRestoreStale",
+    "pageTitleMissing",
+    "renderPuppeteerMissing",
+    "renderTimeout",
+    "renderUnsupportedEditor",
+    "samlMetadataIncomplete",
+    "siteCreateDuplicateCatchAll",
+    "siteCreateInvalidHostname",
+    "siteCreateInvalidTitle",
+    "siteImageEmpty",
+    "siteImageInvalidImage",
+    "siteImageInvalidSvg",
+    "siteUpdateDuplicateCatchAll",
+    "siteUpdateDuplicateHostname",
+    "siteUpdateInvalidRedirect",
+    "siteUpdateInvalidTitle",
+    "siteUpdateMaintenanceGuests",
+    "siteUpdateMaintenanceLockout",
+    "siteUpdateNoActiveLocale",
+    "siteUpdatePrimaryLocaleNotActive",
+    "siteUpdateUnknownGroup",
+    "siteUpdateUnknownLocale",
+    "suggestionGuestEmailInvalid",
+    "suggestionGuestNameMissing",
+    "tagInvalid",
+    "treeEntryDuplicate",
+    "treeFolderConflict",
+    "treeFolderDuplicate",
+    "treeFolderHasLockedPages",
+    "treeFolderIntoItself",
+    "treeInvalidDepth",
+    "treeInvalidFolder",
+    "treeInvalidHue",
+    "treeInvalidLimit",
+    "treeInvalidOffset",
+    "treeInvalidParent",
+    "treeInvalidPath",
+    "treeInvalidTitle",
+    "treeReservedPath",
+    "userAvatarEmpty",
+    "userAvatarInvalidImage",
+    "userCreateInvalidName",
+    "userCreateWelcomeEmailUnavailable",
+    "userDefaultsEmpty",
+    "userDefaultsInvalidTimezone",
+    "userElevatedProtected",
+    "userHandleInvalid",
+    "userHandleTaken",
+    "userProfileEmpty",
+    "userProfileInvalidName",
+    "userProfileInvalidTimezone",
+    "userSystemProtected",
+    "userUpdateDuplicateEmail",
+    "userUpdateEmpty"
+  ]
+}

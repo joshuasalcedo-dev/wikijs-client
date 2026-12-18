@@ -1,8 +1,6 @@
 package io.joshuasalcedo.wikijs.client;
 
 import org.asynchttpclient.Response;
-import tools.jackson.core.JacksonException;
-import tools.jackson.databind.json.JsonMapper;
 
 import java.lang.reflect.RecordComponent;
 import java.util.Collection;
@@ -90,12 +88,7 @@ public final class LoggingResponseHandler<T> implements ResponseHandler<T> {
         if (!(error instanceof WikiJsApiException api)) {
             return error.getClass().getSimpleName() + ": " + error.getMessage();
         }
-        String message = "";
-        try {
-            message = JsonMapper.shared().readTree(api.responseBody()).path("message").asString("");
-        } catch (JacksonException e) {
-            // Not JSON, for example an error page of a proxy. The status has to do.
-        }
-        return "HTTP " + api.statusCode() + (message.isEmpty() ? "" : " " + message);
+        // Without a name it did not come from Wiki.js, but for example from a proxy, as a whole page.
+        return "HTTP " + api.statusCode() + (api.error() == null ? "" : " " + api.serverMessage());
     }
 }

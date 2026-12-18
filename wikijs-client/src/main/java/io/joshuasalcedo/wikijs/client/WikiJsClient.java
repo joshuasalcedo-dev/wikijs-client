@@ -6,6 +6,7 @@ import org.asynchttpclient.Request;
 import org.asynchttpclient.RequestBuilder;
 import org.asynchttpclient.Response;
 import io.joshuasalcedo.wikijs.property.ClientConfiguration;
+import tools.jackson.core.JacksonException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.cfg.EnumFeature;
 import tools.jackson.databind.json.JsonMapper;
@@ -91,7 +92,8 @@ public final class WikiJsClient implements AutoCloseable {
      * @param path     path relative to the configured host, starting with "/"
      * @param jsonBody JSON body, or null for none
      * @param handler handler for this request, or null for none
-     * @return future that completes after the handler, if any, has been called
+     * @return future that completes after the handler, if any, has been called. It only fails, with
+     *         {@link WikiJsConnectionException}, if there is no answer.
      */
     public CompletableFuture<Response> send(
             String method, String path, String jsonBody, ResponseHandler<Response> handler) {
@@ -104,7 +106,7 @@ public final class WikiJsClient implements AutoCloseable {
 
     /**
      * Sends a typed request. Used by the generated API classes. An HTTP error status fails the call
-     * with {@link WikiJsApiException}.
+     * with a {@link WikiJsApiException}, and any other failure with another {@link WikiJsException}.
      *
      * @param handler handler for this request, or null for none
      */
@@ -139,11 +141,15 @@ public final class WikiJsClient implements AutoCloseable {
             T result = null;
             Throwable failure = error instanceof CompletionException && error.getCause() != null
                     ? error.getCause() : error;
-            if (failure == null) {
+            if (failure != null) {
+                failure = new WikiJsConnectionException(describe(request), failure);
+            } else {
                 try {
                     result = decoder.apply(response);
-                } catch (RuntimeException e) {
+                } catch (WikiJsException e) {
                     failure = e;
+                } catch (JacksonException e) {
+                    failure = new WikiJsInvalidResponseException(describe(request), response.getResponseBody(), e);
                 }
             }
             RequestInfo info = new RequestInfo(request.getMethod(), request.getUri().getPath(),
@@ -159,6 +165,11 @@ public final class WikiJsClient implements AutoCloseable {
         }, ASYNC);
     }
 
+    /** Without the query, which may hold search terms. */
+    private static String describe(Request request) {
+        return request.getMethod() + " " + request.getUri().getPath();
+    }
+
     private static Class<?> rawClass(Type type) {
         return type instanceof ParameterizedType parameterized
                 ? (Class<?>) parameterized.getRawType() : (Class<?>) type;
@@ -170,8 +181,8 @@ public final class WikiJsClient implements AutoCloseable {
         int status = response.getStatusCode();
         boolean raw = type == Response.class;
         if (status < 200 || status >= (raw ? 400 : 300)) {
-            throw new WikiJsApiException(
-                    request.method + " " + request.path(), status, response.getResponseBody());
+            throw WikiJsApiException.of(request.method + " " + request.path(), status,
+                    response.getHeader("Retry-After"), response.getHeader("Location"), response.getResponseBody());
         }
         if (raw) {
             return (T) response;

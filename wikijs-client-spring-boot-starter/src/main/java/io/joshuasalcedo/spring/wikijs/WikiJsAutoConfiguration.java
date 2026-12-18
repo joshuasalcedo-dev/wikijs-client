@@ -1,4 +1,4 @@
-package io.joshuasalcedo.wikijs.spring;
+package io.joshuasalcedo.spring.wikijs;
 
 import io.joshuasalcedo.wikijs.api.WikiJsApi;
 import io.joshuasalcedo.wikijs.client.ResponseHandler;
