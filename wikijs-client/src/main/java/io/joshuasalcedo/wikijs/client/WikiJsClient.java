@@ -25,7 +25,8 @@ import java.util.function.Function;
 import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL;
 
 /**
- * Singleton HTTP client for Wiki.js. Call {@link #initialize} once, then {@link #getInstance} anywhere.
+ * HTTP client for Wiki.js. Usually a singleton: call {@link #initialize} once, then {@link #getInstance} anywhere.
+ * {@link #create} makes separate clients, for example for a second wiki.
  */
 public final class WikiJsClient implements AutoCloseable {
 
@@ -54,6 +55,11 @@ public final class WikiJsClient implements AutoCloseable {
         this.httpClient = Dsl.asyncHttpClient(Dsl.config()
                 .setConnectTimeout(Duration.ofSeconds(5))
                 .setRequestTimeout(Duration.ofSeconds(30)));
+    }
+
+    /** Creates a client that is independent of the singleton. The caller closes it. */
+    public static WikiJsClient create(ClientConfiguration configuration) {
+        return new WikiJsClient(Objects.requireNonNull(configuration, "configuration"));
     }
 
     /**
@@ -194,7 +200,7 @@ public final class WikiJsClient implements AutoCloseable {
         return new McpSetup(baseUrl + "/_mcp");
     }
 
-    /** Closes the connections and clears the singleton, so it can be initialized again. */
+    /** Closes the connections. If this is the singleton, it can be initialized again. */
     @Override
     public void close() throws IOException {
         synchronized (WikiJsClient.class) {

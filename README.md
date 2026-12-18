@@ -6,6 +6,15 @@ the OpenAPI spec of Wiki.js 3.10.1. It does not work with Wiki.js 2, which has a
 > **Status:** not released yet. The methods have been checked against a mock server built from the spec, not yet
 > against a running Wiki.js.
 
+## Versions
+
+All modules have the version of Wiki.js whose API they are generated from. A fix in between adds a fourth number, such as
+`3.10.1.1`.
+
+| Version | Wiki.js | Spring Boot (starter) | Java |
+|---|---|---|---|
+| 3.10.1 | 3.10.1 | 4.2.0 | 25 |
+
 ## Install
 
 Needs Java 25. Until the first release, build it yourself:
@@ -20,7 +29,7 @@ mvn install
 <dependency>
     <groupId>io.joshuasalcedo</groupId>
     <artifactId>wikijs-client</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>3.10.1-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -42,6 +51,10 @@ Page page = api.pages().getPagesByPageIdOrHash(siteId, pageId, null, null).join(
 Method names follow the HTTP method and path: `GET /_api/sites/{siteId}/pages/search` is `pages().getPagesSearch(...)`.
 
 Wiki.js refuses personal access tokens for its administration endpoints, whatever their scopes.
+
+For a second wiki, `WikiJsClient.create(...)` makes a client that is independent of the singleton.
+
+A page created or changed without `render` has no visible content until `pages().postPagesRender(...)` is called.
 
 ### Errors
 
@@ -66,6 +79,27 @@ GET /_api/sites -> FAILED: HTTP 404 nope (4 ms)
 
 `client.mcp()` returns the configuration that connects Claude Code, Cursor, VS Code, Codex, Gemini CLI and Windsurf to
 the MCP server built into Wiki.js, and the content of a `SKILL.md` and an `AGENTS.md`. None of them contain your token.
+
+## Spring Boot
+
+The starter has the same version as the client:
+
+```xml
+<dependency>
+    <groupId>io.joshuasalcedo</groupId>
+    <artifactId>wikijs-client-spring-boot-starter</artifactId>
+    <version>3.10.1-SNAPSHOT</version>
+</dependency>
+```
+
+```yaml
+wikijs:
+  host: https://wiki.example.com
+  token: ${WIKIJS_PAT}
+```
+
+Then inject `WikiJsApi`. Every `ResponseHandler` bean is registered with the publisher; a `ResponseHandler<Page>` only
+receives pages. `wikijs.enabled=false` turns the client off.
 
 ## Regenerate the API
 

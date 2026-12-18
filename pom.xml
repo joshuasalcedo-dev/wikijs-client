@@ -8,7 +8,8 @@
 
     <groupId>io.joshuasalcedo</groupId>
     <artifactId>wikijs-client-parent</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <!-- Follows Wiki.js, for all modules. A fix in between is 3.10.1.1. -->
+    <version>3.10.1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>Wiki.js Java Client Parent</name>
@@ -18,6 +19,7 @@
     <modules>
         <module>wikijs-client</module>
         <module>wikijs-client-cli</module>
+        <module>wikijs-client-spring-boot-starter</module>
     </modules>
 
     <licenses>
