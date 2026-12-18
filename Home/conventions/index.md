@@ -1,27 +1,20 @@
 # Conventions
 
-For everyone who works on the code, people and AI tools.
+The rules for working on the code, for people and AI tools. These are the most important ones, and the pages below have the rest.
 
-## Design
+- **Few dependencies.** Look for what is there before you add one. What only the program needs goes into `wikijs-client-cli`.
+- **Do not edit generated code.** Everything in `io.joshuasalcedo.wikijs.api` comes from `scripts/GenerateApi.java`. Change the script.
+- **Typed, not maps.** Requests and responses are records.
+- **Errors are sealed.** What goes wrong with the wiki is a `WikiJsException`. What a user of the program can fix is a `CliException` that says
+  what to do.
+- **Use existing tools** instead of copying what they do, such as `npx skills` and git.
+- **Test with a real Wiki.js** what depends on Wiki.js. Never weaken or delete a test to make it pass.
+- **No secrets** in code, tests, documentation or output.
+- **Nothing is published without the maintainer:** no push, no release, no public page.
+- **Simple, and only what is needed** (KISS, YAGNI). Nothing is built "for later".
+- **Say what is wanted before you build something bigger,** then take small steps that each work.
+- **Check your changes before a commit** with `conventions_check`. Repair what you broke, and report older places.
+- **Change the documentation with the code.**
 
-- Few dependencies. The library itself stays small, and what only the program needs goes into `wikijs-client-cli`.
-- The API classes are generated from `openapi.json` by a script. Do not edit them, change the script.
-- Requests run on virtual threads.
-- What the wiki refuses is a `WikiJsException`, which is sealed. What a user of the program did wrong is a `CliException` with a sentence that
-  says what to do.
-- All modules have the version of Wiki.js whose API they are generated from. A fix in between adds a fourth number.
-
-## The program
-
-- Use existing tools instead of copying them, such as `npx skills`.
-- Settings for people are TOML, and agents and plugins are YAML. JSON is only for data that the program makes.
-- Files of the program stay in `.wikijs` in the home directory.
-- Ask before changing something outside of it, and never replace what somebody else made.
-- Normal work in the wiki is allowed for AI tools. Creating and deleting sites, changing hostnames and deleting a lot need a permission.
-- Never print or save a token anywhere but in `credentials.json`.
-
-## Tests
-
-- Every command has a test against a pretended wiki. What depends on Wiki.js also has one against a real Wiki.js in a container.
-- A new subcommand changes the number in `WikiJsCliTest`.
-- `skills/wikijs/SKILL.md` has to be the same as the one in `McpSetup`.
+More: [Philosophy](/conventions/philosophy), [design patterns](/conventions/patterns), [Java](/conventions/java), [the program](/conventions/program), [tests](/conventions/testing),
+[decisions and their reasons](/decisions), [how to build](/contributing)

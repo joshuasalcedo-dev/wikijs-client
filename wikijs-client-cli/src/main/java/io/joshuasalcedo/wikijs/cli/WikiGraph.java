@@ -51,7 +51,9 @@ final class WikiGraph implements AutoCloseable {
 
     private static final JsonMapper JSON = new JsonMapper();
     private static final String VERSION = "1";
-    /** How far apart an edge puts its ends. Two pages in a folder have less to do with each other than two with a link. */
+    /**
+     * How far apart an edge puts its ends. Two pages in a folder have less to do with each other than two with a link.
+     */
     private static final Map<String, Integer> DISTANCE = Map.of("link", 1, "relation", 1, "redirect", 1, "mentions", 2,
             "tagged", 3, "shows", 3, "contains", 4);
     private static final Pattern HEADING = Pattern.compile("^(#{1,6})\\s+(.+?)\\s*#*\\s*$");
@@ -195,7 +197,9 @@ final class WikiGraph implements AutoCloseable {
         return null;
     }
 
-    /** When the copy was made, if the wiki cannot be reached now. Null if there is none, or if something else is wrong. */
+    /**
+     * When the copy was made, if the wiki cannot be reached now. Null if there is none, or if something else is wrong.
+     */
     String since(CompletionException e) throws SQLException {
         return e.getCause() instanceof WikiJsConnectionException ? meta("refreshed") : null;
     }
@@ -217,7 +221,8 @@ final class WikiGraph implements AutoCloseable {
         Map<String, Listed> found = new HashMap<>();
         for (long offset = 0; ; offset += 100) {
             var results = api.pages().getPagesSearch(site, PagesApi.GetPagesSearchOptions.builder().locales(locale)
-                    .orderBy(PagesApi.GetPagesSearchOptions.OrderBy.PATH).offset(offset).limit(100L).build(), null).join()
+                    .orderBy(PagesApi.GetPagesSearchOptions.OrderBy.PATH).offset(offset).limit(100L).build(), null)
+                    .join()
                     .results();
             if (results == null || results.isEmpty()) {
                 return found;
@@ -305,7 +310,8 @@ final class WikiGraph implements AutoCloseable {
                 }
             }
             for (var page : texts.entrySet()) {
-                for (String file : FILE.matcher(page.getValue()).results().map(MatchResult::group).distinct().toList()) {
+                for (String file : FILE.matcher(page.getValue()).results().map(MatchResult::group).distinct()
+                        .toList()) {
                     node("file:" + file, "file", file.substring(file.lastIndexOf('/') + 1), null);
                     edge("page:" + page.getKey(), "file:" + file, "shows", 1);
                 }
@@ -383,7 +389,8 @@ final class WikiGraph implements AutoCloseable {
                 query.setInt(2, limit);
                 ResultSet rows = query.executeQuery();
                 while (rows.next()) {
-                    ObjectNode result = results.addObject().put("path", rows.getString(1)).put("title", rows.getString(2));
+                    ObjectNode result = results.addObject().put("path", rows.getString(1))
+                            .put("title", rows.getString(2));
                     if (!rows.getString(3).isEmpty()) {
                         result.put("heading", rows.getString(3));
                     }
@@ -456,7 +463,8 @@ final class WikiGraph implements AutoCloseable {
             List<String> order = List.of("page", "term", "tag", "folder", "file");
             return nodes.values().stream().filter(node -> title.equalsIgnoreCase(node.title))
                     .min(Comparator.comparingInt(node -> order.indexOf(node.kind)))
-                    .orElseThrow(() -> new CliException("There is no \"" + name + "\" in the graph. A search finds pages by"
+                    .orElseThrow(() -> new CliException("There is no \"" + name
+                    + "\" in the graph. A search finds pages by"
                             + " their text"));
         }
 
@@ -576,7 +584,8 @@ final class WikiGraph implements AutoCloseable {
         for (String table : List.of("node", "edge")) {
             ObjectNode counts = answer.putObject(table + "s");
             try (var statement = connection.createStatement()) {
-                ResultSet rows = statement.executeQuery("SELECT kind, count(*) FROM " + table + " GROUP BY kind ORDER BY kind");
+                ResultSet rows = statement.executeQuery("SELECT kind, count(*) FROM " + table
+                        + " GROUP BY kind ORDER BY kind");
                 while (rows.next()) {
                     counts.put(rows.getString(1), rows.getLong(2));
                 }
@@ -588,7 +597,8 @@ final class WikiGraph implements AutoCloseable {
             links.put(page.id, graph.of(page.id).stream().filter(edge -> edge.distance() == 1)
                     .map(edge -> edge.other(page.id)).filter(other -> !other.equals(page.id)).distinct().count());
         }
-        Comparator<Node> central = Comparator.comparing((Node page) -> links.get(page.id)).reversed().thenComparing(Node::id);
+        Comparator<Node> central = Comparator.comparing((Node page) -> links.get(page.id)).reversed()
+                .thenComparing(Node::id);
         ArrayNode hubs = answer.putArray("mostLinked");
         pages.stream().filter(page -> links.get(page.id) > 0).sorted(central).limit(10)
                 .forEach(page -> hubs.add(graph.json(page).put("linkedPages", links.get(page.id))));
@@ -599,7 +609,8 @@ final class WikiGraph implements AutoCloseable {
                 .sorted(Comparator.comparing((List<Node> members) -> -members.size())
                         .thenComparing(members -> members.getFirst().id)).limit(15).toList();
         for (List<Node> members : groups) {
-            ArrayNode examples = clusters.addObject().put("around", members.getFirst().title).put("pages", members.size())
+            ArrayNode examples = clusters.addObject().put("around", members.getFirst().title)
+                    .put("pages", members.size())
                     .putArray("examples");
             members.stream().limit(8).forEach(page -> examples.add(page.id.substring(5)));
         }
@@ -623,7 +634,8 @@ final class WikiGraph implements AutoCloseable {
                     String other = edge.other(id);
                     if (group.containsKey(other) && !other.equals(id)) {
                         // A tag or term that is on every page says nothing about where one belongs.
-                        votes.merge(group.get(other), 1 / (edge.distance() * Math.sqrt(graph.of(other).size())), Double::sum);
+                        votes.merge(group.get(other), 1 / (edge.distance() * Math.sqrt(graph.of(other).size())),
+                                Double::sum);
                     }
                 }
                 String best = group.get(id);

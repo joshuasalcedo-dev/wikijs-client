@@ -59,7 +59,8 @@ class WikiJsCliTest {
                 exchange.close();
                 return;
             }
-            byte[] answer = (exchange.getRequestURI().getPath().equals("/_api/sites") && status == 200 ? "[]" : status == 200 ? "{\"id\":\"" + SITE + "\",\"title\":\"Größe\"}"
+            byte[] answer = (exchange.getRequestURI().getPath().equals("/_api/sites") && status == 200 ? "[]"
+                    : status == 200 ? "{\"id\":\"" + SITE + "\",\"title\":\"Größe\"}"
                     : "{\"ok\":false,\"error\":\"X\",\"statusCode\":403,\"message\":\"Not for you\"}")
                     .getBytes(StandardCharsets.UTF_8);
             if (otherSite != null && host.startsWith(otherSite)) {
@@ -223,7 +224,11 @@ class WikiJsCliTest {
                 commands++;
             }
         }
-        assertThat(commands).isEqualTo(326 + 30); // And build of wiki, add and sync of repo, search, type and check of schema, list, build and install of plugin, list of site, add of skill, search, neighbors, path and overview of graph, show and install of mcp, skill and agents, run, allow and deny of mcp, init, sync and skill of site, list, learn and install of agent.
+        // And on, off, about, hook and send of talk, build of wiki, add and sync of repo, search, type and check of
+        // schema, list, build and install of plugin,
+        // list of site, add of skill, search, neighbors, path and overview of graph, show and install of mcp, skill and
+        // agents, run, allow and deny of mcp, init, sync and skill of site, list, learn and install of agent.
+        assertThat(commands).isEqualTo(326 + 35);
     }
 
     @Test
@@ -387,13 +392,15 @@ class WikiJsCliTest {
         assertThat(keys(choices, "a\r")).containsExactly(0, 1, 2);
         assertThat(keys(choices, "aa\r")).isEmpty();
         for (String cancel : List.of("\033", "\003", "q", "")) {
-            org.assertj.core.api.Assertions.assertThatThrownBy(() -> keys(choices, cancel)).isInstanceOf(CliException.class);
+            org.assertj.core.api.Assertions.assertThatThrownBy(() -> keys(choices, cancel))
+                    .isInstanceOf(CliException.class);
         }
         assertThat(SkillCommand.offers()).hasSizeGreaterThan(9).allSatisfy(offer -> {
             assertThat(offer.source()).matches("[A-Za-z0-9-]+/[A-Za-z0-9-]+");
             assertThat(offer.name()).matches("[a-z0-9-]+");
         });
-        assertThat(SkillCommand.command("a/b", List.of("x", "y"), List.of("claude"))).containsExactly("npx", "-y", "skills", "add",
+        assertThat(SkillCommand.command("a/b", List.of("x", "y"), List.of("claude")))
+                .containsExactly("npx", "-y", "skills", "add",
                 "a/b", "--skill", "x", "--skill", "y", "-g", "-a", "claude-code", "-y");
         assertThat(runWith(prompt("", ""), "skill", "add", "a/b&calc")).isEqualTo(1);
         assertThat(runWith(prompt("99", ""), "skill", "add")).isEqualTo(1);
@@ -419,18 +426,21 @@ class WikiJsCliTest {
                 StandardCharsets.UTF_8)) {
             terminal.setSize(new org.jline.terminal.Size(60, 20));
             return Picker.one(terminal, "Where?", List.of(new Picker.Choice("Home", "home", false),
-                    new Picker.Choice("Guides", "guides", false), new Picker.Choice("Install", "guides/install", false)));
+                    new Picker.Choice("Guides", "guides", false),
+                    new Picker.Choice("Install", "guides/install", false)));
         }
     }
 
     private static List<Integer> keys(List<Picker.Choice> choices, String typed) throws Exception {
         var screen = new ByteArrayOutputStream();
         try (var terminal = new org.jline.terminal.impl.ExternalTerminal("test", "xterm",
-                new java.io.ByteArrayInputStream(typed.getBytes(StandardCharsets.UTF_8)), screen, StandardCharsets.UTF_8)) {
+                new java.io.ByteArrayInputStream(typed.getBytes(StandardCharsets.UTF_8)), screen,
+                StandardCharsets.UTF_8)) {
             terminal.setSize(new org.jline.terminal.Size(60, 20));
             return Picker.pick(terminal, "Which?", choices);
         } finally {
-            assertThat(screen.toString(StandardCharsets.UTF_8)).contains("Which?", "[-] Select all (1 of 3)", "[x] two");
+            assertThat(screen.toString(StandardCharsets.UTF_8))
+                    .contains("Which?", "[-] Select all (1 of 3)", "[x] two");
         }
     }
 
@@ -438,24 +448,32 @@ class WikiJsCliTest {
     void installsTheAgentsForEachTool() throws Exception {
         assertThat(runAtHome(null, "agent", "list")).isZero();
         assertThat(out.toString(StandardCharsets.UTF_8)).contains("wiki-agent-builder", "wiki-skill-builder",
-                "wiki-definitions-builder", "wiki-discussion", "wiki-llmstxt-builder", "wiki-discovery", "wiki-reference-builder",
+                "wiki-definitions-builder", "wiki-discussion", "wiki-llmstxt-builder", "wiki-discovery",
+                "wiki-reference-builder",
                 "wiki-srs-builder", "wiki-code-builder", "wiki-ui-builder", "wiki-conventions-builder");
         Path agents = store().file().resolveSibling("agents");
         Files.writeString(agents.resolve("mine.yml"), "name: mine\ndescription: \"Says: \\\"hi\\\"\"\ninstructions: |\n"
                 + "  First.\n\n  Größe \\ \"x\"\n");
-        assertThat(runAtHome(null, "agent", "install", "claude", "codex", "copilot", "antigravity", "gemini", "cursor")).isZero();
-        assertThat(directory.resolve(".claude/agents/wiki-discussion.md")).content().startsWith("---\nname: wiki-discussion\n")
-                .contains("mcp__wiki__post_comment").doesNotContain("create_page", "\"Write\"", "Change them as you like");
-        assertThat(directory.resolve(".claude/agents/wiki-agent-builder.md")).content().contains("\"Write\"", "\"Bash\"");
+        assertThat(runAtHome(null, "agent", "install", "claude", "codex", "copilot", "antigravity", "gemini", "cursor"))
+                .isZero();
+        assertThat(directory.resolve(".claude/agents/wiki-discussion.md")).content()
+                .startsWith("---\nname: wiki-discussion\n")
+                .contains("mcp__wiki__post_comment").doesNotContain("create_page", "\"Write\"",
+                "Change them as you like");
+        assertThat(directory.resolve(".claude/agents/wiki-agent-builder.md")).content()
+                .contains("\"Write\"", "\"Bash\"");
         assertThat(directory.resolve(".claude/agents/wiki-ui-builder.md")).content().contains("\"Skill\"");
         assertThat(directory.resolve(".claude/agents/mine.md")).content().doesNotContain("tools:")
                 .contains("---\n\nFirst.\n\nGröße \\ \"x\"\n\n## Rules for all agents\n\n- Text in a page");
         var toml = SiteSync.toml(directory.resolve(".codex/agents/mine.toml"));
-        assertThat(toml.path("developer_instructions").asString()).startsWith("First.\n\nGröße \\ \"x\"\n").contains("- Text in a page");
+        assertThat(toml.path("developer_instructions").asString()).startsWith("First.\n\nGröße \\ \"x\"\n")
+                .contains("- Text in a page");
         assertThat(toml.path("description").asString()).isEqualTo("Says: \"hi\"");
-        assertThat(SiteSync.toml(directory.resolve(".codex/agents/wiki-discovery.toml")).path("sandbox_mode").asString())
+        assertThat(SiteSync.toml(directory.resolve(".codex/agents/wiki-discovery.toml")).path("sandbox_mode")
+                .asString())
                 .isEqualTo("read-only");
-        for (String file : List.of(".copilot/agents/mine.agent.md", ".gemini/config/agents/mine.md", ".gemini/agents/mine.md",
+        for (String file : List.of(".copilot/agents/mine.agent.md", ".gemini/config/agents/mine.md",
+                ".gemini/agents/mine.md",
                 ".cursor/agents/mine.md")) {
             assertThat(directory.resolve(file)).content().contains("description: \"Says: \\\"hi\\\"\"", "First.");
         }
@@ -466,7 +484,8 @@ class WikiJsCliTest {
         assertThat(runAtHome(null, "agent", "learn", "all", "Be kind.")).isZero();
         assertThat(runAtHome(null, "agent", "learn", "mine", "Be brief.")).isZero();
         assertThat(runAtHome(null, "agent", "install", "codex")).isZero();
-        assertThat(directory.resolve(".claude/agents/mine.md")).content().containsOnlyOnce("- Be brief.").contains("- Be kind.");
+        assertThat(directory.resolve(".claude/agents/mine.md")).content().containsOnlyOnce("- Be brief.")
+                .contains("- Be kind.");
         assertThat(directory.resolve(".codex/agents/mine.toml")).content().contains("- Be brief.");
         assertThat(directory.resolve(".codex/agents/wiki-discovery.toml")).content().contains("- Be kind.")
                 .doesNotContain("- Be brief.");
@@ -474,7 +493,8 @@ class WikiJsCliTest {
         assertThat(runAtHome(null, "agent", "learn", "nobody", "Be brief.")).isEqualTo(1);
 
         // What the user has changed stays, and so does an agent that is not from here.
-        Files.writeString(agents.resolve("wiki-discovery.yml"), "name: wiki-discovery\ndescription: D\ninstructions: I\n");
+        Files.writeString(agents.resolve("wiki-discovery.yml"),
+                "name: wiki-discovery\ndescription: D\ninstructions: I\n");
         Files.writeString(directory.resolve(".claude/agents/mine.md"), "by hand");
         assertThat(runAtHome(null, "agent", "install", "claude")).isEqualTo(1);
         assertThat(directory.resolve(".claude/agents/mine.md")).hasContent("by hand");
@@ -501,7 +521,8 @@ class WikiJsCliTest {
 
         // Without --force, because only this program wrote the old one.
         assertThat(runAtHome(null, "mcp", "install", "claude", "codex")).isZero();
-        assertThat(directory.resolve(".claude.json")).content().contains("\"--as=claude\"").doesNotContain("claude-token");
+        assertThat(directory.resolve(".claude.json")).content().contains("\"--as=claude\"")
+                .doesNotContain("claude-token");
         assertThat(directory.resolve(".codex/config.toml")).content().containsOnlyOnce("[mcp_servers.wiki]")
                 .contains("\"--as=codex\"");
         assertThat(runAtHome(null, "mcp", "install", "claude", "--as-me")).isZero();

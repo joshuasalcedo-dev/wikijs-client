@@ -38,7 +38,8 @@ import java.util.stream.Collectors;
 final class AiCommands {
 
     static final String NAME = "wikijs_command";
-    private static final Set<String> ALLOWED = Set.of("site", "agent", "graph", "add", "schema", "plugin", "repo", "wiki");
+    private static final Set<String> ALLOWED = Set.of("site", "agent", "graph", "add", "schema", "plugin", "repo",
+            "wiki", "talk");
     /** Managing what is in the wiki. Not who may do what, or an AI could give itself more rights. */
     private static final Set<String> MANAGED = Set.of("pages", "navigation", "comments", "glossary", "assets", "tree",
             "icons", "locales", "notifications", "sites", "system");
@@ -61,7 +62,8 @@ final class AiCommands {
     }
 
     private static Path configuration(WikiJsCli cli) throws IOException {
-        return SiteCommand.configuration((cli.credentials() == null ? Credentials.Store.inHome() : cli.credentials()).file()
+        return SiteCommand.configuration((cli.credentials() == null ? Credentials.Store.inHome() : cli.credentials())
+                .file()
                 .toAbsolutePath().getParent());
     }
 
@@ -97,7 +99,8 @@ final class AiCommands {
                 return null;
             }
         }
-        return "Deleting folders, or more than " + DELETES + " things in 10 minutes," + ASK + McpCommand.Feature.BULK_DELETE;
+        return "Deleting folders, or more than " + DELETES + " things in 10 minutes," + ASK
+                + McpCommand.Feature.BULK_DELETE;
     }
 
     static void forgetDeleted() {
@@ -130,18 +133,21 @@ final class AiCommands {
             var out = new ByteArrayOutputStream();
             // The messages of MCP go through the real output, so nothing else may. And there is nobody to ask.
             PrintStream print = new PrintStream(out, true, StandardCharsets.UTF_8);
-            Map<String, String> environment = new HashMap<>(Map.of("WIKIJS_HOST", login.host(), "WIKIJS_PAT", login.token()));
+            Map<String, String> environment = new HashMap<>(Map.of("WIKIJS_HOST", login.host(), "WIKIJS_PAT",
+                    login.token()));
             if (!may(cli, McpCommand.Feature.SITES)) {
                 environment.put(NO_NEW_SITES, "Creating a site" + ASK + McpCommand.Feature.SITES);
             }
-            // The wiki refuses tokens for some settings. The key of the user is only for an account with the same rights.
+            // The wiki refuses tokens for some settings. The key of the user is only for an account with the same
+            // rights.
             Credentials saved = cli.credentials() == null ? null : cli.credentials().read();
             if (!words.isEmpty() && KEY.contains(words.getFirst()) && saved != null && saved.apiKey() != null
                     && saved.host().equalsIgnoreCase(login.host()) && isAdministrator(login)) {
                 environment.put("WIKIJS_API_KEY", saved.apiKey());
             }
             CommandLine command = WikiJsCli.commandLine(environment, print, cli.credentials(), () -> {
-                        throw new CliException("This would ask a person. Give all answers as options, see --help, or tell"
+                        throw new CliException(
+                                "This would ask a person. Give all answers as options, see --help, or tell"
                                 + " the user to run it in a terminal");
                     });
             command.setOut(new PrintWriter(print, true));
@@ -179,7 +185,8 @@ final class AiCommands {
         }
         List<String> names = parsed.stream().skip(1).map(part -> part.commandSpec().name()).toList();
         String full = "wikijs " + String.join(" ", names);
-        if (REFUSED.contains(names.getFirst()) || full.equals("wikijs plugin install")) {
+        if (REFUSED.contains(names.getFirst()) || full.equals("wikijs plugin install")
+                || names.getFirst().equals("talk") && !full.equals("wikijs talk about")) {
             throw new CliException("\"" + full + "\" is for the user. Tell them what to run in a terminal, and why");
         }
         String group = names.getFirst();
@@ -188,7 +195,8 @@ final class AiCommands {
         boolean reads = !local && last.startsWith("get");
         if (!local && !reads && (!MANAGED.contains(group) || last.equals("put-mcp")
                 || group.equals("system") && !UPKEEP.matcher(last).matches())) {
-            throw new CliException("\"" + full + "\" is about accounts, rights or the server, and that is for the user. Tell"
+            throw new CliException("\"" + full
+                    + "\" is about accounts, rights or the server, and that is for the user. Tell"
                     + " them what to run in a terminal, and why");
         }
         Set<String> options = parsed.stream().flatMap(part -> part.matchedOptions().stream())
@@ -199,7 +207,8 @@ final class AiCommands {
             }
         }
         if (group.equals("wiki") && options.contains("--push")) {
-            throw new CliException("--push puts the pages on GitHub, where others can read them, and that is for the user. Build"
+            throw new CliException(
+                    "--push puts the pages on GitHub, where others can read them, and that is for the user. Build"
                     + " without it, show them what there is, and tell them to run it with --push in a terminal");
         }
         if (words.stream().anyMatch(word -> word.matches("(--?[^=]+=)?@?-"))) {
@@ -211,16 +220,20 @@ final class AiCommands {
         if (local || reads) {
             return;
         }
-        if (group.equals("sites") && (Set.of("post", "delete-by-site-id").contains(last) || changesHostname(parsed.getLast()))
+        if (group.equals("sites") && (Set.of("post", "delete-by-site-id").contains(last)
+                || changesHostname(parsed.getLast()))
                 && !may(cli, McpCommand.Feature.SITES)) {
-            throw new CliException("Creating or deleting a site, or changing its hostname," + ASK + McpCommand.Feature.SITES);
+            throw new CliException("Creating or deleting a site, or changing its hostname," + ASK
+                    + McpCommand.Feature.SITES);
         }
         if (group.equals("pages") && Set.of("delete-by-page-id", "put-path").contains(last)) {
-            throw new CliException("Use the tools delete_page and move_page. If you do not have them, the user can turn them on"
+            throw new CliException(
+                    "Use the tools delete_page and move_page. If you do not have them, the user can turn them on"
                     + " in a terminal: wikijs mcp allow delete");
         }
         boolean bulk = last.endsWith("purge") || group.equals("tree") && last.startsWith("delete");
-        String refusal = bulk ? refusal(cli, "delete_folder") : last.startsWith("delete") ? refusal(cli, "delete_page") : null;
+        String refusal = bulk ? refusal(cli, "delete_folder") : last.startsWith("delete") ? refusal(cli, "delete_page")
+                : null;
         if (refusal != null) {
             throw new CliException(refusal);
         }

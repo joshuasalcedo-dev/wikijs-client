@@ -72,6 +72,8 @@ final class McpCommand {
             "agent learn".
             - If they state a rule for how their project is built, follow it, and offer once, at the end of the work, to have \
             the agent wiki-conventions-builder keep it. Give that agent what was said, because it cannot see your conversation.
+            - If the project has a conventions.yml, run conventions_check after you changed code and before a commit, and \
+            repair what you broke. Also check the philosophy it names yourself. Say so if you break a rule on purpose.
             - If they ask for a pattern, an architecture or the best way to build something, read the conventions first, and \
             use the agent wiki-pattern-builder if you have it. Once they have decided, ask: "Should this become a \
             convention of the codebase?" If so, have wiki-conventions-builder write it.
@@ -118,7 +120,8 @@ final class McpCommand {
 
     @Command(name = "allow", mixinStandardHelpOptions = true,
             description = "Turn on what AI tools can do, such as deleting. For every tool, and everyone on the wiki.",
-            footer = {"", "Two are only for the AI tools on this computer, and off at first: \"sites\" to create, change and"
+            footer = {"",
+                    "Two are only for the AI tools on this computer, and off at first: \"sites\" to create, change and"
                     + " delete sites, and \"bulk-delete\" for folders and many pages at once.",
                     "Each account still only does what its groups allow. Needs the API key of \"wikijs auth\"."})
     void allow(@Parameters(paramLabel = "WHAT", arity = "0..*", description = "${COMPLETION-CANDIDATES}. Without"
@@ -162,7 +165,8 @@ final class McpCommand {
                             + " the API key of \"wikijs auth\". Its token is saved in the same file as yours."})
     void install(
             @Parameters(paramLabel = "TOOL", arity = "0..*",
-                    description = "claude, codex, copilot, cursor, gemini, windsurf or antigravity.") List<String> names,
+                    description =
+                            "claude, codex, copilot, cursor, gemini, windsurf or antigravity.") List<String> names,
             @Option(names = "--file", description = "Another file than the usual one of the tool.") Path file,
             @Option(names = "--force", description = "Replace a different server named \"wiki\".") boolean force,
             @Option(names = "--can", description = "What a new account may do: \"same\" as you, or \"write\", which is"
@@ -199,7 +203,8 @@ final class McpCommand {
 
     private void check(AiTool tool, boolean own) throws InterruptedException {
         try (HttpClient client = http()) {
-            JsonNode answer = send(client, "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}", own ? tool : null);
+            JsonNode answer = send(client, "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}", own ? tool
+                    : null);
             out.println(tool + ": " + (answer != null && answer.has("error")
                     ? "but the wiki does not let it in yet: " + answer.at("/error/message").asString()
                     : "the wiki lets it in"));
@@ -229,7 +234,8 @@ final class McpCommand {
             owner = new WikiJsApi(client).users().getUsersWhoami(null).join().path("id").asString("");
         }
         if (owner.isEmpty()) {
-            throw new CliException("The wiki does not say who you are. Run \"wikijs auth\" with a personal access token");
+            throw new CliException(
+                    "The wiki does not say who you are. Run \"wikijs auth\" with a personal access token");
         }
         try (WikiJsClient client = WikiJsClient.create(new ClientConfiguration(host, saved.apiKey()))) {
             token = new AiAccount(client, host, cli.prompt(), out).token(tool, UUID.fromString(owner), rights);
@@ -242,7 +248,8 @@ final class McpCommand {
         List<AiTool> all = List.of(AiTool.values());
         List<AiTool> found = all.stream().filter(AiTool::isFound).toList();
         AuthCommand.Prompt prompt = cli.prompt();
-        List<Integer> picked = prompt.pick("Which AI tools?", all.stream().map(tool -> new Picker.Choice(tool.toString(),
+        List<Integer> picked = prompt.pick("Which AI tools?", all.stream()
+                .map(tool -> new Picker.Choice(tool.toString(),
                 tool.isFound() ? "found on this computer" : "", tool.isFound())).toList());
         if (picked != null) {
             if (picked.isEmpty()) {
@@ -314,7 +321,7 @@ final class McpCommand {
     }
 
     /** How to start this program. With its full path, because not every tool sees the same PATH. */
-    private static List<String> command() {
+    static List<String> command() {
         String program = System.getProperty("jpackage.app-path");
         if (program != null) {
             return List.of(program);
@@ -361,11 +368,13 @@ final class McpCommand {
         String name = request == null ? "" : request.at("/params/name").asString("");
         boolean command = name.equals(AiCommands.NAME);
         if (method.equals("tools/call") && request.has("id")
-                && (command || name.startsWith(GraphCommand.PREFIX) || name.startsWith(SchemaCommand.PREFIX))) {
+                && (command || name.equals(ConventionsTool.NAME) || name.startsWith(GraphCommand.PREFIX)
+                        || name.startsWith(SchemaCommand.PREFIX))) {
             ObjectNode answer = LINE.createObjectNode().put("jsonrpc", "2.0");
             answer.set("id", request.get("id"));
             JsonNode arguments = request.at("/params/arguments");
             answer.set("result", command ? AiCommands.call(cli, tool, arguments)
+                    : name.equals(ConventionsTool.NAME) ? ConventionsTool.call(arguments)
                     : name.startsWith(SchemaCommand.PREFIX) ? SchemaCommand.call(cli, tool, name, arguments)
                     : GraphCommand.call(cli, tool, name, arguments));
             return answer;
@@ -381,7 +390,8 @@ final class McpCommand {
         if (method.equals("tools/list") && answer != null && answer.at("/result/tools") instanceof ArrayNode tools
                 && !answer.at("/result").has("nextCursor")
                 && tools.valueStream().anyMatch(item -> item.path("name").asString("").equals("get_page"))) {
-            tools.addAll(GraphCommand.tools()).addAll(SchemaCommand.tools()).add(AiCommands.tool());
+            tools.addAll(GraphCommand.tools()).addAll(SchemaCommand.tools())
+                    .add(ConventionsTool.tool()).add(AiCommands.tool());
         }
         return answer;
     }
@@ -438,8 +448,10 @@ final class McpCommand {
     private JsonNode send(HttpClient client, String message, AiTool tool) throws InterruptedException {
         String problem;
         try {
-            Credentials login = tool == null ? cli.login() : cli.login(tool); // Each time, so that a new "wikijs auth" works without a restart.
-            HttpResponse<String> response = client.send(HttpRequest.newBuilder(URI.create(address(client, login.host()) + "/_mcp"))
+            // Each time, so that a new "wikijs auth" works without a restart.
+            Credentials login = tool == null ? cli.login() : cli.login(tool);
+            HttpResponse<String> response = client.send(
+                    HttpRequest.newBuilder(URI.create(address(client, login.host()) + "/_mcp"))
                     .timeout(Duration.ofMinutes(5))
                     .header("Authorization", "Bearer " + login.token())
                     .header("Content-Type", "application/json")

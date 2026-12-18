@@ -28,7 +28,8 @@ import java.util.concurrent.CompletionException;
 /** The graph of the wiki, for people here and for AI tools through "wikijs mcp run". */
 @Command(name = "graph", mixinStandardHelpOptions = true,
         description = "Search the wiki fast, and see how its pages, tags and terms are connected.",
-        footer = {"", "It is a copy in .wikijs/cache in your home directory, which is brought up to date when it is used.",
+        footer = {"",
+                "It is a copy in .wikijs/cache in your home directory, which is brought up to date when it is used.",
                 "AI tools that are connected with \"wikijs mcp install\" have the same."})
 final class GraphCommand {
 
@@ -47,11 +48,13 @@ final class GraphCommand {
 
     @Command(name = "search", mixinStandardHelpOptions = true, description = "Find the passages that fit best.")
     void search(@Parameters(paramLabel = "WORDS", arity = "1..*") String[] words,
-                @Option(names = "--limit", defaultValue = "8", description = "Default: 8.") int limit) throws Exception {
+                @Option(names = "--limit", defaultValue = "8", description = "Default: 8.") int limit)
+                throws Exception {
         print("search", JSON.createObjectNode().put("query", String.join(" ", words)).put("limit", limit));
     }
 
-    @Command(name = "neighbors", mixinStandardHelpOptions = true, description = "Show what is around a page, tag or term.")
+    @Command(name = "neighbors", mixinStandardHelpOptions = true,
+            description = "Show what is around a page, tag or term.")
     void neighbors(@Parameters(paramLabel = "NODE", description = "A path, address, title, tag or term.") String node,
                    @Option(names = "--depth", defaultValue = "1", description = "1 to 3. Default: 1.") int depth)
             throws Exception {
@@ -59,7 +62,8 @@ final class GraphCommand {
     }
 
     @Command(name = "path", mixinStandardHelpOptions = true, description = "Show how two of them are connected.")
-    void path(@Parameters(index = "0", paramLabel = "FROM") String from, @Parameters(index = "1", paramLabel = "TO") String to)
+    void path(@Parameters(index = "0", paramLabel = "FROM") String from,
+            @Parameters(index = "1", paramLabel = "TO") String to)
             throws Exception {
         print("path", JSON.createObjectNode().put("from", from).put("to", to));
     }
@@ -85,7 +89,8 @@ final class GraphCommand {
         // One for each account, because each may read something else.
         Path home = (cli.credentials() == null ? Credentials.Store.inHome() : cli.credentials()).file().toAbsolutePath()
                 .getParent();
-        Path file = home.resolve("cache").resolve(URI.create(address).getAuthority().replaceAll("[^A-Za-z0-9.-]", "_") + "-"
+        Path file = home.resolve("cache").resolve(URI.create(address).getAuthority().replaceAll("[^A-Za-z0-9.-]", "_")
+                + "-"
                 + (tool == null ? "me" : tool) + "-" + hash(login.host() + " " + login.token()) + ".db");
         try (WikiJsClient client = WikiJsClient.create(new ClientConfiguration(login.host(), login.token()));
              WikiGraph graph = new WikiGraph(file, address)) {
@@ -106,7 +111,8 @@ final class GraphCommand {
                 case "overview" -> graph.overview();
                 default -> throw new CliException("There is no tool " + PREFIX + question);
             };
-            return since == null ? answer : answer.put("note", "The wiki cannot be reached. This is how it was at " + since);
+            return since == null ? answer : answer.put("note", "The wiki cannot be reached. This is how it was at "
+                    + since);
         }
     }
 

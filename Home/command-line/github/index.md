@@ -7,7 +7,8 @@ wikijs wiki build --github          # only makes the files, so that you can look
 wikijs wiki build --github --push   # also sends them to GitHub
 ```
 
-Run it in the repository that has the folder of the site, or name the folder: `wikijs wiki build docs --github`. It uses the files in the
+Run it in the repository that has the folder of the site, or name the folder: `wikijs wiki build docs --github`. Outside of a
+repository from GitHub, add `--repo OWNER/NAME`. It uses the files in the
 folder, so run `wikijs site sync` first to have the newest ones. It needs git, but no login to Wiki.js, so it also works in a build.
 
 ## Before the first time

@@ -125,7 +125,8 @@ final class Cloudflare implements AutoCloseable {
 
     private static JsonNode exact(JsonNode rules, String hostname) {
         for (JsonNode rule : rules) {
-            if (hostname.equalsIgnoreCase(rule.path("hostname").asString("")) && rule.path("path").asString("").isEmpty()) {
+            if (hostname.equalsIgnoreCase(rule.path("hostname").asString("")) && rule.path("path").asString("")
+                    .isEmpty()) {
                 return rule;
             }
         }

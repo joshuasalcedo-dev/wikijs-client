@@ -1,0 +1,15 @@
+{
+  "name" : "conventions_check",
+  "title" : "Check the conventions of a project",
+  "description" : "Checks the code of a project on this computer against the fixed rules in its conventions.yml, and returns the philosophy that was chosen and each place that breaks a rule. Use it after you changed code and before a commit. Changes nothing. It only finds what a pattern can find: judge the philosophy and the other conventions yourself.",
+  "inputSchema" : {
+    "type" : "object",
+    "properties" : {
+      "directory" : { "type" : "string", "description" : "The whole path of the project, where its conventions.yml is." },
+      "all" : { "type" : "boolean", "default" : false, "description" : "The whole project instead of only files with uncommitted changes." }
+    },
+    "required" : [ "directory" ],
+    "additionalProperties" : false
+  },
+  "annotations" : { "readOnlyHint" : true, "openWorldHint" : false }
+}

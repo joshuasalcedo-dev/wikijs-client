@@ -46,12 +46,14 @@ class WikiJsCliIT {
     void addsPagesFromFiles() throws Exception {
         try (WikiJsContainer container = new WikiJsContainer()) {
             container.start();
-            Path markdown = Files.writeString(directory.resolve("a.md"), "```\n# no\n```\n# Größe\n\nSome **bold** text");
+            Path markdown = Files.writeString(directory.resolve("a.md"),
+                    "```\n# no\n```\n# Größe\n\nSome **bold** text");
             Path asciidoc = Files.writeString(directory.resolve("b.adoc"), "= Guide\n\nSome *bold* text");
             Path html = Files.writeString(directory.resolve("c.html"), "<html><head><title>A &amp; B</title></head>"
                     + "<body><p>Some <strong>bold</strong> text</p></body></html>");
 
-            assertThat(text(container, "add", markdown.toString(), "--path=/files/a", "--tags=x,y")).startsWith("Created files/a");
+            assertThat(text(container, "add", markdown.toString(), "--path=/files/a", "--tags=x,y"))
+                    .startsWith("Created files/a");
             for (String start : List.of("Created", "Updated")) {
                 assertThat(text(container, "add", markdown.toString(), "--path=/Other Files/_My  page - 1"))
                         .startsWith(start + " other-files/my-page-1 ");
@@ -124,7 +126,8 @@ class WikiJsCliIT {
             // The administration, with the saved API key.
             String[] add = {"sites", "post", "--hostname=jui.example.com", "--title=JUI"};
             assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute(add)).isEqualTo(1);
-            store.write(new Credentials(container.wiki().url(), container.wiki().userToken(), container.wiki().apiKey()));
+            store.write(new Credentials(container.wiki().url(), container.wiki().userToken(), container.wiki()
+                    .apiKey()));
             assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute(add)).isZero();
             out.reset();
             assertThat(WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store, null)
@@ -145,7 +148,8 @@ class WikiJsCliIT {
             assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null)
                     .execute("sites", "post", "--hostname=127.0.0.1", "--title=Second")).isZero();
             assertThat(mcp(store, "--site=127.0.0.1").at("/result/tools").size()).isPositive();
-            assertThat(mcp(store, "--site=nope.example.com").at("/error/message").asString()).contains("There is no site");
+            assertThat(mcp(store, "--site=nope.example.com").at("/error/message").asString())
+                    .contains("There is no site");
         }
     }
 
@@ -155,7 +159,8 @@ class WikiJsCliIT {
             container.start();
             Path home = Files.createDirectories(directory.resolve(".wikijs"));
             var store = new Credentials.Store(home.resolve("credentials.json"));
-            store.write(new Credentials(container.wiki().url(), container.wiki().userToken(), container.wiki().apiKey()));
+            store.write(new Credentials(container.wiki().url(), container.wiki().userToken(), container.wiki()
+                    .apiKey()));
             assertThat(site(store, 0, "init", "--yes", "--no-cloudflare", "--hostname=docs.example.com"))
                     .contains("create home in the wiki");
             Path folder = home.resolve("sites/docs.example.com");
@@ -167,7 +172,8 @@ class WikiJsCliIT {
             Path guide = Files.createDirectories(folder.resolve("guides/install")).resolve("index.md");
             Files.writeString(guide.resolveSibling("next.csv"), "next");
             Files.writeString(guide.resolveSibling("secret.csv"), "not shown by any page");
-            Files.writeString(guide, "# Install\n\n![a](../../[files]/my%20logo.svg) ![b](<E:/old/[files]/my logo.svg>) "
+            Files.writeString(guide,
+                    "# Install\n\n![a](../../[files]/my%20logo.svg) ![b](<E:/old/[files]/my logo.svg>) "
                     + "[c](next.csv) [home](../../index/index.md#top) [web](https://example.com)\n\n"
                     + "`![d](../../[files]/my%20logo.svg)`\n");
             assertThat(site(store, 0, "sync", "--dry-run")).contains("would create guides/install");
@@ -178,10 +184,12 @@ class WikiJsCliIT {
             String logo = sitemap.path("files").path("[files]/my logo.svg").path("url").asString();
             assertThat(logo).startsWith("/_files/files/").endsWith(".svg");
             String content = page(store, "guides/install").path("content").asString();
-            assertThat(content).contains("![a](" + logo + ")", "![b](<" + logo + ">)", "[c](/_files/guides/install/next.csv)",
+            assertThat(content).contains("![a](" + logo + ")", "![b](<" + logo + ">)",
+                    "[c](/_files/guides/install/next.csv)",
                     "[home](/#top)", "[web](https://example.com)", "`![d](../../[files]/my%20logo.svg)`");
             assertThat(folder.resolve("[files]/catalog.json")).content().contains("my logo.svg", logo);
-            try (var http = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build()) {
+            try (var http = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1)
+                    .build()) {
                 String id = sitemap.path("files").path("[files]/my logo.svg").path("id").asString();
                 assertThat(id).isNotEmpty();
                 var answer = http.send(java.net.http.HttpRequest.newBuilder(java.net.URI.create(container.wiki().url()
@@ -237,29 +245,36 @@ class WikiJsCliIT {
 
             // The graph: links, tags and terms, and it follows a change.
             Files.writeString(Files.createDirectories(folder.resolve("ops/backup")).resolve("index.md"),
-                    "# Backup\n\nIntro\n\n## Nightly\n\nThe Größe of the zebrafish dump. See [setup](../../guides/install/index.md).\n\n"
+                    "# Backup\n\nIntro\n\n## Nightly\n\nThe Größe of the zebrafish dump. See "
+                    + "[setup](../../guides/install/index.md).\n\n"
                             + "```sh\n# no heading\n```\n");
-            Files.writeString(Files.createDirectories(folder.resolve("alone")).resolve("index.md"), "# Alone\n\nNothing\n");
+            Files.writeString(Files.createDirectories(folder.resolve("alone")).resolve("index.md"),
+                    "# Alone\n\nNothing\n");
             assertThat(site(store, 0, "sync")).contains("create ops/backup");
             JsonNode found = waitForGraph(store, "zebrafish");
             assertThat(found.at("/results/0/path").asString()).isEqualTo("ops/backup");
             assertThat(found.at("/results/0/heading").asString()).isEqualTo("Nightly");
             assertThat(found.at("/results/0/text").asString()).contains("# no heading");
-            assertThat(json(store, "graph", "search", "grosse zebra\"* OR", "--site=docs.example.com").at("/results").size())
+            assertThat(json(store, "graph", "search", "grosse zebra\"* OR", "--site=docs.example.com").at("/results")
+                    .size())
                     .isPositive(); // Nothing in a question is syntax.
             JsonNode around = json(store, "graph", "neighbors", "ops/backup", "--site=docs.example.com");
-            assertThat(around.path("neighbors").toString()).contains("page:guides/install", "\"edge\":\"link\"", "folder:ops");
+            assertThat(around.path("neighbors").toString())
+                    .contains("page:guides/install", "\"edge\":\"link\"", "folder:ops");
             assertThat(around.path("sections").toString()).isEqualTo("[\"Backup\",\"Nightly\"]");
-            assertThat(json(store, "graph", "path", "Backup", "https://docs.example.com/guides/install", "--site=docs.example.com")
+            assertThat(json(store, "graph", "path", "Backup", "https://docs.example.com/guides/install",
+                    "--site=docs.example.com")
                     .path("path").size()).isEqualTo(2);
-            assertThat(json(store, "graph", "overview", "--site=docs.example.com").path("examplesWithoutLinks").toString())
+            assertThat(json(store, "graph", "overview", "--site=docs.example.com").path("examplesWithoutLinks")
+                    .toString())
                     .contains("alone").doesNotContain("ops/backup");
 
             // Watching: a file that is saved appears in the wiki by itself.
             Files.writeString(home.resolve("config.toml"), "watchSeconds = 600"); // So it is not the timer.
             var output = new ByteArrayOutputStream();
             Thread watcher = Thread.ofVirtual().start(() -> WikiJsCli.commandLine(Map.of(),
-                    new PrintStream(output, true, StandardCharsets.UTF_8), store, null).execute("site", "sync", "--watch"));
+                    new PrintStream(output, true, StandardCharsets.UTF_8), store, null)
+                    .execute("site", "sync", "--watch"));
             waitFor(output, "Watching");
             Files.writeString(Files.createDirectories(folder.resolve("saved")).resolve("index.md"), "# Saved");
             waitFor(output, "create saved in the wiki");
@@ -282,7 +297,8 @@ class WikiJsCliIT {
     private static JsonNode waitForGraph(Credentials.Store store, String words) throws Exception {
         for (int i = 0; ; i++) {
             JsonNode found = json(store, "graph", "search", words, "--site=docs.example.com");
-            boolean linked = json(store, "graph", "neighbors", "ops/backup", "--site=docs.example.com").toString().contains("\"link\"");
+            boolean linked = json(store, "graph", "neighbors", "ops/backup", "--site=docs.example.com").toString()
+                    .contains("\"link\"");
             if (linked || i == 20) {
                 return found;
             }
@@ -315,7 +331,8 @@ class WikiJsCliIT {
             }
         };
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        int result = WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store, () -> yes)
+        int result = WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store, () ->
+                yes)
                 .execute(Stream.concat(Stream.of("site"), Stream.of(arguments)).toArray(String[]::new));
         String text = out.toString(StandardCharsets.UTF_8);
         assertThat(result).as(text).isEqualTo(status);
@@ -367,27 +384,37 @@ class WikiJsCliIT {
                     .doesNotContain(store.read().assistants().get("claude"));
             assertThat(install(store, "claude", "")).doesNotContain("account"); // The saved token still works.
 
-            assertThat(call(store, "initialize", "{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":"
+            assertThat(call(store, "initialize",
+            "{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":"
                     + "{\"name\":\"t\",\"version\":\"1\"}}", "--as=claude").at("/result/instructions").asString())
-                    .contains("Search before creating", "is a comment, not a page", "Sites of the person", "- https://");
+                    .contains("Search before creating", "is a comment, not a page", "Sites of the person",
+                    "- https://");
             for (String tool : List.of("claude", "cursor")) {
                 succeeds(store, tool, "post_comment", "{\"path\":\"start\",\"content\":\"From " + tool + "\"}");
-                succeeds(store, tool, "create_page", "{\"path\":\"by-" + tool + "\",\"title\":\"X\",\"content\":\"Text\",\"reason\":\"Test\"}");
+                succeeds(store, tool, "create_page", "{\"path\":\"by-" + tool
+                        + "\",\"title\":\"X\",\"content\":\"Text\",\"reason\":\"Test\"}");
             }
-            assertThat(call(store, "tools/call", "{\"name\":\"list_comments\",\"arguments\":{\"path\":\"start\"}}").toString())
+            assertThat(call(store, "tools/call", "{\"name\":\"list_comments\",\"arguments\":{\"path\":\"start\"}}")
+                    .toString())
                     .contains("Claude (AI)", "Cursor (AI)", "From claude", "From cursor");
 
             // The graph is there as well, and only has what the account may read.
-            JsonNode graph = call(store, "tools/call", "{\"name\":\"graph_search\",\"arguments\":{\"query\":\"start\"}}", "--as=cursor");
-            assertThat(graph.at("/result/content/0/text").asString()).as(graph.toString()).contains("\"path\":\"start\"");
-            assertThat(call(store, "tools/call", "{\"name\":\"graph_neighbors\",\"arguments\":{\"node\":\"nope\"}}", "--as=cursor")
+            JsonNode graph = call(store, "tools/call",
+                    "{\"name\":\"graph_search\",\"arguments\":{\"query\":\"start\"}}", "--as=cursor");
+            assertThat(graph.at("/result/content/0/text").asString()).as(graph.toString())
+                    .contains("\"path\":\"start\"");
+            assertThat(call(store, "tools/call", "{\"name\":\"graph_neighbors\",\"arguments\":{\"node\":\"nope\"}}",
+                    "--as=cursor")
                     .at("/result/isError").asBoolean(false)).isTrue();
 
             // The glossary and schema.org, for data models.
-            JsonNode schema = call(store, "tools/call", "{\"name\":\"schema_search\",\"arguments\":{\"query\":\"postal address\"}}",
+            JsonNode schema = call(store, "tools/call",
+                    "{\"name\":\"schema_search\",\"arguments\":{\"query\":\"postal address\"}}",
                     "--as=cursor");
-            assertThat(schema.at("/result/content/0/text").asString("")).contains("PostalAddress").doesNotContain("could not be read");
-            assertThat(call(store, "tools/list", "{}", "--as=cursor").toString()).contains("\"schema_check\"", "\"schema_type\"");
+            assertThat(schema.at("/result/content/0/text").asString("")).contains("PostalAddress")
+                    .doesNotContain("could not be read");
+            assertThat(call(store, "tools/list", "{}", "--as=cursor").toString())
+                    .contains("\"schema_check\"", "\"schema_type\"");
 
             // It can run the program itself, but not give itself more rights, or send its token elsewhere.
             assertThat(command(store, true, "site", "sync")).contains("There is no folder of a site");
@@ -399,7 +426,8 @@ class WikiJsCliIT {
             assertThat(command(store, true, "wiki", "build", "--github", "--push")).contains("is for the user");
             assertThat(command(store, true, "auth", "logout")).doesNotContain("Signed out");
             assertThat(command(store, true, "site", "init")).contains("would ask a person");
-            assertThat(command(store, true, "users", "get-whoami", "--host=http://localhost:1")).contains("--host cannot");
+            assertThat(command(store, true, "users", "get-whoami", "--host=http://localhost:1"))
+                    .contains("--host cannot");
             assertThat(command(store, true, "users", "get-whoami", "-o", "x.json")).contains("--output cannot");
             assertThat(command(store, true, "site", "sync", "--watch")).contains("--watch cannot");
             for (String[] words : List.of(new String[]{"sites", "post", "--title=x", "--hostname=x.example.com"},
@@ -410,20 +438,27 @@ class WikiJsCliIT {
             assertThat(command(store, true, "users", "post", "--body={}")).contains("is for the user");
             assertThat(command(store, true, "system", "put-security", "--body={}")).contains("is for the user");
             String id = siteId(store, "current");
-            assertThat(command(store, true, "sites", "put-by-site-id", "--site-id=" + id, "--body={\"\\u0068ostname\":\"x\"}"))
+            assertThat(command(store, true, "sites", "put-by-site-id", "--site-id=" + id,
+                    "--body={\"\\u0068ostname\":\"x\"}"))
                     .contains("wikijs mcp allow sites");
             command(store, false, "sites", "put-by-site-id", "--site-id=" + id, "--title=Managed");
             command(store, false, "glossary", "post", "--term=Managed", "--definition=By the AI", "--locale=en");
             command(store, false, "system", "post-cache-flush");
-            assertThat(call(store, "tools/call", "{\"name\":\"delete_folder\",\"arguments\":{\"path\":\"x\"}}", "--as=claude").toString())
+            assertThat(call(store, "tools/call", "{\"name\":\"delete_folder\",\"arguments\":{\"path\":\"x\"}}",
+                    "--as=claude").toString())
                     .contains("wikijs mcp allow bulk-delete");
-            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute("mcp", "allow", "sites", "bulk-delete")).isZero();
-            assertThat(command(store, false, "site", "init", "--yes", "--hostname=x.example.com")).contains("The wiki has the site.");
-            assertThat(store.file().resolveSibling("config.toml")).content().contains("aiMay = [\"sites\", \"bulk-delete\"]", "watchSeconds = 20");
-            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute("mcp", "deny", "bulk-delete")).isZero();
+            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null)
+                    .execute("mcp", "allow", "sites", "bulk-delete")).isZero();
+            assertThat(command(store, false, "site", "init", "--yes", "--hostname=x.example.com"))
+                    .contains("The wiki has the site.");
+            assertThat(store.file().resolveSibling("config.toml")).content()
+                    .contains("aiMay = [\"sites\", \"bulk-delete\"]", "watchSeconds = 20");
+            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute("mcp", "deny", "bulk-delete"))
+                    .isZero();
             assertThat(store.file().resolveSibling("config.toml")).content().contains("aiMay = [\"sites\"]");
             for (int i = 0; i < 6; i++) {
-                assertThat(call(store, "tools/call", "{\"name\":\"delete_page\",\"arguments\":{\"path\":\"nothing\"}}", "--as=claude").toString()
+                assertThat(call(store, "tools/call", "{\"name\":\"delete_page\",\"arguments\":{\"path\":\"nothing\"}}",
+                        "--as=claude").toString()
                         .contains("allow bulk-delete")).isEqualTo(i == 5);
             }
             AiCommands.forgetDeleted();
@@ -439,14 +474,16 @@ class WikiJsCliIT {
 
             // Deleting: once it is allowed, and only for the account with the rights.
             assertThat(mcp(store, "--as=claude").toString()).contains("post_comment").doesNotContain("delete_page");
-            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute("mcp", "allow", "delete")).isZero();
+            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute("mcp", "allow", "delete"))
+                    .isZero();
             assertThat(mcp(store, "--as=claude").toString()).contains("delete_page", "post_comment");
             assertThat(delete(store, "cursor", "by-claude").at("/result/isError").asBoolean(false)).isTrue();
             JsonNode deleted = delete(store, "claude", "by-cursor");
             assertThat(deleted.at("/result/isError").asBoolean(deleted.has("error"))).as(deleted.toString()).isFalse();
             assertThat(run(container, "pages", "get-search", "--path=by-").toString()).contains("by-claude")
                     .doesNotContain("by-cursor");
-            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute("mcp", "deny", "delete")).isZero();
+            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute("mcp", "deny", "delete"))
+                    .isZero();
             assertThat(mcp(store, "--as=claude").toString()).doesNotContain("delete_page");
 
             // Another computer, where the token is not known: the account is only taken over when the user agrees.
@@ -482,7 +519,8 @@ class WikiJsCliIT {
             }
         };
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        assertThat(WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store, () -> prompt)
+        assertThat(WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store, () ->
+                prompt)
                 .execute("mcp", "install", tool, "--file=" + directory.resolve(tool + ".json"))).isZero();
         return out.toString(StandardCharsets.UTF_8);
     }
@@ -499,7 +537,8 @@ class WikiJsCliIT {
                     + "\",\"params\":" + parameters + "}\n")
                     .getBytes(StandardCharsets.UTF_8)));
             assertThat(WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store, null)
-                    .execute(Stream.concat(Stream.of("mcp", "run"), Stream.of(options)).toArray(String[]::new))).isZero();
+                    .execute(Stream.concat(Stream.of("mcp", "run"), Stream.of(options)).toArray(String[]::new)))
+                    .isZero();
         } finally {
             System.setIn(in);
         }
@@ -530,7 +569,8 @@ class WikiJsCliIT {
     private static String text(WikiJsContainer container, String... arguments) {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         int status = WikiJsCli.commandLine(Map.of("WIKIJS_HOST", container.wiki().url(),
-                "WIKIJS_PAT", container.wiki().userToken()), new PrintStream(out, true, StandardCharsets.UTF_8), null, null)
+                "WIKIJS_PAT", container.wiki().userToken()), new PrintStream(out, true, StandardCharsets.UTF_8), null,
+                null)
                 .execute(arguments);
         assertThat(status).isZero();
         return out.toString(StandardCharsets.UTF_8);

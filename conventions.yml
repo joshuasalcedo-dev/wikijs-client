@@ -1,0 +1,26 @@
+# The rules that a pattern can find. The AI checks them with the tool conventions_check, see /conventions/philosophy.
+philosophy:
+  - "YAGNI: no interface, option or layer before something needs it"
+  - "KISS: the simplest solution that works. Clever code needs a comment with its reason"
+  - "Requirement first: a page says what is wanted before a new command, module or change of the public API"
+  - "Small steps: a commit does one thing and works. One feature is finished before the next one starts"
+  - "Tests for important parts: what deletes, publishes, signs in or keeps secrets, the public API, and repaired bugs"
+  - "Review before commit: repair what you broke, report older places without touching them"
+rules:
+  - rule: No wildcard imports, except in generated classes
+    why: You cannot see where a name comes from
+    files: "**/*.java"
+    except: ["wikijs-client/src/main/java/io/joshuasalcedo/wikijs/api/**"]
+    forbid: '^import (static )?[\w.]+\.\*;'
+  - rule: No output of stack traces
+    why: A user needs to know what to do, and not where it happened
+    files: "**/src/main/java/**/*.java"
+    forbid: 'printStackTrace\('
+  - rule: No disabled tests
+    why: A test is repaired, and not switched off
+    files: "**/src/test/java/**/*.java"
+    forbid: '@Disabled\b'
+  - rule: No Lombok
+    why: Records do the same, without a dependency
+    files: "**/*.java"
+    forbid: '^import lombok\.'

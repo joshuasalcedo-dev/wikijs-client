@@ -42,7 +42,7 @@ final class ViewCommand implements Callable<Integer> {
         this.out = out;
     }
 
-    private static ProcessBuilder.Redirect nothing() {
+    static ProcessBuilder.Redirect nothing() {
         return ProcessBuilder.Redirect.from(
                 Path.of(System.getProperty("os.name").startsWith("Windows") ? "NUL" : "/dev/null").toFile());
     }

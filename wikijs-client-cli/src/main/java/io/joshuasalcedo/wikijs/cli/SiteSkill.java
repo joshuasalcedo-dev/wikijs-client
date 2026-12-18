@@ -37,7 +37,8 @@ record SiteSkill(String name, String text) {
                 topics.add(pageTitle);
             }
         });
-        String description = "What the wiki \"" + title + "\" at " + hostname + " documents. Use when the user asks about "
+        String description = "What the wiki \"" + title + "\" at " + hostname
+                + " documents. Use when the user asks about "
                 + title + (topics.isEmpty() ? "" : ", or about " + String.join(", ", topics)) + ".";
         if (description.length() > 1000) {
             description = description.substring(0, 1000).replaceAll("[^,]*$", "") + " and more.";
@@ -45,7 +46,8 @@ record SiteSkill(String name, String text) {
         Path file = folder.resolve(INSTRUCTIONS);
         // Without its own heading, as the skill has one.
         String instructions = Files.exists(file)
-                ? Files.readString(file).replace("\r\n", "\n").replaceFirst("\\A\\uFEFF?\\s*#\\s[^\\n]*\\n", "").strip() : "";
+                ? Files.readString(file).replace("\r\n", "\n").replaceFirst("\\A\\uFEFF?\\s*#\\s[^\\n]*\\n", "").strip()
+                : "";
 
         return new SiteSkill(name, """
                 ---
@@ -64,7 +66,8 @@ record SiteSkill(String name, String text) {
 
                 %s
                 """.formatted(name, new JsonMapper().writeValueAsString(description), title, hostname, hostname,
-                instructions.isEmpty() ? "" : "## Instructions\n\n" + instructions.replaceAll("(?m)^(#{1,5}) ", "#$1 ") + "\n\n",
+                instructions.isEmpty() ? "" : "## Instructions\n\n" + instructions.replaceAll("(?m)^(#{1,5}) ", "#$1 ")
+                + "\n\n",
                 String.join("\n", list.subList(0, Math.min(list.size(), PAGES)))
                         + (list.size() > PAGES ? "\n- And " + (list.size() - PAGES) + " more: search for them" : "")));
     }

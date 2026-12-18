@@ -29,7 +29,8 @@ public class WikiJsAutoConfiguration {
     @ConditionalOnMissingBean
     WikiJsClient wikiJsClient(WikiJsProperties properties) {
         Assert.hasText(properties.host(), "Set wikijs.host, or wikijs.enabled=false to do without the Wiki.js client");
-        Assert.hasText(properties.token(), "Set wikijs.token, or wikijs.enabled=false to do without the Wiki.js client");
+        Assert.hasText(properties.token(),
+                "Set wikijs.token, or wikijs.enabled=false to do without the Wiki.js client");
         return WikiJsClient.create(new ClientConfiguration(properties.host(), properties.token()));
     }
 

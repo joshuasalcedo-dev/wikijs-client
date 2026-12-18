@@ -6,7 +6,7 @@
 wikijs site init
 ```
 
-It shows your sites in a list. Arrow keys move, typing searches, and Enter chooses:
+To see all your sites and to create one, you need an [API key](/command-line/sign-in). With it, you get a list. Arrow keys move, typing searches, and Enter chooses:
 
 - **A new site** asks for a hostname, a title and a folder. With a Cloudflare token, it also leads the hostname to your wiki. It shows all
   steps first, and does nothing without your yes.
@@ -31,7 +31,7 @@ wikijs site list            # your sites and their folders
 | `.site/site.toml` | Settings, such as `ignore` for paths that stay out of the wiki |
 | `sitemap.json` | Which file is which page. Made by the sync |
 
-A page that changed on both sides stays as it is until you choose with `--keep=mine` or `--keep=wiki`. Nothing is deleted without
+Only Markdown pages in the main language of the site are synced. A page that changed on both sides stays as it is until you choose with `--keep=mine` or `--keep=wiki`. Nothing is deleted without
 `--delete`.
 
 The usual place is `.wikijs/sites` in your home directory. A folder can also be somewhere else, such as in the project it documents.

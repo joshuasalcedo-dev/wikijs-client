@@ -21,19 +21,24 @@ import java.util.stream.Stream;
 /** One .yml file for each agent, and from it what each AI tool reads, which is different for all of them. */
 @Command(name = "agent", mixinStandardHelpOptions = true,
         description = "Agents for the wiki that do one job each, such as discussing or building the glossary.",
-        footer = {"", "They are the .yml files in .wikijs/agents in your home directory. Change them, or add your own. The"
+        footer = {"",
+                "They are the .yml files in .wikijs/agents in your home directory. Change them, or add your own. The"
                 + " AGENTS.md there has rules for all of them."})
 final class AgentCommand {
 
-    private static final List<String> DEFAULTS = List.of("wiki-discovery", "wiki-discussion", "wiki-definitions-builder",
+    private static final List<String> DEFAULTS = List.of("wiki-discovery", "wiki-discussion",
+            "wiki-definitions-builder",
             "wiki-srs-builder", "wiki-conventions-builder", "wiki-code-builder", "wiki-ui-builder",
-            "wiki-schema-builder", "wiki-repository", "wiki-pattern-builder", "wiki-reference-builder", "wiki-agent-builder", "wiki-skill-builder",
+            "wiki-schema-builder", "wiki-repository", "wiki-memory-sync", "wiki-pattern-builder",
+            "wiki-reference-builder", "wiki-migration-builder",
+            "wiki-agent-builder", "wiki-skill-builder",
             "wiki-plugin-builder", "wiki-improver", "wiki-llmstxt-builder");
     private static final String MARK = "# Made by \"wikijs agent install\". Change the .yml file instead: ";
     private static final JsonMapper JSON = new JsonMapper();
 
     /**
-     * @param tools "wiki" or "wiki/NAME" for those of the MCP server, "read", "write", "shell" and "skill"; null for everything
+     * @param tools "wiki" or "wiki/NAME" for those of the MCP server, "read", "write", "shell" and "skill"; null for
+     * everything
      * @param model may be null
      */
     record Agent(String name, String description, String model, List<String> tools, String instructions) {
@@ -112,13 +117,16 @@ final class AgentCommand {
     /** What the tool reads, with the rules and lessons. */
     static String render(AiTool tool, Agent agent, Path directory) throws IOException {
         // Without the part that is for the user.
-        String rules = read(directory.resolve("AGENTS.md")).replaceFirst("(?sm)\\A# Rules for all agents\n.*?(?=^- )", "");
+        String rules = read(directory.resolve("AGENTS.md"))
+                .replaceFirst("(?sm)\\A# Rules for all agents\n.*?(?=^- )", "");
         String lessons = (read(directory.resolve("lessons/all.md")) + "\n"
                 + read(directory.resolve("lessons/" + agent.name() + ".md"))).strip();
         String instructions = agent.instructions().strip()
                 + (rules.isBlank() ? "" : "\n\n## Rules for all agents\n\n" + rules.strip())
-                + (lessons.isEmpty() ? "" : "\n\n## Lessons from earlier mistakes\n\nThese go before the rest.\n\n" + lessons)
-                + "\n\n## If you are corrected\n\nEnd your answer with `Lesson:` and one sentence that would have prevented the"
+                + (lessons.isEmpty() ? "" : "\n\n## Lessons from earlier mistakes\n\nThese go before the rest.\n\n"
+                + lessons)
+                + "\n\n## If you are corrected\n\nEnd your answer with `Lesson:` and one sentence that would have "
+                + "prevented the"
                 + " mistake. Only if the user agrees, it is saved with:\n\n    wikijs agent learn " + agent.name()
                 + " \"the sentence\"\n";
         Agent complete = new Agent(agent.name(), agent.description(), agent.model(), agent.tools(), instructions);
@@ -207,7 +215,8 @@ final class AgentCommand {
 
     /** Adds the default ones that are missing, and never changes one that is there. */
     static List<Agent> agents(Path directory) throws IOException {
-        for (String name : Stream.concat(Stream.of("AGENTS.md"), DEFAULTS.stream().map(name -> name + ".yml")).toList()) {
+        for (String name : Stream.concat(Stream.of("AGENTS.md"), DEFAULTS.stream().map(name -> name + ".yml"))
+                .toList()) {
             Path file = directory.resolve(name);
             if (!Files.exists(file)) {
                 TextFiles.write(file, resource(name));
@@ -217,7 +226,8 @@ final class AgentCommand {
         try (Stream<Path> files = Files.list(directory)) {
             for (Path file : files.filter(file -> file.toString().matches(".*\\.ya?ml")).sorted().toList()) {
                 try {
-                    agents.add(parse(Files.readString(file), file.getFileName().toString().replaceAll("\\.ya?ml$", "")));
+                    agents.add(parse(Files.readString(file), file.getFileName().toString()
+                            .replaceAll("\\.ya?ml$", "")));
                 } catch (CliException e) {
                     throw new CliException(file + ": " + e.getMessage());
                 }
@@ -242,7 +252,8 @@ final class AgentCommand {
         }
         for (String tool : agent.tools() == null ? List.<String>of() : agent.tools()) {
             if (tool == null || !tool.matches("read|write|shell|skill|wiki(/[a-z_]+)?")) {
-                throw new CliException("Unknown tool \"" + tool + "\". There are: wiki, wiki/NAME, read, write, shell and skill");
+                throw new CliException("Unknown tool \"" + tool
+                        + "\". There are: wiki, wiki/NAME, read, write, shell and skill");
             }
         }
         return agent;
@@ -267,7 +278,8 @@ final class AgentCommand {
     }
 
     private static String markdown(AiTool tool, Agent agent) {
-        StringBuilder text = new StringBuilder("---\nname: " + agent.name() + "\ndescription: " + quoted(agent.description())
+        StringBuilder text = new StringBuilder("---\nname: " + agent.name() + "\ndescription: "
+                + quoted(agent.description())
                 + "\n" + MARK + agent.name() + ".yml\n");
         if (agent.model() != null) {
             text.append("model: ").append(quoted(agent.model())).append('\n');
@@ -287,9 +299,11 @@ final class AgentCommand {
     }
 
     private static String toml(Agent agent) {
-        boolean readsOnly = agent.tools() != null && !agent.tools().contains("write") && !agent.tools().contains("shell");
+        boolean readsOnly = agent.tools() != null && !agent.tools().contains("write") && !agent.tools()
+                .contains("shell");
         return MARK + agent.name() + ".yml\nname = " + quoted(agent.name()) + "\ndescription = "
-                + quoted(agent.description()) + "\n" + (agent.model() == null ? "" : "model = " + quoted(agent.model()) + "\n")
+                + quoted(agent.description()) + "\n" + (agent.model() == null ? "" : "model = " + quoted(agent.model())
+                + "\n")
                 + (readsOnly ? "sandbox_mode = \"read-only\"\n" : "")
                 + "developer_instructions = " + JSON.writeValueAsString(agent.instructions().strip() + "\n") + "\n";
     }

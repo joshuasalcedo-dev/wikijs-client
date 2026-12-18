@@ -49,7 +49,8 @@ final class SiteCommand {
     }
 
     @Command(name = "init", mixinStandardHelpOptions = true,
-            description = "Create a site: in the wiki, at Cloudflare, and as a folder. Or choose one that exists, to get it"
+            description =
+                    "Create a site: in the wiki, at Cloudflare, and as a folder. Or choose one that exists, to get it"
                     + " as a folder or to add a page. Asks before it changes anything.",
             footer = {"", "What is there already stays, so it can be run again.",
                     "The Cloudflare token is not saved. It can also be in CLOUDFLARE_API_TOKEN."})
@@ -60,7 +61,8 @@ final class SiteCommand {
             String givenHostname,
             @Option(names = "--title", description = "Asked for if left out.") String givenTitle,
             @Option(names = "--no-cloudflare", description = "Leave Cloudflare as it is.") boolean noCloudflare,
-            @Option(names = {"-y", "--yes"}, description = "Do it without asking. What was left out gets its default, and"
+            @Option(names = {"-y", "--yes"}, description =
+                    "Do it without asking. What was left out gets its default, and"
                     + " Cloudflare is only used with CLOUDFLARE_API_TOKEN.") boolean yes)
             throws IOException, InterruptedException {
         String wiki = cli.login().host(); // Says so if there is none.
@@ -72,8 +74,10 @@ final class SiteCommand {
         Known existing = givenHostname != null ? null : existing(prompt);
         if (existing != null) {
             int action = one(prompt, "What do you want to do with " + existing.hostname() + "?", List.of(
-                    new Picker.Choice("Migrate it to a folder", existing.folder() != null ? "it is in " + existing.folder()
-                            + ", and gets synced" : "copies its pages to this computer, and keeps both the same", false),
+                    new Picker.Choice("Migrate it to a folder", existing.folder() != null ? "it is in "
+                    + existing.folder()
+                            + ", and gets synced" : "copies its pages to this computer, and keeps both the same",
+                            false),
                     new Picker.Choice("Add a page", "also below a page that is there", false)));
             if (action == 1) {
                 addPage(prompt, existing);
@@ -163,7 +167,8 @@ final class SiteCommand {
             if (!(cause instanceof CliException || cause instanceof WikiJsException)) {
                 throw e;
             }
-            out.println("The pages are not synced yet: " + cause.getMessage() + "\nTry again with \"wikijs site sync\".");
+            out.println("The pages are not synced yet: " + cause.getMessage()
+                    + "\nTry again with \"wikijs site sync\".");
         }
     }
 
@@ -190,7 +195,8 @@ final class SiteCommand {
                     + (choices.get(i).about().isEmpty() ? "" : "  (" + choices.get(i).about() + ")"));
         }
         String answer = answer(prompt.line("Number [1]: "), "1");
-        if (!answer.matches("[0-9]{1,6}") || Integer.parseInt(answer) < 1 || Integer.parseInt(answer) > choices.size()) {
+        if (!answer.matches("[0-9]{1,6}") || Integer.parseInt(answer) < 1
+                || Integer.parseInt(answer) > choices.size()) {
             throw new CliException("Not one of the numbers: " + answer);
         }
         return Integer.parseInt(answer) - 1;
@@ -207,7 +213,8 @@ final class SiteCommand {
         }
         List<Picker.Choice> places = new ArrayList<>(List.of(new Picker.Choice("At the top", "", false)));
         pages.forEach(page -> places.add(new Picker.Choice(
-                "  ".repeat((int) page.path().chars().filter(letter -> letter == '/').count()) + page.title(), page.path(), false)));
+                "  ".repeat((int) page.path().chars().filter(letter -> letter == '/').count()) + page.title(),
+                page.path(), false)));
         int place = one(prompt, "Where? Below which page?", places);
         String title = answer(prompt.line("Title of the page: "), "");
         if (title.isEmpty()) {
@@ -265,7 +272,13 @@ final class SiteCommand {
     /** @param all also those without a folder, which the wiki only tells with an API key */
     private static List<Known> known(WikiJsCli cli, Credentials login, boolean all) throws IOException {
         Map<String, Known> found = new java.util.TreeMap<>();
-        WikiJsClient administration = all ? cli.administrationClient() : null;
+        WikiJsClient administration = null;
+        boolean noKey = false;
+        try {
+            administration = all ? cli.administrationClient() : null;
+        } catch (CliException e) {
+            noKey = true; // So only those with a folder are known.
+        }
         try (WikiJsClient client = administration != null ? administration
                 : WikiJsClient.create(new ClientConfiguration(login.host(), login.token()))) {
             for (Site site : !all ? List.<Site>of() : new WikiJsApi(client).sites().getSites(null).join()) {
@@ -283,13 +296,14 @@ final class SiteCommand {
             String hostname = hostname(folder);
             Known site = found.get(hostname);
             found.put(hostname, new Known(hostname, site != null ? site.title()
-                    : settings.path("title").asString(hostname), site != null || !all, folder));
+                    : settings.path("title").asString(hostname), site != null || !all || noKey, folder));
         }
         return List.copyOf(found.values());
     }
 
     static String hostname(Path folder) {
-        return SiteSync.toml(folder.resolve(SiteSync.SETTINGS)).path("hostname").asString(folder.getFileName().toString());
+        return SiteSync.toml(folder.resolve(SiteSync.SETTINGS)).path("hostname")
+                .asString(folder.getFileName().toString());
     }
 
     /** Those in "sites", and those elsewhere that "site init" or "site sync" have noted. */
@@ -315,7 +329,8 @@ final class SiteCommand {
         SiteSync.toml(file).path("folders").forEach(other -> folders.add(other.asString()));
         if (!folders.contains(folder.toString())) {
             folders.add(folder.toString());
-            setting(file, "folders", folders, "Folders of sites that are not in \"sites\". \"wikijs site init\" and \"sync\" add them.");
+            setting(file, "folders", folders,
+                    "Folders of sites that are not in \"sites\". \"wikijs site init\" and \"sync\" add them.");
         }
     }
 
@@ -331,15 +346,23 @@ final class SiteCommand {
                 : "# " + comment + "\n" + line + "\n\n" + current);
     }
 
-    @Command(name = "list", mixinStandardHelpOptions = true, description = "Show the sites of the wiki, and their folders.")
+    @Command(name = "list", mixinStandardHelpOptions = true,
+            description = "Show the sites of the wiki, and their folders.")
     void list() throws IOException {
         for (Known site : known(cli, cli.login(), true)) {
-            out.println(site.hostname() + "  \"" + site.title() + "\"" + (site.wiki() ? "" : "  (not found in the wiki)")
+            out.println(site.hostname() + "  \"" + site.title() + "\""
+                    + (site.wiki() ? "" : "  (not found in the wiki)")
                     + "\n    " + (site.folder() == null ? "no folder yet" : site.folder()));
+        }
+        Credentials saved = cli.credentials() == null ? null : cli.credentials().read();
+        if (saved != null && saved.apiKey() == null) {
+            out.println("Only sites with a folder are shown. To see all of them, add an API key with \"wikijs auth\".");
         }
     }
 
-    /** So that an AI tool knows the sites in every directory. Empty if something is wrong, because it is only a help. */
+    /**
+     * So that an AI tool knows the sites in every directory. Empty if something is wrong, because it is only a help.
+     */
     static String forAi(WikiJsCli cli, Credentials login) {
         try {
             List<Known> sites = known(cli, login, AiCommands.isAdministrator(login));
@@ -352,8 +375,10 @@ final class SiteCommand {
                 text.append("\n- https://").append(site.hostname()).append(" (").append(site.title()).append(")")
                         .append(site.folder() == null ? "" : ", folder " + site.folder());
             }
-            return text.append("\nThe tools of this server work on ").append(own).append(". For another site, use wikijs_command")
-                    .append(" with --site=HOSTNAME, such as [\"graph\", \"search\", \"WORDS\", \"--site=HOSTNAME\"]. If it is not clear")
+            return text.append("\nThe tools of this server work on ").append(own)
+                    .append(". For another site, use wikijs_command")
+                    .append(" with --site=HOSTNAME, such as [\"graph\", \"search\", \"WORDS\", \"--site=HOSTNAME\"]. "
+                    + "If it is not clear")
                     .append(" which site the person means, ask.").toString();
         } catch (IOException | RuntimeException e) {
             return "";
@@ -361,7 +386,8 @@ final class SiteCommand {
     }
 
     @Command(name = "sync", mixinStandardHelpOptions = true,
-            description = "Make the folders in .wikijs/sites and their sites the same: pages both ways, files to the wiki.",
+            description =
+                    "Make the folders in .wikijs/sites and their sites the same: pages both ways, files to the wiki.",
             footer = {"", "Links to files in the folder become links to the uploaded ones. sitemap.json lists what is"
                     + " where. Paths in \"ignore\" of .site/site.toml, or of .wikijs/config.toml for all sites, stay"
                     + " out of it."})
@@ -373,7 +399,8 @@ final class SiteCommand {
             @Option(names = "--dry-run", description = "Only show what would be done.") boolean dryRun,
             @Option(names = "--keep", paramLabel = "SIDE", description = "If a page was changed on both sides: mine or"
                     + " wiki. Otherwise it is left as it is.") SiteSync.Side keep,
-            @Option(names = "--delete", description = "Delete pages that were deleted on the other side. Asks for each.")
+            @Option(names = "--delete",
+            description = "Delete pages that were deleted on the other side. Asks for each.")
             boolean delete) throws IOException, InterruptedException {
         if (watch && (delete || keep != null)) {
             throw new CliException("--watch does not go with --delete or --keep");
@@ -388,7 +415,8 @@ final class SiteCommand {
         long seconds = Math.max(5, configuration.path("watchSeconds").asLong(20));
         boolean first = true;
         while (true) {
-            Map<Path, String> before = watch ? saved(folders) : null; // First, so that nothing saved meanwhile is missed.
+            // First, so that nothing saved meanwhile is missed.
+            Map<Path, String> before = watch ? saved(folders) : null;
             int problems = 0;
             for (Path folder : folders) {
                 try {
@@ -459,7 +487,8 @@ final class SiteCommand {
 
     @Command(name = "skill", mixinStandardHelpOptions = true,
             description = "Make a skill of a site, so that AI tools know what it documents and how to behave there.",
-            footer = {"", "It has the title of the site, what you wrote in its AGENTS.md, and the list of its pages. Run it"
+            footer = {"",
+                    "It has the title of the site, what you wrote in its AGENTS.md, and the list of its pages. Run it"
                     + " again after larger changes. It only stays on this computer."})
     void skill(
             @Parameters(paramLabel = "DIRECTORY", arity = "0..1",
@@ -473,7 +502,8 @@ final class SiteCommand {
             Path target = skill.write(folder);
             out.println("Made the skill \"" + skill.name() + "\": " + target.resolve("SKILL.md"));
             if (tools != null) {
-                SkillCommand.install("./", skill.name(), tools.stream().filter(tool -> !tool.isBlank()).toList(), target);
+                SkillCommand.install("./", skill.name(), tools.stream().filter(tool -> !tool.isBlank()).toList(),
+                        target);
             }
         }
     }

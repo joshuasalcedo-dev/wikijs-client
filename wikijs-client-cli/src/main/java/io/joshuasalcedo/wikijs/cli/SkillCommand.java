@@ -43,7 +43,8 @@ final class SkillCommand {
             description = "Install the skill for all your projects, with \"npx skills\". It needs Node.js.",
             footer = {"", "Without a TOOL, it finds the tools on this computer and lets you choose."})
     void install(@Parameters(paramLabel = "TOOL", arity = "0..*",
-            description = "Such as claude, codex, cursor, gemini, copilot, windsurf, antigravity, or any other name that"
+            description =
+            "Such as claude, codex, cursor, gemini, copilot, windsurf, antigravity, or any other name that"
                     + " \"npx skills\" knows.") List<String> tools) throws InterruptedException {
         install(SOURCE, "wikijs", tools == null ? List.of() : tools, null);
     }
@@ -57,11 +58,14 @@ final class SkillCommand {
     }
 
     @Command(name = "add", mixinStandardHelpOptions = true,
-            description = "Choose skills from a list, also for Java, Rust, DDD and design, and install them for all projects.",
+            description =
+                    "Choose skills from a list, also for Java, Rust, DDD and design, and install them for all "
+                    + "projects.",
             footer = {"", "With a SOURCE, \"npx skills\" shows the skills that are there and lets you choose.",
                     "A skill tells your AI tools what to do, so only add those you trust."})
     void add(@Parameters(paramLabel = "SOURCE", arity = "0..1",
-            description = "Such as owner/repository on GitHub, or its address.") String source) throws InterruptedException {
+            description = "Such as owner/repository on GitHub, or its address.") String source)
+            throws InterruptedException {
         if (source != null) {
             if (!source.matches("(https://)?[A-Za-z0-9][A-Za-z0-9._/#@-]*")) { // Also keeps it safe for cmd.exe.
                 throw new CliException("Not a repository: " + source);
@@ -71,8 +75,10 @@ final class SkillCommand {
         }
         List<Offer> offers = offers();
         Path installed = Path.of(System.getProperty("user.home"), ".agents", "skills");
-        List<Integer> picked = pick(cli.prompt(), offers.stream().map(offer -> new Picker.Choice(offer.name(), offer.about()
-                + (Files.exists(installed.resolve(offer.name())) ? " - installed, choose it to update" : ""), false)).toList());
+        List<Integer> picked = pick(cli.prompt(), offers.stream()
+                .map(offer -> new Picker.Choice(offer.name(), offer.about()
+                + (Files.exists(installed.resolve(offer.name())) ? " - installed, choose it to update" : ""), false))
+                .toList());
         if (picked.isEmpty()) {
             throw new CliException("Nothing was chosen, so nothing was installed");
         }
@@ -104,7 +110,8 @@ final class SkillCommand {
         String answer = prompt.line("Which ones? Numbers: ");
         List<Integer> chosen = new ArrayList<>();
         for (String number : answer == null || answer.isBlank() ? new String[0] : answer.strip().split("[\\s,]+")) {
-            if (!number.matches("[0-9]{1,3}") || Integer.parseInt(number) < 1 || Integer.parseInt(number) > choices.size()) {
+            if (!number.matches("[0-9]{1,3}") || Integer.parseInt(number) < 1
+                    || Integer.parseInt(number) > choices.size()) {
                 throw new CliException("Not one of the numbers: " + number);
             }
             chosen.add(Integer.parseInt(number) - 1);
@@ -124,7 +131,8 @@ final class SkillCommand {
         }
         int status;
         try {
-            status = new ProcessBuilder(started).directory(directory == null ? null : directory.toFile()).inheritIO().start().waitFor();
+            status = new ProcessBuilder(started).directory(directory == null ? null : directory.toFile()).inheritIO()
+                    .start().waitFor();
         } catch (IOException e) {
             status = -1;
         }

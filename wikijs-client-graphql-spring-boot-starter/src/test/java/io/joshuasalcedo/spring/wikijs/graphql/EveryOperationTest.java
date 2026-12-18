@@ -115,7 +115,8 @@ class EveryOperationTest {
         assertThat(field.getArguments()).extracting(GraphQLArgument::getName)
                 .containsExactlyInAnyOrderElementsOf(variables.keySet());
         Type type = operation.answer();
-        answer = type == Void.class ? new byte[0] : type == byte[].class || type == Response.class || type == String.class
+        answer = type == Void.class ? new byte[0] : type == byte[].class || type == Response.class
+                || type == String.class
                 ? "hello".getBytes(StandardCharsets.UTF_8) : JSON.writeValueAsBytes(sample(type, 0));
         requests.clear();
 

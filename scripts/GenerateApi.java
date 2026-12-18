@@ -553,7 +553,8 @@ class GenerateApi {
     }
 
     private String defineRecord(String name, Json schema, Scope scope) {
-        Set<String> required = list(schema.path("required")).stream().map(GenerateApi::text).collect(Collectors.toSet());
+        Set<String> required = list(schema.path("required")).stream().map(GenerateApi::text)
+                .collect(Collectors.toSet());
         Map<String, String> components = new LinkedHashMap<>();
         List<String> declarations = new ArrayList<>();
         List<String> comment = new ArrayList<>(List.of(text(schema.path("description")), ""));

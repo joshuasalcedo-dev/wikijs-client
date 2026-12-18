@@ -6,27 +6,27 @@
       "url" : "/",
       "title" : "WikiJS Java Client",
       "id" : "99780904-9abb-4bbc-ab46-8d9bb83c9f07",
-      "updatedAt" : "2026-12-18T18:37:51.262Z",
+      "updatedAt" : "2026-12-18T19:17:20.652Z",
       "heading" : "WikiJS Java Client",
-      "hash" : "cffe59b67e6046d0456663008a81a8ca290daaa4bb33e0415138a14d8aabfc22"
+      "hash" : "5cbb26925bc1b53577beb25689e856f14c75541ebf6773345be7f297899c61b5"
     },
     "ai" : {
       "file" : "ai/index.md",
       "url" : "/ai",
       "title" : "AI tools",
       "id" : "42256c51-559b-433b-9622-f14f6babcaf0",
-      "updatedAt" : "2026-12-18T18:15:18.857Z",
+      "updatedAt" : "2026-12-18T19:17:18.991Z",
       "heading" : "AI tools",
-      "hash" : "a48a2836a84890d67212fee32e884d61677b1a747aaa993844775541a6b3c224"
+      "hash" : "7427ca990fa4389c2a9aa0bc8d3af8332d9ec7c38d806c4757dc14bf235a3906"
     },
     "ai/agents" : {
       "file" : "ai/agents/index.md",
       "url" : "/ai/agents",
       "title" : "Agents, skills and plugins",
       "id" : "79015727-eabd-4e2a-8af0-e6c19a841790",
-      "updatedAt" : "2026-12-18T18:22:51.536Z",
+      "updatedAt" : "2026-12-18T19:47:45.878Z",
       "heading" : "Agents, skills and plugins",
-      "hash" : "b32ba1e985ec205445a19a46b1332a60abc465dfbc8dbde4b84dbd4959722d7c"
+      "hash" : "17dfd18dae66330be76b7e87f226e10b74dc0485a4b26c191df5d825204c5a48"
     },
     "ai/schemas" : {
       "file" : "ai/schemas/index.md",
@@ -42,9 +42,9 @@
       "url" : "/command-line",
       "title" : "Command line",
       "id" : "2cc9de72-d8f6-441e-b71a-aa7ecb92612b",
-      "updatedAt" : "2026-12-18T18:37:50.250Z",
+      "updatedAt" : "2026-12-18T19:02:51.256Z",
       "heading" : "Command line",
-      "hash" : "41a2a5f2b6037efe652346647754fd8ba15200abc69b7a1b6ad9bd3356c9cdc0"
+      "hash" : "2196faa7e628bcb0661d667b1730c7e825f13d371505aa787b6ded6d2d826172"
     },
     "command-line/graph" : {
       "file" : "command-line/graph/index.md",
@@ -60,54 +60,216 @@
       "url" : "/command-line/sites",
       "title" : "Sites as folders",
       "id" : "c10b47ed-65d1-44a1-a6de-a525170a9fb3",
-      "updatedAt" : "2026-12-18T18:15:21.352Z",
+      "updatedAt" : "2026-12-18T19:02:53.364Z",
       "heading" : "Sites as folders",
-      "hash" : "2362b7448149a2f9b58e10ecca4d342b8462fb5ecf14bbdde2ed5886c31a2045"
+      "hash" : "80ee27dea8962ec36afd7da46a2ae79854465689032011836fbdaa8f2b3a0fda"
     },
     "conventions" : {
       "file" : "conventions/index.md",
       "url" : "/conventions",
       "title" : "Conventions",
       "id" : "78a068e7-38f9-4215-94d5-733c40612b6c",
-      "updatedAt" : "2026-12-18T18:15:21.753Z",
+      "updatedAt" : "2026-12-18T19:47:47.637Z",
       "heading" : "Conventions",
-      "hash" : "fdbaaa6925d5a87d85ae321be9fd80522ff9aacae716348f398c0d28d7f6b5ec"
+      "hash" : "c696e921e11d1bcc61919bb5639e35f6ac8ffa5392308cd9aaeb173ae832a499"
     },
     "java" : {
       "file" : "java/index.md",
       "url" : "/java",
       "title" : "Java library",
       "id" : "96ce4332-fc22-45ab-9752-ef1248fde278",
-      "updatedAt" : "2026-12-18T18:15:22.434Z",
+      "updatedAt" : "2026-12-18T19:02:56.289Z",
       "heading" : "Java library",
-      "hash" : "2d30870f207f50d835e7fa00cd5001f9715c04d9d1a7a40c117766b4a0fa97e4"
+      "hash" : "5dc8330646429cead901d0612841f7afdecd6b4b4d673e0bee7dd7fd499f9e66"
     },
     "java/spring-boot" : {
       "file" : "java/spring-boot/index.md",
       "url" : "/java/spring-boot",
       "title" : "Spring Boot",
       "id" : "9ed9c6d3-0a0d-4082-a682-9bc3ed987aff",
-      "updatedAt" : "2026-12-18T18:15:22.805Z",
+      "updatedAt" : "2026-12-18T19:02:58.128Z",
       "heading" : "Spring Boot",
-      "hash" : "5f6f518eaa186d725900daf5913bae33791a9d2b101040507fa0fdf6a1a1a09a"
+      "hash" : "300421619bd4dc413fcc645f84a84e9b9adbcbb6348f5af3c5be0e24bd235072"
     },
     "ai/repository" : {
       "file" : "ai/repository/index.md",
       "url" : "/ai/repository",
       "title" : "Repositories",
       "id" : "a79accba-5ce1-453e-9735-b833464c63db",
-      "updatedAt" : "2026-12-18T18:22:52.116Z",
+      "updatedAt" : "2026-12-18T19:02:50.891Z",
       "heading" : "Repositories",
-      "hash" : "ff47ed979f352269183c97a7009e118a7e83cbaad9fe8f7de16a06e05e17a294"
+      "hash" : "9b31b1ad6ee09e70fb0cadc8a495e85d9b6cbf3f789d7ef8db60cbe650872651"
     },
     "command-line/github" : {
       "file" : "command-line/github/index.md",
       "url" : "/command-line/github",
       "title" : "GitHub wiki",
       "id" : "38e58ca8-ecc7-4dc9-ac75-125959e576bc",
-      "updatedAt" : "2026-12-18T18:37:50.811Z",
+      "updatedAt" : "2026-12-18T19:02:52.136Z",
       "heading" : "GitHub wiki",
-      "hash" : "c3dd9432eea8ef162353748c8f63d6b7fc9729b0314da5c0be878e94a18ca11e"
+      "hash" : "7a96e3378cc24043a9f8d7de48baf8f7351e6d6baec65a50f66ca0edcdf1f5cf"
+    },
+    "command-line/endpoints" : {
+      "file" : "command-line/endpoints/index.md",
+      "url" : "/command-line/endpoints",
+      "title" : "Commands for every endpoint",
+      "id" : "557d71c2-5f92-46bc-b664-6e149d41aa97",
+      "updatedAt" : "2026-12-18T19:02:51.640Z",
+      "heading" : "Commands for every endpoint",
+      "hash" : "1d0401d18b202c4fcb4e4b1b4c9e030ba29e804bc2e9ebb2863c9caf76486b4c"
+    },
+    "command-line/install" : {
+      "file" : "command-line/install/index.md",
+      "url" : "/command-line/install",
+      "title" : "Install",
+      "id" : "242b2d3c-f5c7-40f9-a133-0a953db7bd2a",
+      "updatedAt" : "2026-12-18T19:02:52.618Z",
+      "heading" : "Install",
+      "hash" : "440b1ebdce376a673ad4d0faaaa7c93fadb0e7e85d9a6e0bdca5279851c1027d"
+    },
+    "command-line/sign-in" : {
+      "file" : "command-line/sign-in/index.md",
+      "url" : "/command-line/sign-in",
+      "title" : "Sign in",
+      "id" : "471ff6c2-7ab1-452d-b951-46e433179e74",
+      "updatedAt" : "2026-12-18T19:02:52.985Z",
+      "heading" : "Sign in",
+      "hash" : "e8fe1b50f6e6d37604877a658bc2c6a45d410126b03e0dfa9b546fcf9d1ef490"
+    },
+    "contributing" : {
+      "file" : "contributing/index.md",
+      "url" : "/contributing",
+      "title" : "Contributing",
+      "id" : "1eb49317-88c6-4338-be2d-0ce0ddd45e31",
+      "updatedAt" : "2026-12-18T19:17:19.885Z",
+      "heading" : "Contributing",
+      "hash" : "67e2e6e08415be6c2fce1f8e8ab68723cc9303d9f6c2311752e0181621b08d78"
+    },
+    "conventions/java" : {
+      "file" : "conventions/java/index.md",
+      "url" : "/conventions/java",
+      "title" : "Java",
+      "id" : "7e55add0-3198-4b05-b871-a6d5ebc3e84c",
+      "updatedAt" : "2026-12-18T19:17:20.215Z",
+      "heading" : "Java",
+      "hash" : "7d38836b3fec560e1247cd39bb4bac00ac7135f06058bda13739317a7c19e411"
+    },
+    "conventions/program" : {
+      "file" : "conventions/program/index.md",
+      "url" : "/conventions/program",
+      "title" : "The program",
+      "id" : "7b00aca5-d53c-4de2-a472-ecb120234804",
+      "updatedAt" : "2026-12-18T19:02:54.758Z",
+      "heading" : "The program",
+      "hash" : "11121dff9c66565d6b4ca1dc5afd6709c628b07eccf69ff91bef43017f3f119d"
+    },
+    "conventions/testing" : {
+      "file" : "conventions/testing/index.md",
+      "url" : "/conventions/testing",
+      "title" : "Tests",
+      "id" : "6a49955f-0bc9-46a0-8709-72fb8ef399de",
+      "updatedAt" : "2026-12-18T19:47:49.534Z",
+      "heading" : "Tests",
+      "hash" : "a37a9177fc147d1b2aa4c2c4b99f8c33a18fc45c4c61be26b7e1fe3d34f5b898"
+    },
+    "decisions" : {
+      "file" : "decisions/index.md",
+      "url" : "/decisions",
+      "title" : "Decisions",
+      "id" : "a15a246e-4e3c-4829-8502-1d66b96224dc",
+      "updatedAt" : "2026-12-18T19:02:55.570Z",
+      "heading" : "Decisions",
+      "hash" : "cd5d70774ee6436461d1fcb9bb68e5168f69ad70ac08450c66785e4ac627a6f3"
+    },
+    "java/client" : {
+      "file" : "java/client/index.md",
+      "url" : "/java/client",
+      "title" : "Client and handlers",
+      "id" : "0893b1f2-788e-467f-bc34-5101e2fa1e9a",
+      "updatedAt" : "2026-12-18T19:02:56.581Z",
+      "heading" : "Client and handlers",
+      "hash" : "052570ad7464f57e2ae87835c78ad62933953cb3160d89384ef9039513833734"
+    },
+    "java/errors" : {
+      "file" : "java/errors/index.md",
+      "url" : "/java/errors",
+      "title" : "Errors",
+      "id" : "88e24395-1565-4c2f-b74c-81e78db3f74b",
+      "updatedAt" : "2026-12-18T19:02:56.910Z",
+      "heading" : "Errors",
+      "hash" : "41c48a129590da35d9a399a46ca389f70d61c51c6b6468c800d2f5d4e6c15c8a"
+    },
+    "java/graphql" : {
+      "file" : "java/graphql/index.md",
+      "url" : "/java/graphql",
+      "title" : "GraphQL",
+      "id" : "90da9ea1-f143-45be-b38b-dac7eac845fd",
+      "updatedAt" : "2026-12-18T19:02:57.365Z",
+      "heading" : "GraphQL",
+      "hash" : "8089f39d822f1d7b7f53890fa32c24571f945ff181afde32e952c7f9ce94a29b"
+    },
+    "java/pages" : {
+      "file" : "java/pages/index.md",
+      "url" : "/java/pages",
+      "title" : "Pages",
+      "id" : "db9c531a-d82c-45e8-94f1-6c4d07b4156b",
+      "updatedAt" : "2026-12-18T19:02:57.754Z",
+      "heading" : "Pages",
+      "hash" : "afcfc210ebb7082ed65a970bb5be502f74be0b6fe8c4eb86e8d4bacb6106b7f0"
+    },
+    "java/testing" : {
+      "file" : "java/testing/index.md",
+      "url" : "/java/testing",
+      "title" : "Testing",
+      "id" : "eadd4507-814a-4669-8aeb-d28c2dc4c976",
+      "updatedAt" : "2026-12-18T19:02:58.473Z",
+      "heading" : "Testing",
+      "hash" : "b766fc3628a2aaadd5cd6b73cae58fbff6409d9dc98d1117ca5455c55da7501e"
+    },
+    "troubleshooting" : {
+      "file" : "troubleshooting/index.md",
+      "url" : "/troubleshooting",
+      "title" : "Troubleshooting",
+      "id" : "9eb401bb-87b1-4a55-a86a-a54a62cf7763",
+      "updatedAt" : "2026-12-18T19:02:58.834Z",
+      "heading" : "Troubleshooting",
+      "hash" : "45e1e7e977f231bf45fb5ac5f16cc9249c301f06ad133546df7cceff3366e3ad"
+    },
+    "ai/talk" : {
+      "file" : "ai/talk/index.md",
+      "url" : "/ai/talk",
+      "title" : "Conversations and memory",
+      "id" : "430b12c5-cdaa-4b4b-9d81-56c54e2c3e65",
+      "updatedAt" : "2026-12-18T19:26:11.353Z",
+      "heading" : "Conversations and memory",
+      "hash" : "9992d2cfb9e76681d67ef9c4a4b2ec1c6d23cfc0fc92845687339cb5bec129d3"
+    },
+    "discussions" : {
+      "file" : "discussions/index.md",
+      "url" : "/discussions",
+      "title" : "Discussions",
+      "id" : "eb381c17-9b6f-4647-996d-ecf39014cadb",
+      "updatedAt" : "2026-12-18T19:17:25.636Z",
+      "heading" : "Discussions",
+      "hash" : "7b224428e942fd8d4463550f5595d88ab291e49f24e417a0ce739fc3bfde5e4c"
+    },
+    "conventions/patterns" : {
+      "file" : "conventions/patterns/index.md",
+      "url" : "/conventions/patterns",
+      "title" : "Design patterns",
+      "id" : "af7b3ab2-ddf5-427b-8eba-9cfdbb62bbb3",
+      "updatedAt" : "2026-12-18T19:47:48.210Z",
+      "heading" : "Design patterns",
+      "hash" : "06ccffca146c6e170731e2e368e85756627fc0dd389c123628ce9c6f00668f54"
+    },
+    "conventions/philosophy" : {
+      "file" : "conventions/philosophy/index.md",
+      "url" : "/conventions/philosophy",
+      "title" : "Philosophy",
+      "id" : "a36d605e-930b-4274-a1f5-d8bfdc28fbad",
+      "updatedAt" : "2026-12-18T19:47:49.152Z",
+      "heading" : "Philosophy",
+      "hash" : "c54fd778f7fa78cc1ebf2b1286a36a7bda4968249621e1a4be5725ede414e379"
     }
   },
   "files" : { }

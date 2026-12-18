@@ -24,7 +24,8 @@ final class References {
             + "|(?<=\\]\\()(?<s2>\\s*)(?<inline>(?:\\([^()\\n]*\\)|[^\\s()<>])+)"
             + "|^(?<s3> {0,3}\\[[^\\]\\n]+\\]:[ \\t]*<?)(?<definition>[^\\s>]+)"
             + "|(?<s4><[a-zA-Z][^<>]*?\\s(?:src|href)\\s*=\\s*[\"'])(?<attribute>[^\"'\\n]+)");
-    private static final String[][] GROUPS = {{"s1", "angle"}, {"s2", "inline"}, {"s3", "definition"}, {"s4", "attribute"}};
+    private static final String[][] GROUPS = {{"s1", "angle"}, {"s2", "inline"}, {"s3", "definition"},
+            {"s4", "attribute"}};
 
     private References() {
     }
@@ -35,7 +36,8 @@ final class References {
      */
     static String toWiki(String text, Path page, Path folder, Function<Path, String> address, Consumer<String> broken) {
         return replace(text, reference -> {
-            if (reference.matches("(?i)[a-z][a-z0-9+.-]+:.*|//.*|#.*|\\?.*|/_files/.*") && !reference.matches("(?i)file:.*")) {
+            if (reference.matches("(?i)[a-z][a-z0-9+.-]+:.*|//.*|#.*|\\?.*|/_files/.*")
+                    && !reference.matches("(?i)file:.*")) {
                 return reference; // A website, or a place on the same page.
             }
             Path target = find(reference, page, folder);

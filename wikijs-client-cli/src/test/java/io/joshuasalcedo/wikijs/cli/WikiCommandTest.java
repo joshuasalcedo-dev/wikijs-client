@@ -33,7 +33,8 @@ class WikiCommandTest {
         site = directory.resolve("shop/docs");
         built = directory.resolve("built");
         write(".site/site.toml", "hostname = \"docs.example.com\"\nignore = [\"drafts\"]\n");
-        write("index/index.md", "# Shop\n\n[Boot](/java/boot#start) [Home](/) [Site](https://docs.example.com/en/java/boot?x=1)"
+        write("index/index.md",
+                "# Shop\n\n[Boot](/java/boot#start) [Home](/) [Site](https://docs.example.com/en/java/boot?x=1)"
                 + " [Draft](/drafts/new) [Other](https://example.org/java)\n\n```\n[Code](/java/boot)\n```\n");
         write("java/boot/index.md", "# Boot [x]\n\n![Plan](../../[files]/plan.png) ![Old](/_files/files/plan.png)"
                 + " [Home](../../index/index.md)\n");
@@ -54,7 +55,8 @@ class WikiCommandTest {
     }
 
     private static String git(Path where, String... arguments) throws Exception {
-        List<String> command = new ArrayList<>(List.of("git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+        List<String> command = new ArrayList<>(List.of("git", "-c", "user.name=Test", "-c",
+                "user.email=test@example.com",
                 "-c", "commit.gpgsign=false"));
         command.addAll(List.of(arguments));
         Process process = new ProcessBuilder(command).directory(where.toFile()).redirectErrorStream(true).start();
@@ -86,12 +88,14 @@ class WikiCommandTest {
         assertThat(build()).as(output()).isZero();
         assertThat(output()).contains("Built 3 pages", "Nothing was sent");
         // Paths are sorted, so it is always the same one that gets the number.
-        assertThat(built.resolve("Home.md")).content().contains("[Boot](" + WIKI + "/java-boot-2#start)", "[Home](" + WIKI + "/Home)",
+        assertThat(built.resolve("Home.md")).content().contains("[Boot](" + WIKI + "/java-boot-2#start)", "[Home]("
+                + WIKI + "/Home)",
                 "[Site](" + WIKI + "/java-boot-2)", "[Draft](https://docs.example.com/drafts/new)",
                 "[Other](https://example.org/java)", "[Code](/java/boot)");
         assertThat(built.resolve("java-boot-2.md")).content().contains("![Plan](" + WIKI + "/files/plan.png)",
                 "![Old](" + WIKI + "/files/plan.png)", "[Home](" + WIKI + "/Home)");
-        assertThat(built.resolve("_Sidebar.md")).content().isEqualTo("- [Shop](" + WIKI + "/Home)\n- java\n  - [Boot \\[x\\]]("
+        assertThat(built.resolve("_Sidebar.md")).content()
+                .isEqualTo("- [Shop](" + WIKI + "/Home)\n- java\n  - [Boot \\[x\\]]("
                 + WIKI + "/java-boot-2)\n- [The same name](" + WIKI + "/java-boot)\n");
         assertThat(built.resolve("files/plan.png")).exists();
         try (var all = Files.walk(built)) {
@@ -136,7 +140,8 @@ class WikiCommandTest {
         assertThat(build("--push")).as(output()).isZero();
         assertThat(output()).contains("Sent to " + WIKI);
         assertThat(git(github, "show", "master:Home.md")).startsWith("# Shop");
-        assertThat(git(github, "log", "-1", "--format=%s", "master")).startsWith("Update from https://docs.example.com");
+        assertThat(git(github, "log", "-1", "--format=%s", "master"))
+                .startsWith("Update from https://docs.example.com");
         assertThat(build("--push")).isZero();
         assertThat(output()).contains("the same already");
 

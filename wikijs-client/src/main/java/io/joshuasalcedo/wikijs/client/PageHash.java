@@ -10,7 +10,8 @@ public final class PageHash {
     }
 
     /**
-     * The hash to pass to {@code pages().getPagesByPageIdOrHash(...)}. Must give the same as generatePathHash in Wiki.js.
+     * The hash to pass to {@code pages().getPagesByPageIdOrHash(...)}. Must give the same as generatePathHash in
+     * Wiki.js.
      *
      * @param path path of the page without the locale, such as "guides/install". Empty for the home page.
      */

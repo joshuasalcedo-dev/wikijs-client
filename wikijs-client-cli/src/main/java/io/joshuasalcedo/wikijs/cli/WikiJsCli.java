@@ -59,7 +59,9 @@ public final class WikiJsCli implements Runnable {
     public static void main(String[] args) {
         // The console of Windows would otherwise garble most languages.
         PrintStream out = new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8);
-        int status = commandLine(System.getenv(), out, Credentials.Store.inHome(), AuthCommand.Prompt::console)
+        // A hook of Claude Code runs often and has to be quick. It needs none of the hundreds of commands of the API.
+        boolean quick = args.length > 1 && args[0].equals("talk") && args[1].equals("hook");
+        int status = commandLine(System.getenv(), out, Credentials.Store.inHome(), AuthCommand.Prompt::console, !quick)
                 .execute(args);
         out.flush();
         System.exit(status);
@@ -67,6 +69,12 @@ public final class WikiJsCli implements Runnable {
 
     static CommandLine commandLine(Map<String, String> environment, PrintStream out, Credentials.Store credentials,
                                    Supplier<AuthCommand.Prompt> prompt) {
+        return commandLine(environment, out, credentials, prompt, true);
+    }
+
+    private static CommandLine commandLine(Map<String, String> environment, PrintStream out,
+                                           Credentials.Store credentials, Supplier<AuthCommand.Prompt> prompt,
+                                           boolean api) {
         WikiJsCli cli = new WikiJsCli(environment, credentials, prompt);
         CommandLine commandLine = new CommandLine(cli);
         commandLine.addSubcommand(new AuthCommand(cli, out));
@@ -80,9 +88,12 @@ public final class WikiJsCli implements Runnable {
         commandLine.addSubcommand(new GraphCommand(cli, out));
         commandLine.addSubcommand(new SchemaCommand(cli, out));
         commandLine.addSubcommand(new RepoCommand(cli, out));
+        commandLine.addSubcommand(new TalkCommand(cli, out));
         commandLine.addSubcommand(new WikiCommand(cli, out, environment));
         commandLine.addSubcommand(new AgentsCommand(cli, out));
-        new ApiCommands(cli, out).addTo(commandLine);
+        if (api) {
+            new ApiCommands(cli, out).addTo(commandLine);
+        }
         // A value such as @page.md is read by the commands themselves.
         commandLine.setExpandAtFiles(false);
         commandLine.setCaseInsensitiveEnumValuesAllowed(true);

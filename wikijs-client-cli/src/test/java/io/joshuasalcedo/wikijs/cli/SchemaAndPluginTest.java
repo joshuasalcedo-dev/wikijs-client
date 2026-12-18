@@ -24,7 +24,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SchemaAndPluginTest {
 
     private static final String ID = "00000000-0000-0000-0000-000000000001";
-    private static final String TERM = "\"id\":\"" + ID + "\",\"term\":\"Client\",\"aliases\":[\"Customer\"],\"expansion\":\"\"";
+    private static final String TERM = "\"id\":\"" + ID
+            + "\",\"term\":\"Client\",\"aliases\":[\"Customer\"],\"expansion\":\"\"";
     private static final String DESIGN = """
             models:
               - name: Customer
@@ -63,7 +64,8 @@ class SchemaAndPluginTest {
         server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
         server.createContext("/", exchange -> {
             String path = exchange.getRequestURI().getPath();
-            String answer = path.contains("/pages/") ? "{\"id\":\"" + ID + "\",\"path\":\"rules\",\"editor\":\"markdown\",\"content\":"
+            String answer = path.contains("/pages/") ? "{\"id\":\"" + ID
+                    + "\",\"path\":\"rules\",\"editor\":\"markdown\",\"content\":"
                             + new JsonMapper().writeValueAsString(page) + "}"
                     : path.endsWith("/glossary") ? glossary
                     : path.contains("/glossary/") ? "{" + TERM + ",\"definition\":\"A person who buys something.\"}"
@@ -91,7 +93,8 @@ class SchemaAndPluginTest {
         err.getBuffer().setLength(0);
         String home = System.setProperty("user.home", directory.toString());
         try {
-            return WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store(), () -> null)
+            return WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store(), () ->
+                    null)
                     .setErr(new PrintWriter(err)).execute(arguments);
         } finally {
             System.setProperty("user.home", home);
@@ -129,22 +132,26 @@ class SchemaAndPluginTest {
     void checksADesignAndWritesCode() throws Exception {
         Path file = Files.writeString(directory.resolve("shop.yml"), DESIGN);
         Path code = directory.resolve("code");
-        int status = run("schema", "check", file.toString(), "--write", "java", "--package", "shop", "--to", code.toString());
+        int status = run("schema", "check", file.toString(), "--write", "java", "--package", "shop", "--to",
+                code.toString());
         assertThat(status).as(out + " " + err).isZero();
         assertThat(out.toString(StandardCharsets.UTF_8)).contains("Customer: the glossary calls this \\\"Client\\\"");
         try (var files = Files.walk(code)) {
             assertThat(files.map(Path::toString).filter(path -> path.endsWith("Order.java")).toList()).hasSize(1);
         }
-        assertThat(run("schema", "check", file.toString(), "--write", "java", "--package", "shop", "--to", code.toString()))
+        assertThat(run("schema", "check", file.toString(), "--write", "java", "--package", "shop", "--to",
+                code.toString()))
                 .isEqualTo(1); // Nothing is replaced.
         assertThat(err.toString()).contains("exists already");
-        assertThat(run("schema", "check", file.toString(), "--write", "sql", "--to", code.toString())).as(err.toString()).isZero();
+        assertThat(run("schema", "check", file.toString(), "--write", "sql", "--to", code.toString()))
+                .as(err.toString()).isZero();
         assertThat(run("schema", "check", file.toString(), "--write", "java", "--package", "../x")).isEqualTo(1);
     }
 
     @Test
     void showsAllProblemsOfADesignAtOnce() throws Exception {
-        Path file = Files.writeString(directory.resolve("shop.yml"), DESIGN.replace("value.price >= 0.0", "price >= 0.0")
+        Path file = Files.writeString(directory.resolve("shop.yml"),
+                DESIGN.replace("value.price >= 0.0", "price >= 0.0")
                 .replace("schemaOrg: email", "schemaOrg: nope").replace("model: customer", "model: supplier")
                 .replace("- name: Order\n", "- name: Order\n    term: Ordre\n"));
         assertThat(run("schema", "check", file.toString())).isEqualTo(1);
@@ -186,7 +193,8 @@ class SchemaAndPluginTest {
         assertThat(small.resolve(".claude-plugin/plugin.json")).content().contains("2.0.0");
 
         // What is no longer in the plugin goes away, and what somebody else made stays.
-        TextFiles.write(home.resolve("plugins/small.yml"), "name: small\ndescription: One thing\nskills: [value-object]\n");
+        TextFiles.write(home.resolve("plugins/small.yml"),
+                "name: small\ndescription: One thing\nskills: [value-object]\n");
         assertThat(run("plugin", "build", "small")).isZero();
         assertThat(small.resolve("agents").toFile().list()).isEmpty();
         Path other = directory.resolve("other");
@@ -204,7 +212,8 @@ class SchemaAndPluginTest {
     void keepsAPageInAFileUpToDate() throws Exception {
         Path readme = Files.writeString(directory.resolve("repo.md"), "# Mine\r\n\r\nText\r\n");
         String project = directory.toString();
-        assertThat(run("repo", "add", "rules", readme.toString(), "--site=docs.example.com")).as(err.toString()).isZero();
+        assertThat(run("repo", "add", "rules", readme.toString(), "--site=docs.example.com")).as(err.toString())
+                .isZero();
         String added = Files.readString(readme);
         assertThat(added).startsWith("# Mine\r\n\r\nText\r\n\r\n<!-- wiki: docs.example.com/rules ")
                 .contains("## Rules\r\n", "[Java](https://docs.example.com/java)", "\r\n# not a heading\r\n")
@@ -238,7 +247,8 @@ class SchemaAndPluginTest {
         Path agent = directory.resolve(".claude/agents/wiki-discovery.md");
         assertThat(agent).exists();
         Files.delete(agent);
-        TextFiles.write(directory.resolve(".claude/settings.json"), "{\"enabledPlugins\":{\"wikijs@wikijs-local\":true}}");
+        TextFiles.write(directory.resolve(".claude/settings.json"),
+                "{\"enabledPlugins\":{\"wikijs@wikijs-local\":true}}");
         assertThat(run("agent", "install", "claude")).isZero();
         assertThat(agent).doesNotExist();
         assertThat(out.toString(StandardCharsets.UTF_8)).contains("in its plugin");

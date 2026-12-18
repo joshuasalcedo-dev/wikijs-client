@@ -38,6 +38,8 @@ class SiteCommandTest {
     /** What is chosen from each list, by a part of its title. */
     private final Map<String, Integer> choices = new HashMap<>();
     private final Map<String, String> lines = new HashMap<>();
+    private String key = "my-key";
+    private List<String> action = List.of("site", "init");
     private HttpServer server;
     @TempDir
     private Path directory;
@@ -90,7 +92,7 @@ class SiteCommandTest {
     private int init(String confirmation, String token, String... arguments) throws Exception {
         String address = "http://localhost:" + server.getAddress().getPort();
         var store = new Credentials.Store(directory.resolve("home/credentials.json"));
-        store.write(new Credentials(address, "my-token", "my-key"));
+        store.write(new Credentials(address, "my-token", key));
         AuthCommand.Prompt prompt = new AuthCommand.Prompt() {
             @Override
             public Integer one(String title, List<Picker.Choice> offered) {
@@ -117,7 +119,7 @@ class SiteCommandTest {
             }
         };
         Map<String, String> environment = new HashMap<>(Map.of("WIKIJS_CLOUDFLARE_API", address + "/cf"));
-        List<String> command = new java.util.ArrayList<>(List.of("site", "init"));
+        List<String> command = new java.util.ArrayList<>(action);
         command.addAll(List.of(arguments));
         return WikiJsCli.commandLine(environment, new PrintStream(out, true, StandardCharsets.UTF_8), store,
                 () -> prompt).setErr(new PrintWriter(err, true)).execute(command.toArray(String[]::new));
@@ -237,7 +239,8 @@ class SiteCommandTest {
         choices.put("Where", 2);
         lines.putAll(Map.of("Title of the page", "First steps!", "Path", "", "File", ""));
         assertThat(init("", "")).as(output() + err).isZero();
-        assertThat(output()).contains("old.example.com", "guides/install", "https://old.example.com/guides/install/first-steps");
+        assertThat(output()).contains("old.example.com", "guides/install",
+                "https://old.example.com/guides/install/first-steps");
         assertThat(changes.getFirst()).startsWith("POST /_api/sites/" + ID + "/pages ")
                 .contains("\"guides/install/first-steps\"", "\"First steps!\"", "# First steps!");
         assertThat(changes).noneMatch(change -> change.startsWith("POST /_api/sites "));
@@ -259,8 +262,19 @@ class SiteCommandTest {
         // It is not in "sites", and is found all the same.
         assertThat(directory.resolve("home/config.toml")).content().contains("folders = [", "watchSeconds");
         assertThat(WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8),
-                new Credentials.Store(directory.resolve("home/credentials.json")), () -> null).execute("site", "list")).isZero();
+                new Credentials.Store(directory.resolve("home/credentials.json")), () -> null).execute("site", "list"))
+                .isZero();
         assertThat(output()).contains("old.example.com  \"Old\"\n    " + directory.resolve("wiki"));
+    }
+
+    @Test
+    void listsFoldersWithoutAnApiKey() throws Exception {
+        key = null;
+        TextFiles.write(directory.resolve("home/sites/docs/.site/site.toml"),
+                "hostname = \"docs.example.com\"\ntitle = \"Docs\"\n");
+        action = List.of("site", "list");
+        assertThat(init("", null)).as(err.toString()).isZero();
+        assertThat(output()).contains("docs.example.com  \"Docs\"", "add an API key").doesNotContain("not found");
     }
 
     @Test

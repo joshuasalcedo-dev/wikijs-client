@@ -57,7 +57,8 @@ final class SiteSync {
     private static final String CATALOG = "[files]/catalog.json";
     private static final JsonMapper JSON = JsonMapper.builder().enable(SerializationFeature.INDENT_OUTPUT).build();
     /** Windows cannot have these in the name of a file, or not at the end. */
-    private static final String FILE_NAME = "(?U)[^\\p{Cntrl}<>:\"/\\\\|?*.\\[\\]][^\\p{Cntrl}<>:\"/\\\\|?*\\[\\]]*(?<![. ])";
+    private static final String FILE_NAME =
+            "(?U)[^\\p{Cntrl}<>:\"/\\\\|?*.\\[\\]][^\\p{Cntrl}<>:\"/\\\\|?*\\[\\]]*(?<![. ])";
     private static final String DEVICE = "(?i)(con|prn|aux|nul|com[0-9]|lpt[0-9])(\\..*)?";
 
     enum Side {MINE, WIKI}
@@ -221,7 +222,8 @@ final class SiteSync {
             @Override
             public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) {
                 String name = folder.relativize(file).toString().replace('\\', '/');
-                if (!attributes.isRegularFile() || !name.endsWith(".md") || file.getFileName().toString().startsWith(".")) {
+                if (!attributes.isRegularFile() || !name.endsWith(".md") || file.getFileName().toString()
+                        .startsWith(".")) {
                     return FileVisitResult.CONTINUE;
                 }
                 if (name.equals(SiteSkill.INSTRUCTIONS) || name.equals("CLAUDE.md")) {
@@ -252,7 +254,8 @@ final class SiteSync {
         Map<String, Remote> found = new HashMap<>();
         for (long offset = 0; ; offset += 100) {
             var answer = api.pages().getPagesSearch(site, PagesApi.GetPagesSearchOptions.builder().locales(locale)
-                    .orderBy(PagesApi.GetPagesSearchOptions.OrderBy.PATH).offset(offset).limit(100L).build(), null).join();
+                    .orderBy(PagesApi.GetPagesSearchOptions.OrderBy.PATH).offset(offset).limit(100L).build(), null)
+                    .join();
             if (answer.results() == null || answer.results().isEmpty()) {
                 return found;
             }
@@ -325,7 +328,8 @@ final class SiteSync {
             }
         } else if (before == null ? myHash == null : myHash != null && myHash.equals(before) && theirHash != null) {
             pull(site, locale, path, file, page, pages, files);
-        } else if (before == null ? theirHash == null : theirHash != null && theirHash.equals(before) && myHash != null) {
+        } else if (before == null ? theirHash == null : theirHash != null && theirHash.equals(before)
+                && myHash != null) {
             push(site, locale, path, file, mine, page != null ? page.id() : listed != null ? listed.id : null, pages);
         } else if (before != null && myHash == null && theirHash.equals(before)) {
             gone(path, "is no longer in the folder", "delete " + path + " in the wiki", () -> {
@@ -423,7 +427,8 @@ final class SiteSync {
     }
 
     private void remember(ObjectNode pages, String path, Path file, Page page, String text) {
-        ObjectNode entry = JSON.createObjectNode().put("file", name(file)).put("url", path.equals("home") ? "/" : "/" + path);
+        ObjectNode entry = JSON.createObjectNode().put("file", name(file))
+                .put("url", path.equals("home") ? "/" : "/" + path);
         if (page != null) {
             entry.put("title", page.title()).put("id", String.valueOf(page.id()))
                     .put("updatedAt", String.valueOf(page.updatedAt()));
@@ -486,7 +491,8 @@ final class SiteSync {
                 String parent = name.contains("/") ? name.substring(0, name.lastIndexOf('/')) : "";
                 String type = Files.probeContentType(file);
                 Asset asset = api.assets().postAssets(site, file.getFileName().toString(),
-                        AssetsApi.PostAssetsOptions.builder().folderPath(AddCommand.newPath(parent.replaceAll("[\\[\\]]", "")))
+                        AssetsApi.PostAssetsOptions.builder()
+                        .folderPath(AddCommand.newPath(parent.replaceAll("[\\[\\]]", "")))
                                 .locale(locale).build(),
                         Upload.of(bytes, type == null ? "application/octet-stream" : type), null).join().asset();
                 String address = asset.folderPath() == null || asset.folderPath().isEmpty() ? asset.fileName()
@@ -503,7 +509,8 @@ final class SiteSync {
         Path file = folder.resolve(CATALOG);
         ArrayNode catalog;
         try {
-            JsonNode current = Files.exists(file) && Files.size(file) > 0 ? JSON.readTree(Files.readString(file)) : null;
+            JsonNode current = Files.exists(file) && Files.size(file) > 0 ? JSON.readTree(Files.readString(file))
+                    : null;
             if (current != null && !current.isArray()) {
                 problem(CATALOG, "this is not a list, so it was left as it is");
                 return;
@@ -524,7 +531,8 @@ final class SiteSync {
             }
             boolean listed = false;
             for (JsonNode node : catalog) {
-                if (node instanceof ObjectNode entry && References.isSame(entry.path("path").asString(""), path, folder)) {
+                if (node instanceof ObjectNode entry && References.isSame(entry.path("path").asString(""), path,
+                        folder)) {
                     entry.set("url", uploaded.getValue().path("url"));
                     listed |= path.getFileName().toString().equals(entry.path("name").asString(""));
                 }

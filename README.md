@@ -396,6 +396,15 @@ wikijs wiki build --github --push   # also sends them to GitHub
 
 It is a copy in one direction. If somebody writes in the wiki on GitHub, it stops and says so.
 
+Your conversations with Claude Code can become discussions in the wiki. What you write is posted with your account, the answers with the one of
+Claude, on the page that you talk about, with the time. What was decided goes on the pages it belongs to. Everyone who can read the site
+can read it:
+
+```bash
+wikijs talk on      # in the directory of a project
+wikijs talk off
+```
+
 They can run `wikijs` themselves as well, with their own account: sync the folders of sites, and manage pages, navigation, files,
 themes and site settings. Accounts, rights, logins and security stay with you. So do these, until you allow them:
 
@@ -415,10 +424,12 @@ There are also agents for the wiki, which do one job each:
 | `wiki-schema-builder` | Designs data models with your glossary and schema.org |
 | `wiki-srs-builder` | Writes and checks requirements (SRS) |
 | `wiki-repository` | Writes the README and sets up domains from the wiki, and documents the code in the wiki |
+| `wiki-memory-sync` | Keeps what was decided and learned in conversations |
+| `wiki-migration-builder` | Merges several old projects into one contract for a new one, and finds out why they had to be made again |
 | `wiki-pattern-builder` | Advises on patterns and architecture, and refactors to them |
 | `wiki-code-builder` | Writes code from what the wiki documents |
 | `wiki-ui-builder` | Builds screens and components from it |
-| `wiki-conventions-builder` | Keeps the rules you state while coding, and asks for those that are missing |
+| `wiki-conventions-builder` | Keeps the rules and the philosophy you choose, and checks if the code follows them |
 | `wiki-definitions-builder` | Builds the glossary |
 | `wiki-agent-builder` | Creates more agents |
 | `wiki-skill-builder` | Turns pages into skills |

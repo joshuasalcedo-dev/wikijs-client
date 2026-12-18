@@ -103,7 +103,8 @@ final class AuthCommand implements Callable<Integer> {
         out.println("Signed in" + (name == null ? "" : " as " + name) + ". Saved in " + cli.credentials().file());
 
         out.println("To also manage sites, users and settings, create an API key here: " + host + "/_admin/api");
-        String key = prompt.secret("API key (stays hidden, Enter " + (oldKey == null ? "skips this" : "keeps the saved one")
+        String key = prompt.secret("API key (stays hidden, Enter "
+                + (oldKey == null ? "skips this" : "keeps the saved one")
                 + "): ");
         if (key != null && !key.isBlank()) {
             checkKey(host, key.strip());

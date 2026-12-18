@@ -36,13 +36,18 @@ import java.util.regex.Pattern;
 
 /** Pages of the wiki inside files of a project, between two comments that say where they come from. */
 @Command(name = "repo", mixinStandardHelpOptions = true,
-        description = "Put pages of the wiki into files of a project, such as README.md or AGENTS.md, and keep them up to date.",
-        footer = {"", "The page goes between two comments, and the rest of the file is yours. Change the page in the wiki, not"
+        description =
+                "Put pages of the wiki into files of a project, such as README.md or AGENTS.md, and keep them up to "
+                + "date.",
+        footer = {"",
+                "The page goes between two comments, and the rest of the file is yours. Change the page in the wiki, "
+                + "not"
                 + " here: what was changed here is never replaced without --force."})
 final class RepoCommand {
 
     private static final Pattern BLOCK = Pattern.compile(
-            "(?ms)^<!-- wiki: (?<host>[^\\s/]+)/(?<path>\\S+) (?<hash>[0-9a-f]{8}) -->\n(?<text>.*?)^<!-- /wiki -->[ \t]*$");
+            "(?ms)^<!-- wiki: (?<host>[^\\s/]+)/(?<path>\\S+) (?<hash>[0-9a-f]{8}) -->\n(?<text>.*?)^<!-- /wiki -->[ "
+            + "\t]*$");
     private static final Set<String> SKIPPED = Set.of("node_modules", "target", "build", "dist", "out", "vendor");
 
     private final WikiJsCli cli;
@@ -53,12 +58,14 @@ final class RepoCommand {
         this.out = out;
     }
 
-    @Command(name = "add", mixinStandardHelpOptions = true, description = "Add a page at the end of a file. Move it where you"
+    @Command(name = "add", mixinStandardHelpOptions = true,
+            description = "Add a page at the end of a file. Move it where you"
             + " like afterwards, with its two comments.",
             footer = {"", "For example: wikijs repo add conventions AGENTS.md --site=docs.example.com",
                     "Everyone who can read the file can then read the page, also if the wiki is private."})
     void add(@Parameters(index = "0", paramLabel = "PAGE", description = "Its path or address.") String page,
-             @Parameters(index = "1", paramLabel = "FILE", description = "A Markdown file. Made if it is not there.") Path file)
+             @Parameters(index = "1", paramLabel = "FILE",
+             description = "A Markdown file. Made if it is not there.") Path file)
             throws IOException {
         if (!file.toString().toLowerCase(Locale.ROOT).endsWith(".md")) {
             throw new CliException("Only Markdown files (.md) can have a page");
@@ -88,9 +95,11 @@ final class RepoCommand {
 
     @Command(name = "sync", mixinStandardHelpOptions = true,
             description = "Bring the pages in all Markdown files of a project up to date.")
-    int sync(@Parameters(paramLabel = "DIRECTORY", arity = "0..1", defaultValue = ".", description = "Default: this one.")
+    int sync(@Parameters(paramLabel = "DIRECTORY", arity = "0..1", defaultValue = ".",
+    description = "Default: this one.")
              Path directory,
-             @Option(names = "--check", description = "Change nothing, and fail if something is not up to date.") boolean check,
+             @Option(names = "--check",
+             description = "Change nothing, and fail if something is not up to date.") boolean check,
              @Option(names = "--force", description = "Also replace what was changed in the file.") boolean force)
             throws IOException {
         if (!Files.isDirectory(directory)) {
@@ -118,7 +127,8 @@ final class RepoCommand {
                     try {
                         String text = text(api, blocks.group("host"), blocks.group("path"), current);
                         if (!hash(old).equals(blocks.group("hash")) && !old.equals(text) && !force) {
-                            problems.add(file + ": " + name + " was changed in the file. Put the change into the wiki first, or"
+                            problems.add(file + ": " + name
+                                    + " was changed in the file. Put the change into the wiki first, or"
                                     + " use --force to lose it");
                         } else if (!replacement.equals(block(blocks.group("host"), blocks.group("path"), text))) {
                             replacement = block(blocks.group("host"), blocks.group("path"), text);
@@ -155,7 +165,8 @@ final class RepoCommand {
                 String name = each.toAbsolutePath().normalize().getFileName() == null ? ""
                         : each.toAbsolutePath().normalize().getFileName().toString();
                 // The folder of a site is the wiki itself.
-                return !each.equals(directory) && (SKIPPED.contains(name) || name.startsWith(".") && !name.equals(".github"))
+                return !each.equals(directory) && (SKIPPED.contains(name) || name.startsWith(".")
+                        && !name.equals(".github"))
                         || Files.exists(each.resolve(SiteSync.SETTINGS)) ? FileVisitResult.SKIP_SUBTREE
                         : FileVisitResult.CONTINUE;
             }

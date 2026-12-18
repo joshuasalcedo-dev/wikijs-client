@@ -179,7 +179,8 @@ final class Picker {
         return new CliException("Cancelled, nothing was changed");
     }
 
-    private static void draw(Terminal terminal, Display display, String title, List<Choice> choices, List<Integer> shown,
+    private static void draw(Terminal terminal, Display display, String title, List<Choice> choices,
+            List<Integer> shown,
                              String typed, int at) {
         int width = terminal.getWidth() > 0 ? terminal.getWidth() : 80;
         int height = terminal.getHeight() > 0 ? terminal.getHeight() : 24;
@@ -188,11 +189,13 @@ final class Picker {
         int first = Math.clamp(at - room / 2, 0, Math.max(0, shown.size() - room));
         int longest = choices.stream().mapToInt(choice -> choice.name().length()).max().orElse(0);
         List<AttributedString> lines = new ArrayList<>();
-        lines.add(new AttributedStringBuilder().styled(AttributedStyle.BOLD, title + " ").append(typed).toAttributedString());
+        lines.add(new AttributedStringBuilder().styled(AttributedStyle.BOLD, title + " ").append(typed)
+                .toAttributedString());
         for (int i = first; i < Math.min(shown.size(), first + room); i++) {
             Choice choice = choices.get(shown.get(i));
             lines.add(new AttributedStringBuilder()
-                    .styled(i == at ? AttributedStyle.DEFAULT.foreground(AttributedStyle.CYAN) : AttributedStyle.DEFAULT,
+                    .styled(i == at ? AttributedStyle.DEFAULT.foreground(AttributedStyle.CYAN)
+                    : AttributedStyle.DEFAULT,
                             (i == at ? "> " : "  ") + choice.name())
                     .append(" ".repeat(longest - choice.name().length() + 2))
                     .styled(AttributedStyle.DEFAULT.faint(), choice.about()).toAttributedString());
@@ -205,7 +208,8 @@ final class Picker {
         display.update(lines.stream().map(line -> line.columnSubSequence(0, width - 1)).toList(), -1);
     }
 
-    private static void draw(Terminal terminal, Display display, String title, List<Choice> choices, BitSet marked, int at) {
+    private static void draw(Terminal terminal, Display display, String title, List<Choice> choices, BitSet marked,
+            int at) {
         int width = terminal.getWidth() > 0 ? terminal.getWidth() : 80;
         int height = terminal.getHeight() > 0 ? terminal.getHeight() : 24;
         display.resize(height, width);
@@ -215,12 +219,14 @@ final class Picker {
         List<AttributedString> lines = new ArrayList<>();
         lines.add(new AttributedString(title, AttributedStyle.BOLD));
         boolean all = marked.cardinality() == choices.size();
-        lines.add(new AttributedString((at < 0 ? "> " : "  ") + (all ? "[x]" : marked.isEmpty() ? "[ ]" : "[-]") + " Select all ("
+        lines.add(new AttributedString((at < 0 ? "> " : "  ") + (all ? "[x]" : marked.isEmpty() ? "[ ]" : "[-]")
+                + " Select all ("
                 + marked.cardinality() + " of " + choices.size() + ")",
                 at < 0 ? AttributedStyle.BOLD.foreground(AttributedStyle.CYAN) : AttributedStyle.BOLD));
         for (int i = first; i < first + room; i++) {
             Choice choice = choices.get(i);
-            AttributedStyle style = i == at ? AttributedStyle.DEFAULT.foreground(AttributedStyle.CYAN) : AttributedStyle.DEFAULT;
+            AttributedStyle style = i == at ? AttributedStyle.DEFAULT.foreground(AttributedStyle.CYAN)
+                    : AttributedStyle.DEFAULT;
             lines.add(new AttributedStringBuilder()
                     .styled(style, (i == at ? "> " : "  ") + (marked.get(i) ? "[x] " : "[ ] ") + choice.name())
                     .append(" ".repeat(longest - choice.name().length() + 2))

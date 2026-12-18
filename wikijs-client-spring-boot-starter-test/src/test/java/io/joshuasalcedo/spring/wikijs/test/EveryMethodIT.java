@@ -70,7 +70,8 @@ class EveryMethodIT {
 
     /** These make every token, or the page the others use, unusable. */
     private static final List<String> LAST = List.of(
-            "/_api/sites/{siteId}/pages/{pageId}/edit-lock", "/_api/system/sessions/invalidate", "/_api/system/certificates");
+            "/_api/sites/{siteId}/pages/{pageId}/edit-lock", "/_api/system/sessions/invalidate",
+            "/_api/system/certificates");
 
     private record Call(String verb, String path, JsonNode operation, String group, Method method, String[] names) {
     }
@@ -141,7 +142,8 @@ class EveryMethodIT {
                 .submitterGroups(List.of(UUID.fromString(values.get("groupId"))))
                 .reviewerGroups(List.of(UUID.fromString(values.get("groupId")))).build(), null).join());
         create("hookId", () -> admin.webhooks().postHooks(WebhooksApi.PostHooksRequest.builder().name("Test")
-                .events(List.of(WebhooksApi.PostHooksRequest.EventsItem.PAGE_CREATE)).url("https://example.com").build(),
+                .events(List.of(WebhooksApi.PostHooksRequest.EventsItem.PAGE_CREATE)).url("https://example.com")
+                .build(),
                 null).join());
         create("key", () -> api.liveNotes().postNotes(site,
                 LiveNotesApi.PostNotesRequest.builder().key("test").build(), null).join());
@@ -155,7 +157,8 @@ class EveryMethodIT {
         createPage(api, site, "blog");
         createPage(api, site, "feedback");
         create("ideaId", () -> api.pages().postFeedbackIdeas(site, PagesApi.PostFeedbackIdeasRequest.builder()
-                .path("feedback").locale("en").title("Idea").content("Idea").render("<p>Idea</p>").build(), null).join());
+                .path("feedback").locale("en").title("Idea").content("Idea").render("<p>Idea</p>").build(), null)
+                .join());
         values.put("expectedUpdatedAt", admin.glossary().getGlossaryByTermId(site,
                 UUID.fromString(values.get("termId")), null).join().updatedAt().toString());
         values.put("navId", values.get("siteId"));

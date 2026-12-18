@@ -1,6 +1,14 @@
 # Spring Boot
 
-The starters have the same version as the [library](/java), and are for Spring Boot 4.2.
+For Spring Boot 4.2. The starter has the same version as the [library](/java).
+
+```xml
+<dependency>
+    <groupId>io.joshuasalcedo</groupId>
+    <artifactId>wikijs-client-spring-boot-starter</artifactId>
+    <version>3.10.1-SNAPSHOT</version>
+</dependency>
+```
 
 ```yaml
 wikijs:
@@ -8,12 +16,41 @@ wikijs:
   token: ${WIKIJS_PAT}
 ```
 
-Then inject `WikiJsApi`.
+Then inject `WikiJsApi`:
 
-| Artifact | What it adds |
+```java
+@Service
+class Docs {
+
+    private final WikiJsApi api;
+
+    Docs(WikiJsApi api) {
+        this.api = api;
+    }
+}
+```
+
+| Property | |
 |---|---|
-| `wikijs-client-spring-boot-starter` | `WikiJsApi` as a bean. Every `ResponseHandler` bean receives the responses of its type |
-| `wikijs-client-graphql-spring-boot-starter` | The whole API as GraphQL |
-| `wikijs-client-spring-boot-starter-test` | A real Wiki.js in a container, for tests |
+| `wikijs.host` | Address of the wiki. Without it, the application does not start |
+| `wikijs.token` | [Token or API key](/command-line/sign-in). Without it, the application does not start |
+| `wikijs.enabled` | `false` turns the client off, such as in tests |
 
-The [README](https://github.com/joshuasalcedo-dev/wikijs-client#spring-boot) has the dependencies and examples.
+## Handlers
+
+Every `ResponseHandler` bean gets the responses of its type. This one only gets pages:
+
+```java
+@Component
+class PageLog implements ResponseHandler<Page> {
+
+    @Override
+    public void onResponse(Page page) {
+        System.out.println(page.title());
+    }
+}
+```
+
+To set up the client yourself, add a bean of the type `WikiJsClient` or `WikiJsApi`. It replaces the one of the starter.
+
+More: [GraphQL](/java/graphql), [Testing](/java/testing)

@@ -28,7 +28,8 @@ import java.util.regex.Pattern;
 
 @Command(name = "add", mixinStandardHelpOptions = true,
         description = "Make a page of a file, or update the page if there is one at the path.",
-        footer = {"", "Markdown (.md), AsciiDoc (.adoc) and HTML (.html). HTML becomes a Markdown page, which may contain"
+        footer = {"",
+                "Markdown (.md), AsciiDoc (.adoc) and HTML (.html). HTML becomes a Markdown page, which may contain"
                 + " HTML. For images and other files, see \"wikijs assets post\"."})
 final class AddCommand implements Callable<Integer> {
 

@@ -13,8 +13,10 @@ An agent does one job. A skill tells an AI tool how to do something. A plugin ha
 | `wiki-schema-builder` | Designs data models, see [Schemas](/ai/schemas) |
 | `wiki-code-builder`, `wiki-ui-builder` | Write code and screens from what is documented |
 | `wiki-repository` | Keeps a repository and the wiki in step, see [Repositories](/ai/repository) |
+| `wiki-memory-sync` | Keeps what was decided and learned, see [Conversations](/ai/talk) |
+| `wiki-migration-builder` | Merges several old projects into one contract for a new one, and finds out why they had to be made again |
 | `wiki-pattern-builder` | Advises on patterns and architecture, and refactors to them |
-| `wiki-conventions-builder` | Keeps the rules you state while coding, and asks for those that are missing |
+| `wiki-conventions-builder` | Keeps the rules and the philosophy you choose, and checks if the code follows them |
 | `wiki-reference-builder` | Makes reference pages of a directory, code or PDFs |
 | `wiki-llmstxt-builder` | Writes the `llms.txt` of a site |
 | `wiki-agent-builder`, `wiki-skill-builder`, `wiki-plugin-builder` | Make more of them |
@@ -27,12 +29,14 @@ wikijs agent install claude codex
 wikijs agent learn wiki-discussion "Answer in the language of the page."   # or "all"
 ```
 
-Each one is a `.yml` file in `.wikijs/agents` in your home directory, which you can change.
+Each one is a `.yml` file in `.wikijs/agents` in your home directory, which you can change. Afterwards, run `wikijs agent install` again, or
+`wikijs plugin build` if you use the plugin.
 
 ## Skills
 
 `wikijs skill add` shows a list to choose from, for Java, Rust, domain-driven design, iOS, Fluent and others. These come from this project:
 
+- `wikijs`: how to work with your wiki
 - `design-patterns`: which pattern or architecture fits, or none
 - `schema-model`, for [schema-model](https://github.com/joshuasalcedo-dev/schema-model): models, rules and lifecycles as data
 - `value-object`, for [value-object](https://github.com/joshuasalcedo-dev/value-object): Email, Money, Iban and others that check themselves
@@ -46,7 +50,7 @@ wikijs plugin install
 Builds the plugin `wikijs` with all agents and the skills above, and adds it to Claude Code and Codex. In Claude Code, the names then start with
 `wikijs:`, such as `wikijs:wiki-discovery`. Codex plugins only have skills, so its agents come from `wikijs agent install codex`.
 
-For your own plugin, add a file next to `wikijs.yml` in `.wikijs/plugins`:
+For your own plugin, add a file next to `wikijs.yml` in `.wikijs/plugins`, with the name of the plugin, such as `acme-docs.yml`:
 
 ```yaml
 name: acme-docs

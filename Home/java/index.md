@@ -29,10 +29,15 @@ try (WikiJsClient client = WikiJsClient.create(new ClientConfiguration("https://
 
 - Every method returns a `CompletableFuture`. `join()` waits for the answer.
 - The last argument is a handler for that one response, and may be null.
-- What the wiki refuses is a `WikiJsException`, as the cause of the `CompletionException` that `join()` throws. It is sealed, so a
-  `switch` can cover all cases.
+- What goes wrong is a `WikiJsException`, as the cause of the `CompletionException` that `join()` throws. See [Errors](/java/errors).
 
-Create the token in your profile in the wiki. Wiki.js refuses such tokens for most of the administration. That needs an API key from
-the administration area.
+Create the token in your profile in the wiki. For the administration, you need an API key, see [Sign in](/command-line/sign-in).
 
-For Spring, see [Spring Boot](/java/spring-boot).
+| Page | |
+|---|---|
+| [Pages](/java/pages) | Read, create and change pages |
+| [Errors](/java/errors) | What can go wrong, and how to handle it |
+| [Client and handlers](/java/client) | Several wikis, handlers, threads, timeouts |
+| [Spring Boot](/java/spring-boot) | The client as a bean |
+| [GraphQL](/java/graphql) | The API as GraphQL |
+| [Testing](/java/testing) | A real Wiki.js for your tests |

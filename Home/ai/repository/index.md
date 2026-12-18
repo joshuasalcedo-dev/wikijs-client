@@ -34,6 +34,8 @@ wikijs repo sync            # updates all Markdown files below this directory
 wikijs repo sync --check    # for a build: fails if one is not up to date
 ```
 
+It leaves out hidden folders except `.github`, folders of sites, and those that are generated, such as `target`, `build` and `node_modules`.
+
 If somebody changed the text in the file, it stays, and the command says so. Put the change into the wiki, or use `--force`.
 
 Links to other pages get the full address, and headings move one level down if the file has a title of its own. Everyone who can read

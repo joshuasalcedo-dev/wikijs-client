@@ -28,12 +28,15 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 /**
- * Packs agents and skills as plugins, so that they belong together, such as wikijs:schema-model in Claude Code. What it builds
+ * Packs agents and skills as plugins, so that they belong together, such as wikijs:schema-model in Claude Code. What it
+ * builds
  * is a directory of plugins ("marketplace") that Claude Code and Codex both read.
  */
 @Command(name = "plugin", mixinStandardHelpOptions = true,
         description = "Pack agents and skills as a plugin for Claude Code and Codex.",
-        footer = {"", "Each plugin is a .yml file in .wikijs/plugins in your home directory. The one that is there, wikijs, has"
+        footer = {"",
+                "Each plugin is a .yml file in .wikijs/plugins in your home directory. The one that is there, wikijs, "
+                + "has"
                 + " all agents of \"wikijs agent list\". Add your own next to it."})
 final class PluginCommand {
 
@@ -53,7 +56,8 @@ final class PluginCommand {
      * @param agents  names, or "*" for all
      * @param skills  names, or directories with a SKILL.md
      */
-    record Plugin(String name, String description, String version, String author, List<String> agents, List<String> skills) {
+    record Plugin(String name, String description, String version, String author, List<String> agents,
+            List<String> skills) {
     }
 
     private final WikiJsCli cli;
@@ -78,12 +82,14 @@ final class PluginCommand {
         out.println("\nThey are in " + home.resolve("plugins"));
     }
 
-    @Command(name = "build", mixinStandardHelpOptions = true, description = "Build all plugins, or only the ones you name.",
+    @Command(name = "build", mixinStandardHelpOptions = true,
+            description = "Build all plugins, or only the ones you name.",
             footer = {"", "To publish them, build them with --to into a repository on GitHub. Others add it with:",
                     "  claude plugin marketplace add OWNER/REPOSITORY"})
     void build(@Parameters(paramLabel = "PLUGIN", arity = "0..*") List<String> names,
                @Option(names = "--to", paramLabel = "DIRECTORY",
-                       description = "Default: .wikijs/plugins/build, which \"wikijs plugin install\" uses.") Path directory)
+                       description =
+                               "Default: .wikijs/plugins/build, which \"wikijs plugin install\" uses.") Path directory)
             throws IOException {
         Path home = home(cli);
         Path target = directory == null ? built(home) : directory.toAbsolutePath().normalize();
@@ -94,8 +100,11 @@ final class PluginCommand {
 
     @Command(name = "install", mixinStandardHelpOptions = true,
             description = "Build the plugins and add them to Claude Code and Codex.",
-            footer = {"", "Without a TOOL, it uses those that are on this computer. They need the MCP server as well: wikijs mcp"
-                    + " install", "In Codex, a plugin only has skills. The agents come from: wikijs agent install codex"})
+            footer = {"",
+                    "Without a TOOL, it uses those that are on this computer. They need the MCP server as well: wikijs "
+                    + "mcp"
+                    + " install",
+                    "In Codex, a plugin only has skills. The agents come from: wikijs agent install codex"})
     void install(@Parameters(paramLabel = "TOOL", arity = "0..*", description = "claude or codex.") List<String> names)
             throws IOException, InterruptedException {
         List<AiTool> able = List.of(AiTool.CLAUDE, AiTool.CODEX);
@@ -106,7 +115,8 @@ final class PluginCommand {
         }
         for (AiTool tool : tools) {
             if (!able.contains(tool)) {
-                throw new CliException(tool + " has no plugins of this kind. Use \"wikijs agent install " + tool + "\"");
+                throw new CliException(tool + " has no plugins of this kind. Use \"wikijs agent install " + tool
+                        + "\"");
             }
         }
         Path home = home(cli);
@@ -126,7 +136,8 @@ final class PluginCommand {
                 removed += AgentCommand.removeFromClaude(agentsOf(plugin, agents));
             }
             if (removed > 0) {
-                out.println("Removed the " + removed + " agents that \"wikijs agent install\" had added to Claude Code, because"
+                out.println("Removed the " + removed
+                        + " agents that \"wikijs agent install\" had added to Claude Code, because"
                         + " the plugin has them.");
             }
         }
@@ -154,7 +165,10 @@ final class PluginCommand {
         return home.resolve("plugins/build");
     }
 
-    /** After an agent has changed. Claude Code reads the plugins where they are built. True if there was something to build. */
+    /**
+     * After an agent has changed. Claude Code reads the plugins where they are built. True if there was something to
+     * build.
+     */
     static boolean refresh(WikiJsCli cli) throws IOException {
         Path home = home(cli);
         if (!Files.exists(built(home).resolve(".claude-plugin/marketplace.json"))) {
@@ -217,7 +231,8 @@ final class PluginCommand {
         }
         if (plugin == null || plugin.name() == null || !plugin.name().matches(NAME)
                 || !file.getFileName().toString().replaceAll("\\.ya?ml$", "").equals(plugin.name())) {
-            throw new CliException(file + ": \"name\" must be the name of the file, in lowercase letters, digits and hyphens");
+            throw new CliException(file
+                    + ": \"name\" must be the name of the file, in lowercase letters, digits and hyphens");
         }
         if (plugin.description() == null || plugin.description().isBlank()) {
             throw new CliException(file + ": \"description\" is needed");
@@ -229,7 +244,8 @@ final class PluginCommand {
         List<String> wanted = plugin.agents() == null ? List.of() : plugin.agents();
         for (String name : wanted) {
             if (!name.equals("*") && all.stream().noneMatch(agent -> agent.name().equals(name))) {
-                throw new CliException(plugin.name() + ": there is no agent " + name + ". \"wikijs agent list\" shows them");
+                throw new CliException(plugin.name() + ": there is no agent " + name
+                        + ". \"wikijs agent list\" shows them");
             }
         }
         return all.stream().filter(agent -> wanted.contains("*") || wanted.contains(agent.name())).toList();
@@ -283,7 +299,8 @@ final class PluginCommand {
                 throw new CliException("There is no plugin " + name + ". \"wikijs plugin list\" shows them");
             }
         }
-        List<Plugin> chosen = plugins.stream().filter(plugin -> only.isEmpty() || only.contains(plugin.name())).toList();
+        List<Plugin> chosen = plugins.stream().filter(plugin -> only.isEmpty() || only.contains(plugin.name()))
+                .toList();
         List<AgentCommand.Agent> agents = AgentCommand.agents(home.resolve("agents"));
         Path catalog = target.resolve(".claude-plugin/marketplace.json");
         boolean local = target.equals(built(home));
@@ -297,8 +314,10 @@ final class PluginCommand {
             contents.put(plugin, contents(home, plugin, agentsOf(plugin, agents)));
             Path manifest = target.resolve("plugins").resolve(plugin.name()).resolve(".claude-plugin/plugin.json");
             if (Files.exists(manifest.getParent().getParent())
-                    && (!Files.exists(manifest) || !Files.readString(manifest).contains(JSON.writeValueAsString(MADE)))) {
-                throw new CliException(manifest.getParent().getParent() + " is not from here. Choose another directory");
+                    && (!Files.exists(manifest) || !Files.readString(manifest)
+                    .contains(JSON.writeValueAsString(MADE)))) {
+                throw new CliException(manifest.getParent().getParent()
+                        + " is not from here. Choose another directory");
             }
         }
         for (var entry : contents.entrySet()) {
@@ -306,7 +325,8 @@ final class PluginCommand {
         }
 
         List<Plugin> there = plugins.stream().filter(plugin -> chosen.contains(plugin)
-                || Files.exists(target.resolve("plugins").resolve(plugin.name()).resolve(".claude-plugin/plugin.json"))).toList();
+                || Files.exists(target.resolve("plugins").resolve(plugin.name()).resolve(".claude-plugin/plugin.json")))
+                .toList();
         String name = local ? MARKETPLACE : target.getFileName().toString().toLowerCase(Locale.ROOT)
                 .replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
         TextFiles.write(catalog, catalog(name, there, false));
@@ -338,9 +358,11 @@ final class PluginCommand {
         return description.strip().replaceAll("\\s+", " ");
     }
 
-    private static Map<String, byte[]> contents(Path home, Plugin plugin, List<AgentCommand.Agent> agents) throws IOException {
+    private static Map<String, byte[]> contents(Path home, Plugin plugin, List<AgentCommand.Agent> agents)
+            throws IOException {
         Map<String, byte[]> files = new LinkedHashMap<>();
-        ObjectNode manifest = JSON.createObjectNode().put("name", plugin.name()).put("description", text(plugin.description()));
+        ObjectNode manifest = JSON.createObjectNode().put("name", plugin.name())
+                .put("description", text(plugin.description()));
         if (plugin.version() != null) {
             manifest.put("version", plugin.version());
         }

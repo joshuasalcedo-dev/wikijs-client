@@ -64,8 +64,10 @@ final class SchemaCommand {
             .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
             .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build();
     /** Words that fit everything. */
-    private static final Set<String> COMMON = Set.of("a", "an", "and", "or", "the", "of", "for", "to", "in", "on", "with",
-            "is", "are", "has", "have", "that", "this", "by", "from", "as", "it", "we", "our", "my", "which", "can", "be");
+    private static final Set<String> COMMON = Set.of("a", "an", "and", "or", "the", "of", "for", "to", "in", "on",
+            "with",
+            "is", "are", "has", "have", "that", "this", "by", "from", "as", "it", "we", "our", "my", "which", "can",
+            "be");
     private static final int DEFINITIONS = 8;
 
     private final WikiJsCli cli;
@@ -95,8 +97,10 @@ final class SchemaCommand {
     @Command(name = "check", mixinStandardHelpOptions = true,
             description = "Check a design in a .yml or .json file, and write code from it.")
     void check(@Parameters(paramLabel = "FILE") Path file,
-               @Option(names = "--write", paramLabel = "FORMAT", description = "java or sql (PostgreSQL).") String format,
-               @Option(names = "--package", defaultValue = "model", description = "For java. Default: model.") String name,
+               @Option(names = "--write", paramLabel = "FORMAT",
+               description = "java or sql (PostgreSQL).") String format,
+               @Option(names = "--package", defaultValue = "model",
+                       description = "For java. Default: model.") String name,
                @Option(names = "--to", paramLabel = "DIRECTORY", description = "Where to write. Default: here.",
                        defaultValue = ".") Path directory) throws IOException {
         ObjectNode question = JSON.createObjectNode().put("package", name);
@@ -162,7 +166,8 @@ final class SchemaCommand {
         try (WikiJsClient client = WikiJsClient.create(new ClientConfiguration(login.host(), login.token()))) {
             WikiJsApi api = new WikiJsApi(client);
             Site site = api.sites().getSitesBySiteIdorHostname(cli.siteId(api).toString(), null, null).join();
-            List<GlossaryTermSummary> terms = api.glossary().getGlossary(site.id(), site.locales().primary(), null).join();
+            List<GlossaryTermSummary> terms = api.glossary().getGlossary(site.id(), site.locales().primary(), null)
+                    .join();
             Glossary all = new Glossary(terms, new HashMap<>(), terms.isEmpty()
                     ? "The glossary is empty. The agent wiki-definitions-builder can fill it" : null);
             if (query != null) {
@@ -205,7 +210,8 @@ final class SchemaCommand {
                 String query = text(arguments, "query");
                 yield find(glossary(cli, tool, query), query, Math.clamp(arguments.path("limit").asInt(8), 1, 30));
             }
-            case "type" -> describe(glossary(cli, tool, null), text(arguments, "type"), arguments.path("words").asString(""));
+            case "type" -> describe(glossary(cli, tool, null), text(arguments, "type"), arguments.path("words")
+                    .asString(""));
             case "check" -> check(glossary(cli, tool, null), arguments);
             default -> throw new CliException("There is no tool " + PREFIX + question);
         };
@@ -291,7 +297,8 @@ final class SchemaCommand {
     }
 
     private static void parents(Class<?> type, ObjectNode node) {
-        List<String> parents = Arrays.stream(type.getInterfaces()).map(parent -> parent.getAnnotation(SchemaOrgType.class))
+        List<String> parents = Arrays.stream(type.getInterfaces())
+                .map(parent -> parent.getAnnotation(SchemaOrgType.class))
                 .filter(Objects::nonNull).map(SchemaOrgType::name).toList();
         if (!parents.isEmpty()) {
             node.put("isA", String.join(", ", parents));
@@ -362,7 +369,8 @@ final class SchemaCommand {
         record State(String code, String label, Lifecycle.Phase phase) {
         }
 
-        record Transition(String code, String label, List<String> from, String to, List<String> requires, String emits) {
+        record Transition(String code, String label, List<String> from, String to, List<String> requires,
+                String emits) {
         }
     }
 
@@ -401,7 +409,8 @@ final class SchemaCommand {
             attempt(problems, "lifecycle " + lifecycle.id(), () -> builder.lifecycle(lifecycle(lifecycle)));
         }
         for (ModelDesign model : design.models()) {
-            attempt(problems, String.valueOf(model.name()), () -> builder.model(model(model, glossary, problems, hints)));
+            attempt(problems, String.valueOf(model.name()), () ->
+                    builder.model(model(model, glossary, problems, hints)));
         }
         Schema schema = builder.buildUnchecked();
         schema.validate().forEach(problem -> problems.add(problem.path() + ": " + problem.message()));
@@ -415,14 +424,17 @@ final class SchemaCommand {
             ObjectNode node = models.addObject().put("id", model.id()).put("name", model.displayName())
                     .put("kind", model.isEntity() ? "entity" : "value").put("term", model.term());
             ArrayNode fields = node.putArray("fields");
-            model.fields().forEach(field -> fields.add(field.name() + ": " + field.type().name().toLowerCase(Locale.ROOT)
-                    + (field.type() == FieldType.MODEL ? " " + field.model() : "") + (field.required() ? ", required" : "")));
+            model.fields().forEach(field -> fields.add(field.name() + ": " + field.type().name()
+                    .toLowerCase(Locale.ROOT)
+                    + (field.type() == FieldType.MODEL ? " " + field.model() : "")
+                    + (field.required() ? ", required" : "")));
         }
         if (format != null && problems.isEmpty()) {
             try {
                 answer.set("files", JSON.valueToTree(Generator.writer(format, packageName).write(schema, List.of())));
             } catch (RuntimeException e) {
-                throw new CliException("The design is fine, but " + format + " cannot be written from it: " + e.getMessage());
+                throw new CliException("The design is fine, but " + format + " cannot be written from it: "
+                        + e.getMessage());
             }
         }
         return note(answer, glossary);
@@ -445,7 +457,8 @@ final class SchemaCommand {
         Lifecycle.Builder builder = Lifecycle.named(design.name()).id(design.id());
         boolean first = true;
         for (LifecycleDesign.State state : orEmpty(design.states())) {
-            Lifecycle.State made = Lifecycle.State.of(state.code(), state.label() == null ? state.code() : state.label(),
+            Lifecycle.State made = Lifecycle.State.of(state.code(), state.label() == null ? state.code()
+                    : state.label(),
                     state.phase());
             builder.state(first ? made.asInitial() : made);
             first = false;
@@ -481,7 +494,8 @@ final class SchemaCommand {
             model.term(term);
         }
         if (template != null) {
-            model.description(brief(template.description())).relatedArticle("https://schema.org/" + template.typeName());
+            model.description(brief(template.description()))
+                    .relatedArticle("https://schema.org/" + template.typeName());
         }
         if (design.description() != null) {
             model.description(design.description());
@@ -502,7 +516,8 @@ final class SchemaCommand {
             throw new CliException("a field has no name");
         }
         if (design.schemaOrg() != null && template == null) {
-            throw new CliException("schemaOrg of a field is a property of the type of its model, and the model has none");
+            throw new CliException(
+                    "schemaOrg of a field is a property of the type of its model, and the model has none");
         }
         TemplateProperty like = design.schemaOrg() == null ? null : template.property(design.schemaOrg());
         Field.Builder field = design.lifecycle() != null ? Field.state(design.name(), design.lifecycle())
@@ -559,7 +574,8 @@ final class SchemaCommand {
             throw new CliException("there is no type " + design.type());
         }
         if (type == FieldType.CHOICE) {
-            List<String> choices = design.choices() != null ? design.choices() : like == null ? List.of() : like.choices();
+            List<String> choices = design.choices() != null ? design.choices() : like == null ? List.of()
+                    : like.choices();
             return Field.choice(design.name(), choices.toArray(String[]::new));
         }
         if (type == FieldType.MODEL) {
@@ -606,7 +622,8 @@ final class SchemaCommand {
     /** The first sentence, without links. */
     private static String brief(String description) {
         String text = description == null ? "" : description.replaceAll("\\[\\[([^]]+)]]", "$1")
-                .replaceAll("\\[([^]]+)]\\([^)]+\\)", "$1").replace("\\n", " ").replace("&#x2014;", " - ").replace("&amp;", "&").replaceAll("<[^>]+>", "")
+                .replaceAll("\\[([^]]+)]\\([^)]+\\)", "$1").replace("\\n", " ").replace("&#x2014;", " - ")
+                .replace("&amp;", "&").replaceAll("<[^>]+>", "")
                 .replaceAll("\\s+", " ").strip();
         int end = text.indexOf(". ");
         text = end > 0 ? text.substring(0, end + 1) : text;

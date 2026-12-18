@@ -51,22 +51,30 @@ final class WikiCommand {
     }
 
     @Command(name = "build", mixinStandardHelpOptions = true,
-            description = "Make the files of a GitHub wiki from the folder of a site, with a sidebar and working links.",
-            footer = {"", "It copies in one direction: change the pages in the site, not on GitHub. Run \"wikijs site sync\" first"
+            description =
+                    "Make the files of a GitHub wiki from the folder of a site, with a sidebar and working links.",
+            footer = {"",
+                    "It copies in one direction: change the pages in the site, not on GitHub. Run \"wikijs site sync\" "
+                    + "first"
                     + " to have the newest ones. Paths in \"ignore\" of .site/site.toml stay out.",
                     "Everyone who can see the repository can then read the pages, also if the site needs a login."})
     int build(
             @Parameters(paramLabel = "DIRECTORY", arity = "0..1",
-                    description = "The folder of the site. Default: the one in this repository, or of --site.") Path directory,
-            @Option(names = "--github", required = true, description = "For the wiki of a repository on GitHub.") boolean github,
+                    description =
+                            "The folder of the site. Default: the one in this repository, or of "
+                            + "--site.") Path directory,
+            @Option(names = "--github", required = true,
+            description = "For the wiki of a repository on GitHub.") boolean github,
             @Option(names = "--repo", paramLabel = "OWNER/NAME",
                     description = "Default: the repository that the folder is in.") String name,
-            @Option(names = "--to", paramLabel = "DIRECTORY", description = "Where to put the files. Default: in .wikijs/github.")
+            @Option(names = "--to", paramLabel = "DIRECTORY",
+            description = "Where to put the files. Default: in .wikijs/github.")
             Path to,
             @Option(names = "--push", description = "Also send them to GitHub.") boolean push,
-            @Option(names = "--force", description = "With --push: also replace what was written on GitHub.") boolean force)
+            @Option(names = "--force",
+                    description = "With --push: also replace what was written on GitHub.") boolean force)
             throws IOException, InterruptedException {
-        Path folder = folder(directory);
+        Path folder = folder(cli, directory);
         Repository repository = repository(folder, name);
         Path home = PluginCommand.home(cli);
         Path target = (to != null ? to : home.resolve("github").resolve(repository.name)).toAbsolutePath().normalize();
@@ -99,7 +107,7 @@ final class WikiCommand {
 
     // Where it comes from, and goes to
 
-    private Path folder(Path directory) throws IOException {
+    static Path folder(WikiJsCli cli, Path directory) throws IOException {
         if (directory != null) {
             Path folder = directory.toAbsolutePath().normalize();
             if (!isSite(folder)) {
@@ -146,7 +154,8 @@ final class WikiCommand {
         Matcher matcher = GITHUB.matcher(origin.status == 0 ? origin.text : "");
         boolean found = matcher.matches();
         if (name == null && !found) {
-            throw new CliException(folder + " is not in a repository from GitHub. Say which one it is for with --repo OWNER/NAME");
+            throw new CliException(folder
+                    + " is not in a repository from GitHub. Say which one it is for with --repo OWNER/NAME");
         }
         if (name != null && !name.matches("[\\w-]+/[\\w.-]+")) {
             throw new CliException("\"" + name + "\" is not a repository. It looks like OWNER/NAME");
@@ -200,7 +209,8 @@ final class WikiCommand {
                     known = names.get(target.replaceFirst("^[a-z]{2}(-[a-z]+)?/", ""));
                 }
                 return known == null ? "https://" + host + (local.startsWith("/") ? "" : "/") + local
-                        : repository.address() + "/" + References.encode(known) + local.substring(end).replaceFirst("^\\?[^#]*", "");
+                        : repository.address() + "/" + References.encode(known) + local.substring(end)
+                        .replaceFirst("^\\?[^#]*", "");
             });
             text = References.toWiki(text, page.getValue(), folder, target -> {
                 String relative = relative(folder, target);
@@ -280,7 +290,8 @@ final class WikiCommand {
             String title = titles.getOrDefault(path, path.substring(path.lastIndexOf('/') + 1))
                     .replaceAll("([\\\\\\[\\]*_`<>])", "\\\\$1");
             text.append("  ".repeat((int) depth)).append("- ").append(!titles.containsKey(path) ? title
-                    : "[" + title + "](" + repository.address() + "/" + References.encode(names.get(path)) + ")").append('\n');
+                    : "[" + title + "](" + repository.address() + "/" + References.encode(names.get(path)) + ")")
+                    .append('\n');
         }
         return text.toString();
     }
@@ -327,16 +338,20 @@ final class WikiCommand {
             throws IOException, InterruptedException {
         Path copy = Files.createTempDirectory("wikijs-github");
         try {
-            Result cloned = git(copy, "clone", "--quiet", "--depth=1", "--config", "core.autocrlf=false", repository.remote, ".");
+            Result cloned = git(copy, "clone", "--quiet", "--depth=1", "--config", "core.autocrlf=false",
+                    repository.remote, ".");
             if (cloned.status != 0) {
-                throw new CliException("Cannot open the wiki of " + repository.name + ". GitHub only makes it with the first page:"
-                        + " if there is none, open " + repository.address() + ", choose \"Create the first page\" and save it as it"
+                throw new CliException("Cannot open the wiki of " + repository.name
+                        + ". GitHub only makes it with the first page:"
+                        + " if there is none, open " + repository.address()
+                        + ", choose \"Create the first page\" and save it as it"
                         + " is. Then run this again.\n" + cloned.text);
             }
             Result last = git(copy, "log", "-1", "--format=%s");
             boolean ours = last.status == 0 && last.text.startsWith(SUBJECT) && isMine(copy);
             if (!ours && !force && !onlyFirstPage(copy)) {
-                throw new CliException("Somebody wrote in the wiki on GitHub: " + (last.text.isEmpty() ? "?" : last.text)
+                throw new CliException("Somebody wrote in the wiki on GitHub: "
+                        + (last.text.isEmpty() ? "?" : last.text)
                         + "\nTake over what you need into the site first, see " + repository.address()
                         + "/_history. Then use --force to replace it. It stays in the history there.");
             }
