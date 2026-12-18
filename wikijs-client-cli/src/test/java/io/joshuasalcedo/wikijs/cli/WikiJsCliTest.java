@@ -26,6 +26,7 @@ class WikiJsCliTest {
     private static final String SITE = "00000000-0000-0000-0000-000000000001";
 
     private final List<String> requests = new CopyOnWriteArrayList<>();
+    private final List<String> authorizations = new CopyOnWriteArrayList<>();
     private final ByteArrayOutputStream out = new ByteArrayOutputStream();
     private final StringWriter err = new StringWriter();
     private HttpServer server;
@@ -37,6 +38,8 @@ class WikiJsCliTest {
     void startServer() throws Exception {
         server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
         server.createContext("/", exchange -> {
+            String authorization = exchange.getRequestHeaders().getFirst("Authorization");
+            authorizations.add(authorization == null ? "none" : authorization);
             String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
             requests.add((exchange.getRequestMethod() + " " + exchange.getRequestURI() + " " + body).strip());
             byte[] answer = (status == 200 ? "{\"id\":\"" + SITE + "\",\"title\":\"Größe\"}"
@@ -56,8 +59,73 @@ class WikiJsCliTest {
 
     private CommandLine commandLine() {
         return WikiJsCli.commandLine(Map.of("WIKIJS_HOST", "http://localhost:" + server.getAddress().getPort() + "/",
-                        "WIKIJS_PAT", "secret"), new PrintStream(out, true, StandardCharsets.UTF_8))
+                        "WIKIJS_PAT", "secret"), new PrintStream(out, true, StandardCharsets.UTF_8), store(),
+                        () -> prompt("", ""))
                 .setErr(new PrintWriter(err, true)).setOut(new PrintWriter(new StringWriter()));
+    }
+
+    private Credentials.Store store() {
+        return new Credentials.Store(directory.resolve("home/.wikijs/credentials.json"));
+    }
+
+    private static AuthCommand.Prompt prompt(String host, String token) {
+        return new AuthCommand.Prompt() {
+            @Override
+            public String line(String question) {
+                return host;
+            }
+
+            @Override
+            public String secret(String question) {
+                return token;
+            }
+        };
+    }
+
+    /** Without anything in the environment. */
+    private int runWith(AuthCommand.Prompt prompt, String... arguments) {
+        return WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store(),
+                () -> prompt).setErr(new PrintWriter(err, true)).execute(arguments);
+    }
+
+    @Test
+    void signsInOnceForAllCommands() {
+        String host = "http://localhost:" + server.getAddress().getPort();
+        assertThat(runWith(null, "pages", "get")).isEqualTo(1);
+        assertThat(err.toString()).contains("wikijs auth");
+        // As copied from a browser.
+        assertThat(runWith(prompt(host + "/en/home?x=1", " my-token "), "auth")).isZero();
+        assertThat(out.toString(StandardCharsets.UTF_8)).contains("Found \"Größe\"", host + "/_profile/tokens")
+                .doesNotContain("my-token");
+        assertThat(authorizations.getFirst()).isEqualTo("none"); // Not before it is known to be a wiki.
+        assertThat(store().read()).isEqualTo(new Credentials(host, "my-token"));
+
+        assertThat(runWith(null, "sites", "get-by-site-idor-hostname", "--site-idor-hostname=current")).isZero();
+        assertThat(authorizations.getLast()).isEqualTo("Bearer my-token");
+        assertThat(runWith(prompt("", "new-token"), "auth")).isZero(); // Enter keeps the address.
+        assertThat(store().read()).isEqualTo(new Credentials(host, "new-token"));
+    }
+
+    @Test
+    void neverSendsTheSavedTokenToAnotherWiki() throws Exception {
+        store().write(new Credentials("https://mine.example.com", "my-token"));
+        assertThat(runWith(null, "--host=http://localhost:" + server.getAddress().getPort(), "sites", "get"))
+                .isEqualTo(1);
+        assertThat(err.toString()).contains("https://mine.example.com").doesNotContain("my-token");
+        assertThat(requests).isEmpty();
+    }
+
+    @Test
+    void savesNothingThatDoesNotWork() {
+        String host = "localhost:" + server.getAddress().getPort();
+        assertThat(runWith(prompt("http://" + host, ""), "auth")).isEqualTo(1);
+        status = 401;
+        assertThat(runWith(prompt("http://" + host, "x"), "auth")).isEqualTo(1);
+        assertThat(runWith(prompt("http://localhost:1", "x"), "auth")).isEqualTo(1);
+        assertThat(runWith(prompt("not an address", "x"), "auth")).isEqualTo(1);
+        assertThat(err.toString()).contains("Nothing was entered", "There is no Wiki.js 3", "Cannot reach",
+                "Not the address").doesNotContain("\tat ");
+        assertThat(store().file()).doesNotExist();
     }
 
     private int run(String... arguments) {

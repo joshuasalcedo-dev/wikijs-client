@@ -70,6 +70,35 @@ class WikiJsCliIT {
         }
     }
 
+    @Test
+    void signsInWithATokenAndWithAnApiKey() {
+        try (WikiJsContainer container = new WikiJsContainer()) {
+            container.start();
+            var store = new Credentials.Store(directory.resolve("credentials.json"));
+            for (String token : List.of("wrong", container.wiki().userToken(), container.wiki().apiKey())) {
+                AuthCommand.Prompt prompt = new AuthCommand.Prompt() {
+                    @Override
+                    public String line(String question) {
+                        return container.wiki().url();
+                    }
+
+                    @Override
+                    public String secret(String question) {
+                        return token;
+                    }
+                };
+                boolean works = !token.equals("wrong");
+                assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, () -> prompt).execute("auth"))
+                        .isEqualTo(works ? 0 : 1);
+                assertThat(Files.exists(store.file())).isEqualTo(works);
+                if (works) {
+                    assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null)
+                            .execute("pages", "get-search", "--limit=1")).isZero();
+                }
+            }
+        }
+    }
+
     private static JsonNode page(WikiJsContainer container, String path) {
         return run(container, "pages", "get-by-page-id-or-hash", "--page-id-or-hash", PageHash.of(path));
     }
@@ -92,7 +121,7 @@ class WikiJsCliIT {
     private static String text(WikiJsContainer container, String... arguments) {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         int status = WikiJsCli.commandLine(Map.of("WIKIJS_HOST", container.wiki().url(),
-                "WIKIJS_PAT", container.wiki().userToken()), new PrintStream(out, true, StandardCharsets.UTF_8))
+                "WIKIJS_PAT", container.wiki().userToken()), new PrintStream(out, true, StandardCharsets.UTF_8), null, null)
                 .execute(arguments);
         assertThat(status).isZero();
         return out.toString(StandardCharsets.UTF_8);

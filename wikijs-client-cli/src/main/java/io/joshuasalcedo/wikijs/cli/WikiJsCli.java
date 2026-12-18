@@ -7,7 +7,6 @@ import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;
 import picocli.CommandLine.Option;
-import picocli.CommandLine.ParameterException;
 import picocli.CommandLine.Spec;
 
 import java.io.FileDescriptor;
@@ -16,21 +15,24 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.concurrent.CompletionException;
+import java.util.function.Supplier;
 
 @Command(name = "wikijs", mixinStandardHelpOptions = true, versionProvider = WikiJsCli.Version.class,
         description = "Command line client for Wiki.js 3.",
-        footer = {"", "The token comes from the environment variable WIKIJS_PAT: a personal access token, or an API key"
-                + " for the administration area."})
+        footer = {"", "Run \"wikijs auth\" once to sign in. Instead, the environment variable WIKIJS_PAT can have a"
+                + " personal access token, or an API key for the administration area."})
 public final class WikiJsCli implements Runnable {
 
     @Option(names = "--host", scope = CommandLine.ScopeType.INHERIT, paramLabel = "URL",
-            description = "Address of the wiki. Default: the environment variable WIKIJS_HOST.")
+            description = "Address of the wiki. Default: WIKIJS_HOST, or what \"wikijs auth\" saved.")
     private String host;
 
     @Spec
     private CommandSpec spec;
 
     private final Map<String, String> environment;
+    private final Credentials.Store credentials;
+    private final Supplier<AuthCommand.Prompt> prompt;
 
     static final class Version implements CommandLine.IVersionProvider {
         @Override
@@ -40,21 +42,27 @@ public final class WikiJsCli implements Runnable {
         }
     }
 
-    WikiJsCli(Map<String, String> environment) {
+    private WikiJsCli(
+            Map<String, String> environment, Credentials.Store credentials, Supplier<AuthCommand.Prompt> prompt) {
         this.environment = environment;
+        this.credentials = credentials;
+        this.prompt = prompt;
     }
 
     public static void main(String[] args) {
         // The console of Windows would otherwise garble most languages.
         PrintStream out = new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8);
-        int status = commandLine(System.getenv(), out).execute(args);
+        int status = commandLine(System.getenv(), out, Credentials.Store.inHome(), AuthCommand.Prompt::console)
+                .execute(args);
         out.flush();
         System.exit(status);
     }
 
-    static CommandLine commandLine(Map<String, String> environment, PrintStream out) {
-        WikiJsCli cli = new WikiJsCli(environment);
+    static CommandLine commandLine(Map<String, String> environment, PrintStream out, Credentials.Store credentials,
+                                   Supplier<AuthCommand.Prompt> prompt) {
+        WikiJsCli cli = new WikiJsCli(environment, credentials, prompt);
         CommandLine commandLine = new CommandLine(cli);
+        commandLine.addSubcommand(new AuthCommand(cli, out));
         commandLine.addSubcommand(new AddCommand(cli, out));
         commandLine.addSubcommand(new McpCommand(cli, out));
         commandLine.addSubcommand(new SkillCommand(cli, out));
@@ -79,11 +87,29 @@ public final class WikiJsCli implements Runnable {
         return commandLine;
     }
 
+    AuthCommand.Prompt prompt() {
+        return prompt.get();
+    }
+
+    Credentials.Store credentials() {
+        return credentials;
+    }
+
+    /** From the option or the environment, or null. */
+    String givenHost() {
+        String address = host != null ? host : environment.get("WIKIJS_HOST");
+        return address == null || address.isBlank() ? null : address;
+    }
+
     /** Address of the wiki, without a slash at the end. */
     String host() {
-        String address = host != null ? host : environment.get("WIKIJS_HOST");
-        if (address == null || address.isBlank()) {
-            throw new ParameterException(spec.commandLine(), "Set WIKIJS_HOST or --host to the address of the wiki");
+        String address = givenHost();
+        if (address == null) {
+            Credentials saved = credentials.read();
+            if (saved == null) {
+                throw new CliException("Run \"wikijs auth\" first, or set WIKIJS_HOST to the address of the wiki");
+            }
+            address = saved.host();
         }
         address = address.strip().replaceAll("/+$", "");
         return address.contains("://") ? address : "https://" + address;
@@ -93,7 +119,16 @@ public final class WikiJsCli implements Runnable {
         String address = host();
         String token = environment.get("WIKIJS_PAT");
         if (token == null || token.isBlank()) {
-            throw new ParameterException(spec.commandLine(), "Set WIKIJS_PAT to a personal access token or API key");
+            Credentials saved = credentials.read();
+            if (saved == null) {
+                throw new CliException("Run \"wikijs auth\" first, or set WIKIJS_PAT to a token");
+            }
+            // Another wiki must not get to see it.
+            if (!saved.host().equalsIgnoreCase(address)) {
+                throw new CliException("The saved token is for " + saved.host() + ", not for " + address
+                        + ". Run \"wikijs auth\" for that wiki, or set WIKIJS_PAT");
+            }
+            token = saved.token();
         }
         return WikiJsClient.create(new ClientConfiguration(address, token));
     }

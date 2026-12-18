@@ -247,11 +247,16 @@ mvn package
 java scripts/PackageCli.java
 ```
 
-Then set the address and token of your wiki:
+Sign in once. It asks for the address of your wiki, shows you where to create a token, and saves both in
+`.wikijs/credentials.json` in your home directory, as plain text:
 
 ```bash
-export WIKIJS_HOST=https://wiki.example.com WIKIJS_PAT=...    # PowerShell: $env:WIKIJS_HOST = "..."
+wikijs auth
+```
 
+In scripts and on servers, set `WIKIJS_HOST` and `WIKIJS_PAT` instead. Then:
+
+```bash
 wikijs add install.md --path guides/install     # or .adoc, .html
 wikijs pages --help
 wikijs pages get-search --query docker --limit 5
@@ -261,7 +266,7 @@ wikijs assets post --file photo.png --file-name photo.png
 `add` makes a page of a file, or updates the page at that path. The title is the first heading. Wiki.js needs its
 Puppeteer extension to show Markdown and AsciiDoc that did not come from its editor, and `add` tells you if it is missing.
 
-Answers are JSON. `--site-id` is the site at `WIKIJS_HOST` if you leave it out, except for commands that change or delete
+Answers are JSON. `--site-id` is the site at the address of the wiki if you leave it out, except for commands that change or delete
 a site. `--body` takes the whole input as JSON, for fields without an option.
 
 A whole folder, in which `index.md` becomes the page of its folder. Running it again updates the pages:
