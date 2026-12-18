@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.joshuasalcedo</groupId>
+        <artifactId>wikijs-client-parent</artifactId>
+        <version>3.10.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>wikijs-client-spring-boot-starter-test</artifactId>
+
+    <name>Wiki.js Java Client Spring Boot Starter Test</name>
+    <description>Spring Boot tests against a real Wiki.js in a container.</description>
+
+    <properties>
+        <testcontainers.version>2.0.5</testcontainers.version>
+        <maven-failsafe-plugin.version>3.5.4</maven-failsafe-plugin.version>
+    </properties>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>io.joshuasalcedo</groupId>
+            <artifactId>wikijs-client-spring-boot-starter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.joshuasalcedo</groupId>
+            <artifactId>wikijs-client-test</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <version>${spring-boot.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers</artifactId>
+            <version>${testcontainers.version}</version>
+            <exclusions>
+                <!-- Older than what Spring Boot and the client need, and Maven would prefer them. -->
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-api</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.core</groupId>
+                    <artifactId>jackson-annotations</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+    </dependencies>
+
+    <profiles>
+        <!-- Needs Docker: mvn -Pintegration verify -->
+        <profile>
+            <id>integration</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-failsafe-plugin</artifactId>
+                        <version>${maven-failsafe-plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>integration-test</goal>
+                                    <goal>verify</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+</project>

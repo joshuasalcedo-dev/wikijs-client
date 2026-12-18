@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 /// @param block Element suffix — the block renders as `<block-{block}>`.
 /// @param version The block's version, `MAJOR.MINOR.PATCH`, as the installed code declares it: from the compiled manifest for a built-in block, which is always `1.0.0` since it ships with the wiki, and from the imported package for a custom one.
@@ -21,7 +20,7 @@ import java.util.UUID;
 /// @param urlAttributes Those of `attributes` that hold an address — every `file` prop, and any other the block flags. A sanitizer refuses one whose scheme a link may not have, as it does for `href` and `src`.
 /// @param props The block's authorable attributes, as its component declares them — what the editor's block picker turns into a form. Describes the code that is installed rather than a copy of it made when the block was registered: read from the compiled manifest for a built-in block, and from the definition stored with its package for an imported one.
 public record Block(
-        UUID id,
+        String id,
         String block,
         String version,
         String name,

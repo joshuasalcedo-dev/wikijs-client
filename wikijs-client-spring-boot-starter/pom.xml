@@ -17,10 +17,6 @@
     <name>Wiki.js Java Client Spring Boot Starter</name>
     <description>Spring Boot auto-configuration for the Wiki.js Java client.</description>
 
-    <properties>
-        <spring-boot.version>4.2.0</spring-boot.version>
-    </properties>
-
     <dependencies>
 
         <dependency>

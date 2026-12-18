@@ -64,6 +64,17 @@ class GenerateApi {
         reservedTypeNames.addAll(Set.of(
                 "String", "Long", "Double", "Boolean", "Object", "Void", "Override", "Record", "Enum", "Builder"));
         schemas.forEach(schema -> reservedTypeNames.add(title(schema)));
+        correct();
+    }
+
+    /** Where Wiki.js answers something else than its spec says. EveryMethodIT finds these. */
+    private void correct() {
+        schemas.forEach(schema -> {
+            if (title(schema).equals("Block")) {
+                // Blocks that belong in another block have an id such as "child:tab".
+                schema.path("properties").set("id", Json.object().put("type", "string"));
+            }
+        });
     }
 
     static void main(String[] args) throws Exception {

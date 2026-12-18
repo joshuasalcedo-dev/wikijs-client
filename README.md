@@ -3,8 +3,9 @@
 A typed, asynchronous Java client for the REST API of [Wiki.js](https://js.wiki) 3. Its 326 methods are generated from
 the OpenAPI spec of Wiki.js 3.10.1. It does not work with Wiki.js 2, which has a GraphQL API.
 
-> **Status:** not released yet. The methods have been checked against a mock server built from the spec, not yet
-> against a running Wiki.js.
+> **Status:** not released yet. Every method is called against a running Wiki.js 3.10.1 in the tests. About 235 of the
+> 326 succeed there; Wiki.js refuses the others, for the reasons in
+> [refused.txt](wikijs-client-spring-boot-starter-test/src/test/resources/refused.txt).
 
 ## Versions
 
@@ -25,6 +26,7 @@ cd wikijs-client
 mvn install
 ```
 
+<!-- dependency: wikijs-client -->
 ```xml
 <dependency>
     <groupId>io.joshuasalcedo</groupId>
@@ -32,6 +34,7 @@ mvn install
     <version>3.10.1-SNAPSHOT</version>
 </dependency>
 ```
+<!-- /dependency -->
 
 ## Use
 
@@ -50,7 +53,8 @@ Page page = api.pages().getPagesByPageIdOrHash(siteId, pageId, null, null).join(
 
 Method names follow the HTTP method and path: `GET /_api/sites/{siteId}/pages/search` is `pages().getPagesSearch(...)`.
 
-Wiki.js refuses personal access tokens for its administration endpoints, whatever their scopes.
+Wiki.js refuses personal access tokens for its administration endpoints, whatever their scopes. Use an API key there.
+Some endpoints accept neither, only a signed-in browser: live notes, and your own password, 2FA, passkeys and tokens.
 
 For a second wiki, `WikiJsClient.create(...)` makes a client that is independent of the singleton.
 
@@ -117,6 +121,7 @@ the MCP server built into Wiki.js, and the content of a `SKILL.md` and an `AGENT
 
 The starter has the same version as the client:
 
+<!-- dependency: wikijs-client-spring-boot-starter -->
 ```xml
 <dependency>
     <groupId>io.joshuasalcedo</groupId>
@@ -124,6 +129,7 @@ The starter has the same version as the client:
     <version>3.10.1-SNAPSHOT</version>
 </dependency>
 ```
+<!-- /dependency -->
 
 ```yaml
 wikijs:
@@ -134,6 +140,35 @@ wikijs:
 Then inject `WikiJsApi`. Every `ResponseHandler` bean is registered with the publisher; a `ResponseHandler<Page>` only
 receives pages. `wikijs.enabled=false` turns the client off.
 
+### Tests
+
+`wikijs-client-spring-boot-starter-test` runs your tests against a real Wiki.js in a container. It needs Docker:
+
+<!-- dependency: wikijs-client-spring-boot-starter-test test -->
+```xml
+<dependency>
+    <groupId>io.joshuasalcedo</groupId>
+    <artifactId>wikijs-client-spring-boot-starter-test</artifactId>
+    <version>3.10.1-SNAPSHOT</version>
+    <scope>test</scope>
+</dependency>
+```
+<!-- /dependency -->
+
+```java
+@SpringBootTest
+@Import(WikiJsTestConfiguration.class)
+class MyTest {
+
+    @Autowired
+    WikiJsApi api; // Talks to the wiki in the container.
+}
+```
+
+Without Spring, `TestWiki.prepare(...)` in `wikijs-client-test` turns on the API of a new Wiki.js and creates tokens.
+
+The tests of this project that need Docker only run with `mvn -Pintegration verify`.
+
 ## Regenerate the API
 
 The classes in `io.joshuasalcedo.wikijs.api` are generated, so do not edit them. The script needs only a JDK, and Docker
@@ -142,6 +177,14 @@ if you give it a version:
 ```bash
 java scripts/GenerateApi.java           # from scripts/openapi.json
 java scripts/GenerateApi.java 3.10.1    # from that Wiki.js version, started in a throwaway container
+```
+
+## Update this file
+
+The dependencies above are written from the poms. After changing the version:
+
+```bash
+java scripts/UpdateReadme.java
 ```
 
 ## Capture errors

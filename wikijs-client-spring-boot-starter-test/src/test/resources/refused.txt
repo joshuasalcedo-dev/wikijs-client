@@ -1,0 +1,92 @@
+approvals.getApprovalsSubmissionsBySubmissionId -> 404 NotFoundError: This edit suggestion does not exist.
+approvals.postApprovalsSubmissionsApprove -> 404 NotFoundError: This edit suggestion does not exist.
+approvals.postApprovalsSubmissionsReject -> 404 NotFoundError: This edit suggestion does not exist.
+approvals.putPagesSuggestionsSelf -> 403 ForbiddenError: This page does not accept edit suggestions from you.
+assets.postAssetsEdit -> 400 BadRequestError: There are no changes to save.
+authentication.deleteAuthenticationStrategiesByStrategyId -> 409 ConflictError: The built-in local strategy cannot be deleted.
+authentication.getAuthAuthorize -> 404 NotFoundError: There is no such login provider.
+authentication.getAuthMetadata -> 404 NotFoundError: This login provider has no metadata to describe it.
+authentication.postAuthCallback -> 400 Error: body must be object
+authentication.postAuthForgotPassword -> 400 BadRequestError: ERR_MAIL_NOT_CONFIGURED
+authentication.postAuthPasskeyChallenge -> 429 TooManyRequestsError: Too many attempts. Try again in 15 minute(s).
+authentication.postAuthRegister -> 429 TooManyRequestsError: Too many attempts. Try again in 15 minute(s).
+authentication.postAuthResetPassword -> 429 TooManyRequestsError: Too many attempts. Try again in 15 minute(s).
+authentication.postAuthVerifyEmail -> 429 TooManyRequestsError: Too many attempts. Try again in 15 minute(s).
+authentication.putAuthChangePassword -> 400 BadRequestError: ERR_INVALID_VALIDATION_TOKEN
+authentication.putAuthLogin -> 400 BadRequestError: ERR_LOGIN_FAILED
+authentication.putAuthPasskeyLogin -> 400 BadRequestError: ERR_LOGIN_FAILED
+authentication.putAuthTfa -> 400 BadRequestError: ERR_INVALID_VALIDATION_TOKEN
+blocks.deleteBlocksByBlockId -> 404 NotFoundError: Block does not exist.
+blocks.postBlocksImport -> 400 blockPackageInvalid: Not a Wiki.js block package. A packaged block is a .wkblock file built by "npm run package" in blocks/.
+comments.deleteAnnotationsByAnnotationId -> 404 NotFoundError: This annotation does not exist.
+comments.putAnnotationsByAnnotationId -> 404 NotFoundError: This annotation does not exist.
+comments.putAnnotationsResolved -> 404 NotFoundError: This annotation does not exist.
+glossary.postGlossary -> 409 Conflict: "test1" is already used by the term "test1".
+groups.deleteGroupsUsersByUserId -> 404 NotFoundError: User is not assigned to this group.
+icons.postIconsSets -> 400 BadRequestError: The mdi icon set has already been added.
+import_.getImportSessionsBySessionId -> 404 NotFoundError: No such import session.
+import_.postImportSessions -> 400 importNoSites: No target site was given for the import.
+import_.postImportSessionsAbandon -> 404 importNoSession: No such import session.
+import_.postImportSessionsBlobsByDigest -> 404 importNoSession: No such import session.
+import_.postImportSessionsFinish -> 404 importNoSession: No such import session.
+import_.postImportSessionsSitesStreamsByStream -> 404 importNoSession: No such import session.
+import_.postImportSessionsStreamsByStream -> 404 importNoSession: No such import session.
+import_.postImportSessionsUploads -> 404 importNoSession: No such import session.
+liveNotes.deleteNotesByKey -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.getNotes -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.getNotesByKey -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.getNotesResolve -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.getNotesReview -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.getNotesReviewByNoteId -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.getNotesRevisions -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.getNotesRevisionsByRevisionId -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.postNotes -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.postNotesImages -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.postNotesReviewPurge -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+liveNotes.putNotesAccess -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+locales.deleteLocalesByCode -> 400 localeIsSource: Locale en ships with the wiki and cannot be deleted.
+locales.postLocalesInstall -> 400 BadRequestError: Locale en ships with the wiki and cannot be downloaded.
+locales.postLocalesUpload -> 415 FastifyError: Unsupported Media Type
+mail.postMailTest -> 400 BadRequestError: Mail is not configured: an SMTP host and a sender address are required.
+navigation.deleteNavigationByNavId -> 404 navNotFound: This navigation menu does not exist.
+navigation.putNavigationByNavId -> 404 navNotFound: This navigation menu does not exist.
+notifications.deleteNotificationsByNotificationId -> 404 NotFoundError: This notification does not exist.
+notifications.postNotificationsUnsubscribe -> 400 BadRequestError: This unsubscribe link is not valid.
+notifications.putSystemNotifications -> 400 BadRequestError: No valid notification setting was provided.
+oauth.getOauthAuthorize -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+oauth.postOauthAuthorize -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+pages.deletePagesRating -> 403 ForbiddenError: Ratings are turned off for this site.
+pages.getPagesInclude -> 404 NotFoundError: This page does not exist.
+pages.getPagesLocaleRelations -> 404 NotFoundError: This page does not exist.
+pages.postFeedbackIdeas -> 404 NotFoundError: There is no feedback board at this path.
+pages.postPagesRestore -> 404 NotFoundError: This page is not in the recycle bin.
+pages.postPagesUnlock -> 429 TooManyRequestsError: Too many attempts. Try again in 15 minute(s).
+pages.putFeedbackIdeasStatus -> 409 feedbackStatusUnchanged: This idea already has that status. To say something without changing it, post a comment.
+pages.putPagesEditLock -> 404 NotFoundError: This page does not exist.
+pages.putPagesEditor -> 400 pageAlreadyUsesEditor: This page already uses that editor.
+pages.putPagesRating -> 403 ForbiddenError: Ratings are turned off for this site.
+personalAccessTokens.deleteUsersProfileTokensByTokenId -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+personalAccessTokens.deleteUsersTokensByTokenId -> 404 NotFoundError: This personal access token does not exist.
+personalAccessTokens.getUsersProfileTokens -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+personalAccessTokens.postUsersProfileTokens -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+scheduler.deleteSchedulerUpcomingByJobId -> Only sometimes, if the job has run by then: 404 NotFoundError: No pending job with this ID.
+scheduler.postSchedulerJobsRetry -> 404 NotFoundError: Job does not exist.
+storage.postStorageTargetsActionsByAction -> 404 NotFoundError: Storage target does not exist.
+system.deleteSystemMcpClientsByClientId -> 404 NotFoundError: This client does not exist.
+system.postSystemExtensionsInstall -> 404 NotFoundError: Extension does not exist.
+system.postSystemSampleContentPurge -> 500 Internal Server Error: Internal Server error
+system.putSystemContentFixesByPageId -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+system.putSystemPageRendersByPageId -> 409 ConflictError: The page was changed while it was being rendered.
+tree.deleteTreeFoldersByFolderId -> 404 NotFoundError: This folder does not exist.
+users.deleteUsersByUserId -> 404 NotFoundError: User does not exist.
+users.deleteUsersProfilePasskeysByPasskeyId -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+users.deleteUsersProfileTfaByStrategyId -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+users.deleteUsersTfa -> 404 NotFoundError: User does not exist.
+users.getUsersProfileAuth -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+users.postUsersProfilePasskeys -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+users.postUsersProfilePasskeysChallenge -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+users.postUsersProfileTfa -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+users.postUsersSendWelcomeEmail -> 400 BadRequestError: No SMTP server is configured, so no welcome email can be sent.
+users.putUsersProfilePassword -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+users.putUsersProfilePasswordLogin -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.
+users.putUsersProfileTfa -> 403 ForbiddenError: This endpoint cannot be used with a personal access token.

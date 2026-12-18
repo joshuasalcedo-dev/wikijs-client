@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.joshuasalcedo</groupId>
+        <artifactId>wikijs-client-parent</artifactId>
+        <version>3.10.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>wikijs-client-test</artifactId>
+
+    <name>Wiki.js Java Client Test</name>
+    <description>Prepares a new Wiki.js for tests that use the Wiki.js Java client.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.joshuasalcedo</groupId>
+            <artifactId>wikijs-client</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>
