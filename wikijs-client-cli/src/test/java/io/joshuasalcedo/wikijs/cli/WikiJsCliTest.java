@@ -33,6 +33,7 @@ class WikiJsCliTest {
     private final StringWriter err = new StringWriter();
     private HttpServer server;
     private int status = 200;
+    private String personal = "Bearer my-token";
     @TempDir
     private Path directory;
 
@@ -44,7 +45,16 @@ class WikiJsCliTest {
             authorizations.add(authorization == null ? "none" : authorization);
             String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
             requests.add((exchange.getRequestMethod() + " " + exchange.getRequestURI() + " " + body).strip());
-            byte[] answer = (status == 200 ? "{\"id\":\"" + SITE + "\",\"title\":\"Größe\"}"
+            if (exchange.getRequestURI().getPath().equals("/_api/sites") && personal.equals(authorization)) {
+                byte[] refusal = ("{\"ok\":false,\"error\":\"ForbiddenError\",\"statusCode\":403,\"message\":"
+                        + "\"This endpoint cannot be used with a personal access token.\"}")
+                        .getBytes(StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(403, refusal.length);
+                exchange.getResponseBody().write(refusal);
+                exchange.close();
+                return;
+            }
+            byte[] answer = (exchange.getRequestURI().getPath().equals("/_api/sites") && status == 200 ? "[]" : status == 200 ? "{\"id\":\"" + SITE + "\",\"title\":\"Größe\"}"
                     : "{\"ok\":false,\"error\":\"X\",\"statusCode\":403,\"message\":\"Not for you\"}")
                     .getBytes(StandardCharsets.UTF_8);
             exchange.sendResponseHeaders(status, answer.length);
@@ -71,6 +81,10 @@ class WikiJsCliTest {
     }
 
     private static AuthCommand.Prompt prompt(String host, String token) {
+        return prompt(host, token, "");
+    }
+
+    private static AuthCommand.Prompt prompt(String host, String token, String key) {
         return new AuthCommand.Prompt() {
             @Override
             public String line(String question) {
@@ -79,7 +93,7 @@ class WikiJsCliTest {
 
             @Override
             public String secret(String question) {
-                return token;
+                return question.startsWith("API key") ? key : token;
             }
         };
     }
@@ -106,6 +120,33 @@ class WikiJsCliTest {
         assertThat(authorizations.getLast()).isEqualTo("Bearer my-token");
         assertThat(runWith(prompt("", "new-token"), "auth")).isZero(); // Enter keeps the address.
         assertThat(store().read()).isEqualTo(new Credentials(host, "new-token"));
+    }
+
+    @Test
+    void usesTheApiKeyOnlyWhereThePersonalTokenIsRefused() throws Exception {
+        String host = signIn();
+        assertThat(runWith(null, "sites", "get")).isEqualTo(1);
+        assertThat(err.toString()).contains("wikijs auth", "API key");
+
+        // Enter keeps the address and the token.
+        assertThat(runWith(prompt("", "", "my-token"), "auth")).isEqualTo(1);
+        assertThat(err.toString()).contains("not an API key");
+        assertThat(store().read()).isEqualTo(new Credentials(host, "my-token"));
+        assertThat(runWith(prompt("", "", "my-key"), "auth")).isZero();
+        assertThat(store().read()).isEqualTo(new Credentials(host, "my-token", "my-key"));
+        assertThat(runWith(prompt("", ""), "auth")).isZero();
+        assertThat(store().read().apiKey()).isEqualTo("my-key");
+        assertThat(out.toString(StandardCharsets.UTF_8)).contains("/_admin/api").doesNotContain("my-key");
+
+        authorizations.clear();
+        assertThat(runWith(null, "sites", "get")).isZero();
+        assertThat(authorizations).containsExactly("Bearer my-token", "Bearer my-key");
+        authorizations.clear();
+        assertThat(runWith(null, "sites", "get-by-site-idor-hostname", "--site-idor-hostname=current")).isZero();
+        assertThat(authorizations).containsExactly("Bearer my-token");
+        status = 403; // Refused for another reason.
+        assertThat(runWith(null, "pages", "get", "--site-id", SITE)).isEqualTo(1);
+        assertThat(authorizations).doesNotContain("Bearer my-key");
     }
 
     @Test
@@ -164,6 +205,18 @@ class WikiJsCliTest {
                 "--tags=a, b", "--allow-comments=false")).isZero();
         assertThat(requests).singleElement().asString().contains("\"path\":\"a\"", "\"title\":\"New\"", "# Größe",
                 "\"tags\":[\"a\",\"b\"]", "\"allowComments\":false");
+    }
+
+    @Test
+    void usesTheSiteWithTheHostname() {
+        assertThat(run("--site=JUI.example.com", "pages", "get-search")).isZero();
+        assertThat(requests.getFirst()).isEqualTo("GET /_api/sites/jui.example.com?strict=true");
+        assertThat(requests.getLast()).startsWith("GET /_api/sites/" + SITE + "/pages");
+        assertThat(run("sites", "delete-by-site-id", "--site=jui.example.com")).isZero();
+        assertThat(requests.getLast()).isEqualTo("DELETE /_api/sites/" + SITE);
+        status = 404;
+        assertThat(run("pages", "get", "--site=jiu.example.com")).isEqualTo(1);
+        assertThat(err.toString()).contains("There is no site jiu.example.com");
     }
 
     @Test
@@ -232,10 +285,11 @@ class WikiJsCliTest {
         assertThat(directory.resolve(".gemini/settings.json")).content().contains("\"run\"");
         assertThat(directory.resolve(".cursor")).doesNotExist();
 
-        assertThat(runAtHome(prompt("1, windsurf 4 3", ""), "mcp", "install")).isZero();
+        assertThat(runAtHome(prompt("1, windsurf 4 3 7", ""), "mcp", "install")).isZero();
         for (AiTool tool : AiTool.values()) {
             assertThat(directory.resolve(Path.of(System.getProperty("user.home")).relativize(tool.file()))).exists();
         }
+        assertThat(directory.resolve(".gemini/config/mcp_config.json")).content().contains("\"run\"");
         assertThat(runAtHome(prompt("9", ""), "mcp", "install")).isEqualTo(1);
         assertThat(err.toString()).contains("Unknown tool \"9\"");
     }

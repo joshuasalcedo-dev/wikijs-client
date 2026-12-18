@@ -85,7 +85,7 @@ class WikiJsCliIT {
 
                     @Override
                     public String secret(String question) {
-                        return token;
+                        return question.startsWith("API key") ? "" : token;
                     }
                 };
                 boolean works = !token.equals("wrong");
@@ -118,6 +118,26 @@ class WikiJsCliIT {
                     .execute("system", "put-mcp", "--body=@" + body, "--is-enabled=true")).isZero();
 
             assertThat(mcp(store).at("/result/tools").size()).isPositive();
+
+            // The administration, with the saved API key.
+            String[] add = {"sites", "post", "--hostname=jui.example.com", "--title=JUI"};
+            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute(add)).isEqualTo(1);
+            store.write(new Credentials(container.wiki().url(), container.wiki().userToken(), container.wiki().apiKey()));
+            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null).execute(add)).isZero();
+            out.reset();
+            assertThat(WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store, null)
+                    .execute("sites", "get")).isZero();
+            assertThat(out.toString(StandardCharsets.UTF_8)).containsOnlyOnce("jui.example.com");
+
+            // Pages on the new site, and not on the main one.
+            Path page = Files.writeString(directory.resolve("start.md"), "# Start");
+            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null)
+                    .execute("add", page.toString(), "--path=start", "--site=jui.example.com")).isZero();
+            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null)
+                    .execute("add", page.toString(), "--path=start", "--site=jiu.example.com")).isEqualTo(1);
+            assertThat(run(container, "pages", "get-search", "--path=start", "--site=jui.example.com")
+                    .path("totalHits").asInt()).isEqualTo(1);
+            assertThat(run(container, "pages", "get-search", "--path=start").path("totalHits").asInt()).isZero();
         }
     }
 

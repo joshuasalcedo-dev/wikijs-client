@@ -7,8 +7,16 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** What "wikijs auth" saves. The token is only for this host. */
-record Credentials(String host, String token) {
+/**
+ * What "wikijs auth" saves. The token and the key are only for this host.
+ *
+ * @param apiKey for the administration, where Wiki.js refuses personal access tokens; may be null
+ */
+record Credentials(String host, String token, String apiKey) {
+
+    Credentials(String host, String token) {
+        this(host, token, null);
+    }
 
     @Override
     public String toString() {

@@ -1,7 +1,9 @@
 package io.joshuasalcedo.wikijs.cli;
 
+import io.joshuasalcedo.wikijs.api.WikiJsApi;
 import io.joshuasalcedo.wikijs.client.WikiJsClient;
 import io.joshuasalcedo.wikijs.client.WikiJsException;
+import io.joshuasalcedo.wikijs.client.WikiJsNotFoundException;
 import io.joshuasalcedo.wikijs.property.ClientConfiguration;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
@@ -14,6 +16,7 @@ import java.io.FileOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletionException;
 import java.util.function.Supplier;
 
@@ -26,6 +29,10 @@ public final class WikiJsCli implements Runnable {
     @Option(names = "--host", scope = CommandLine.ScopeType.INHERIT, paramLabel = "URL",
             description = "Address of the wiki. Default: WIKIJS_HOST, or what \"wikijs auth\" saved.")
     private String host;
+
+    @Option(names = "--site", scope = CommandLine.ScopeType.INHERIT, paramLabel = "HOSTNAME",
+            description = "Which site of the wiki. Default: the one at the address of the wiki.")
+    private String site;
 
     @Spec
     private CommandSpec spec;
@@ -137,6 +144,40 @@ public final class WikiJsCli implements Runnable {
             token = saved.token();
         }
         return new Credentials(address, token.strip());
+    }
+
+    boolean hasSite() {
+        return site != null;
+    }
+
+    UUID siteId(WikiJsApi api) {
+        try {
+            // Strict, or a typing mistake would lead to the main site.
+            return api.sites().getSitesBySiteIdorHostname(site == null ? "current" : site.strip().toLowerCase(),
+                    site == null ? null : true, null).join().id();
+        } catch (CompletionException e) {
+            if (site != null && e.getCause() instanceof WikiJsNotFoundException) {
+                throw new CliException("There is no site " + site + ". \"wikijs sites get\" lists them");
+            }
+            throw e;
+        }
+    }
+
+    /** For what Wiki.js refuses to a personal access token. Null if the token is not the saved one. */
+    WikiJsClient administrationClient() {
+        String token = environment.get("WIKIJS_PAT");
+        if (token != null && !token.isBlank()) {
+            return null;
+        }
+        Credentials saved = credentials.read();
+        if (saved == null || !saved.host().equalsIgnoreCase(host())) {
+            return null;
+        }
+        if (saved.apiKey() == null) {
+            throw new CliException("Wiki.js refuses personal access tokens for this, also those of administrators."
+                    + " Run \"wikijs auth\" to add an API key");
+        }
+        return WikiJsClient.create(new ClientConfiguration(saved.host(), saved.apiKey()));
     }
 
     WikiJsClient client() {

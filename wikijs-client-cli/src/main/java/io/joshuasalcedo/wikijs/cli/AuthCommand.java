@@ -73,10 +73,22 @@ final class AuthCommand implements Callable<Integer> {
         String host = origin(address);
         out.println("Found \"" + title(host) + "\".");
         out.println("Create a token here: " + host + "/_profile/tokens");
-        String token = answer(prompt.secret("Token (stays hidden): "), null);
+        Credentials old = saved != null && saved.host().equals(host) ? saved : null;
+        String token = answer(prompt.secret("Token (stays hidden" + (old == null ? "" : ", Enter keeps the saved one")
+                + "): "), old == null ? null : old.token());
         String name = check(host, token);
-        cli.credentials().write(new Credentials(host, token));
+        String oldKey = old == null ? null : old.apiKey();
+        cli.credentials().write(new Credentials(host, token, oldKey));
         out.println("Signed in" + (name == null ? "" : " as " + name) + ". Saved in " + cli.credentials().file());
+
+        out.println("To also manage sites, users and settings, create an API key here: " + host + "/_admin/api");
+        String key = prompt.secret("API key (stays hidden, Enter " + (oldKey == null ? "skips this" : "keeps the saved one")
+                + "): ");
+        if (key != null && !key.isBlank()) {
+            checkKey(host, key.strip());
+            cli.credentials().write(new Credentials(host, token, key.strip()));
+            out.println("The API key is saved as well. Only commands that need it use it.");
+        }
         return 0;
     }
 
@@ -125,6 +137,24 @@ final class AuthCommand implements Callable<Integer> {
             // Reported below.
         }
         throw new CliException("There is no Wiki.js 3 at " + host);
+    }
+
+    private static void checkKey(String host, String key) throws IOException {
+        try (WikiJsClient client = WikiJsClient.create(new ClientConfiguration(host, key))) {
+            new WikiJsApi(client).sites().getSites(null).join();
+        } catch (CompletionException e) {
+            if (e.getCause() instanceof WikiJsUnauthorizedException refusal) {
+                throw new CliException("The wiki does not accept this API key, so it was not saved: "
+                        + refusal.serverMessage());
+            }
+            if (!(e.getCause() instanceof WikiJsForbiddenException refusal)) {
+                throw e;
+            }
+            if (String.valueOf(refusal.serverMessage()).contains("personal access token")) {
+                throw new CliException("This is a personal access token, not an API key, so it was not saved");
+            }
+            // A key for something else than sites.
+        }
     }
 
     /** @return the name of the user, or null if the token may not tell */

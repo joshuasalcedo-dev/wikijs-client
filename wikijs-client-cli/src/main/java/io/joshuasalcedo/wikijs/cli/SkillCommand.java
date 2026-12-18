@@ -31,7 +31,7 @@ final class SkillCommand {
             description = "Install the skill for all your projects, with \"npx skills\". It needs Node.js.",
             footer = {"", "Without a TOOL, it finds the tools on this computer and lets you choose."})
     void install(@Parameters(paramLabel = "TOOL", arity = "0..*",
-            description = "Such as claude, codex, cursor, gemini, copilot, windsurf, or any other name that"
+            description = "Such as claude, codex, cursor, gemini, copilot, windsurf, antigravity, or any other name that"
                     + " \"npx skills\" knows.") List<String> tools) throws InterruptedException {
         List<String> command = command(tools == null ? List.of() : tools);
         List<String> started = new ArrayList<>(command);

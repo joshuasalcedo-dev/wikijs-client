@@ -254,6 +254,9 @@ Sign in once. It asks for the address of your wiki, shows you where to create a 
 wikijs auth
 ```
 
+Wiki.js refuses personal access tokens for most of the administration, also those of administrators. For that,
+`wikijs auth` also takes an API key, and uses it only for the commands that need it.
+
 In scripts and on servers, set `WIKIJS_HOST` and `WIKIJS_PAT` instead. Then:
 
 ```bash
@@ -266,8 +269,17 @@ wikijs assets post --file photo.png --file-name photo.png
 `add` makes a page of a file, or updates the page at that path. The title is the first heading. Wiki.js needs its
 Puppeteer extension to show Markdown and AsciiDoc that did not come from its editor, and `add` tells you if it is missing.
 
-Answers are JSON. `--site-id` is the site at the address of the wiki if you leave it out, except for commands that change or delete
-a site. `--body` takes the whole input as JSON, for fields without an option.
+Answers are JSON. `--body` takes the whole input as JSON, for fields without an option.
+
+A wiki can have several sites. All commands use the one at the address of the wiki, or the one you name:
+
+```bash
+wikijs sites get                                                  # needs the API key, as does the next one
+wikijs sites post --hostname=docs.example.com --title="Docs"
+wikijs add install.md --path=guides/install --site=docs.example.com
+```
+
+Commands that change or delete a site always need its name.
 
 A whole folder, in which `index.md` becomes the page of its folder. Running it again updates the pages:
 
@@ -282,10 +294,12 @@ done
 It also connects AI tools to the wiki, for all your projects:
 
 ```bash
-wikijs mcp install       # finds your AI tools and asks which ones; or name them: claude codex copilot cursor gemini windsurf
+wikijs mcp install       # finds your AI tools and asks which ones
 wikijs skill install     # the same, with "npx skills", which needs Node.js
 wikijs agents install    # a section in the AGENTS.md of this directory
 ```
+
+To skip the question, name them: `claude`, `codex`, `copilot`, `cursor`, `gemini`, `windsurf` or `antigravity`.
 
 The tools start `wikijs mcp run`, which uses what `wikijs auth` saved, so your token is never in their files. An
 administrator has to turn on the MCP server of the wiki, which needs a personal access token with an `mcp` scope.

@@ -75,7 +75,7 @@ final class AddCommand implements Callable<Integer> {
     private String locale;
     @Option(names = "--tags", split = ",", description = "Separate several with commas.")
     private List<String> tags;
-    @Option(names = "--site-id", paramLabel = "ID", description = "Default: the site at the address of the wiki.")
+    @Option(names = "--site-id", paramLabel = "ID", description = "Instead of --site.")
     private UUID siteId;
 
     AddCommand(WikiJsCli cli, PrintStream out) {
@@ -102,8 +102,7 @@ final class AddCommand implements Callable<Integer> {
 
         try (WikiJsClient client = cli.client()) {
             WikiJsApi api = new WikiJsApi(client);
-            UUID site = siteId != null ? siteId
-                    : api.sites().getSitesBySiteIdorHostname("current", null, null).join().id();
+            UUID site = siteId != null ? siteId : cli.siteId(api);
             String target = newPath(path);
             Page page = find(api, site, target);
             if (page == null) {

@@ -13,7 +13,9 @@ enum AiTool {
     COPILOT("github-copilot", ".copilot", ".copilot/mcp-config.json"),
     CURSOR("cursor", ".cursor", ".cursor/mcp.json"),
     GEMINI("gemini-cli", ".gemini", ".gemini/settings.json"),
-    WINDSURF("windsurf", ".codeium/windsurf", ".codeium/windsurf/mcp_config.json");
+    WINDSURF("windsurf", ".codeium/windsurf", ".codeium/windsurf/mcp_config.json"),
+    /** Shares its directory with the Gemini CLI, but not its file. */
+    ANTIGRAVITY("antigravity", ".gemini/antigravity", ".gemini/config/mcp_config.json");
 
     /** What "npx skills" calls it. */
     final String skillsName;
@@ -31,7 +33,7 @@ enum AiTool {
     }
 
     boolean isFound() {
-        return Files.isDirectory(home().resolve(directory));
+        return Files.isDirectory(home().resolve(directory)) || Files.exists(file());
     }
 
     Path file() {

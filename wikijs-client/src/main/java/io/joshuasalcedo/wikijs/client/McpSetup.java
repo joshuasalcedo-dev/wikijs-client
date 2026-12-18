@@ -155,6 +155,9 @@ public record McpSetup(String url) {
                 If the `wiki` MCP server is not connected, the user can connect it with the `wikijs` program from
                 https://github.com/joshuasalcedo-dev/wikijs-client: `wikijs auth`, then `wikijs mcp install`.
 
+                What the server has no tool for, such as sites, users and settings, the `wikijs` program can do: see
+                `wikijs --help`. Ask the user before changing any of these.
+
                 """ + INSTRUCTIONS;
     }
 

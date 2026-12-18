@@ -4,6 +4,7 @@ import io.joshuasalcedo.wikijs.api.WikiJsApi;
 import io.joshuasalcedo.wikijs.client.ResponseHandler;
 import io.joshuasalcedo.wikijs.client.Upload;
 import io.joshuasalcedo.wikijs.client.WikiJsClient;
+import io.joshuasalcedo.wikijs.client.WikiJsForbiddenException;
 import org.asynchttpclient.Response;
 import picocli.CommandLine;
 import picocli.CommandLine.Model.CommandSpec;
@@ -41,6 +42,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
@@ -57,7 +59,7 @@ final class ApiCommands {
             .enable(SerializationFeature.INDENT_OUTPUT).build();
     private static final Set<Class<?>> SIMPLE = Set.of(
             String.class, Boolean.class, Long.class, Double.class, UUID.class, OffsetDateTime.class);
-    private static final Set<String> TAKEN = Set.of("--host", "--help", "--version", "--output", "--file");
+    private static final Set<String> TAKEN = Set.of("--host", "--site", "--help", "--version", "--output", "--file");
     /** Text that is usually in a file. */
     private static final Set<String> FROM_FILE = Set.of("body", "content", "render");
 
@@ -132,8 +134,7 @@ final class ApiCommands {
         Operation operation = operations.get(accessor.getName() + "." + method.getName());
         Map<String, Target> targets = new LinkedHashMap<>();
         Parameter[] parameters = method.getParameters();
-        // Leaving out the ID must not change or delete the current site by accident.
-        boolean canDefault = !accessor.getName().equals("sites") || method.getName().startsWith("get");
+        boolean canDefault = canDefault(accessor, method);
         for (int i = 0; i < parameters.length; i++) {
             addOptions(targets, parameters[i], i, operation, canDefault);
         }
@@ -153,6 +154,11 @@ final class ApiCommands {
         return spec;
     }
 
+    /** Leaving out the site must not change or delete the current one by accident. */
+    private static boolean canDefault(Method accessor, Method method) {
+        return !accessor.getName().equals("sites") || method.getName().startsWith("get");
+    }
+
     // ---- Options ----
 
     private static void addOptions(Map<String, Target> targets, Parameter parameter, int index, Operation operation,
@@ -167,10 +173,10 @@ final class ApiCommands {
             return;
         }
         if (isSimple(parameter.getParameterizedType())) {
-            boolean site = name.equals("siteId") && canDefault;
+            boolean site = name.equals("siteId");
             boolean required = operation.required.contains(name) && !site;
             add(targets, optionName(name), index, null, option(optionName(name), parameter.getParameterizedType(),
-                    site ? "Default: the site at the address of the wiki." : "", required));
+                    !site ? "" : canDefault ? "Instead of --site." : "This or --site is required.", required));
             return;
         }
         if (type.isRecord()) {
@@ -280,14 +286,41 @@ final class ApiCommands {
             }
         }
 
+        for (int i = 0; i < parameters.length; i++) {
+            if (parameters[i].getName().equals("siteId") && arguments[i] == null && !cli.hasSite()
+                    && !canDefault(accessor, method)) {
+                throw new ParameterException(spec.commandLine(), "Missing required option: '--site' or '--site-id'");
+            }
+        }
+        Object answer;
         try (WikiJsClient client = cli.client()) {
+            answer = call(client, accessor, method, arguments);
+        } catch (CompletionException e) {
+            // Wiki.js says this before it does anything, so nothing happens twice.
+            if (!(e.getCause() instanceof WikiJsForbiddenException refusal) || refusal.serverMessage() == null
+                    || !refusal.serverMessage().contains("cannot be used with a personal access token")) {
+                throw e;
+            }
+            try (WikiJsClient client = cli.administrationClient()) {
+                if (client == null) {
+                    throw e;
+                }
+                answer = call(client, accessor, method, arguments);
+            }
+        }
+        print(answer, output);
+    }
+
+    private Object call(WikiJsClient client, Method accessor, Method method, Object[] arguments) throws Exception {
+        Parameter[] parameters = method.getParameters();
+        try {
             WikiJsApi api = new WikiJsApi(client);
             for (int i = 0; i < parameters.length; i++) {
                 if (parameters[i].getName().equals("siteId") && arguments[i] == null) {
-                    arguments[i] = api.sites().getSitesBySiteIdorHostname("current", null, null).join().id();
+                    arguments[i] = cli.siteId(api);
                 }
             }
-            print(((CompletableFuture<?>) method.invoke(accessor.invoke(api), arguments)).join(), output);
+            return ((CompletableFuture<?>) method.invoke(accessor.invoke(api), arguments)).join();
         } catch (InvocationTargetException e) {
             throw e.getCause() instanceof Exception cause ? cause : e;
         }

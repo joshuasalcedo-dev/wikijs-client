@@ -46,7 +46,8 @@ final class McpCommand {
     }
 
     @Command(name = "show", mixinStandardHelpOptions = true, description = "Print the configuration for a tool.")
-    void show(@Parameters(paramLabel = "TOOL", description = "claude, codex, copilot, cursor, gemini or windsurf.")
+    void show(@Parameters(paramLabel = "TOOL",
+            description = "claude, codex, copilot, cursor, gemini, windsurf or antigravity.")
               String tool) {
         out.print(configuration(AiTool.of(tool)));
     }
@@ -57,7 +58,7 @@ final class McpCommand {
                     "The tools use what \"wikijs auth\" saved."})
     void install(
             @Parameters(paramLabel = "TOOL", arity = "0..*",
-                    description = "claude, codex, copilot, cursor, gemini or windsurf.") List<String> names,
+                    description = "claude, codex, copilot, cursor, gemini, windsurf or antigravity.") List<String> names,
             @Option(names = "--file", description = "Another file than the usual one of the tool.") Path file,
             @Option(names = "--force", description = "Replace a different server named \"wiki\".") boolean force)
             throws IOException, InterruptedException {
@@ -91,7 +92,7 @@ final class McpCommand {
         List<AiTool> found = all.stream().filter(AiTool::isFound).toList();
         out.println("AI tools:");
         for (AiTool tool : all) {
-            out.printf("  %d. %-10s%s%n", tool.ordinal() + 1, tool, tool.isFound() ? "found" : "");
+            out.printf("  %d. %-13s%s%n", tool.ordinal() + 1, tool, tool.isFound() ? "found" : "");
         }
         out.println("To skip this question, name them: wikijs mcp install claude codex");
         String answer = cli.prompt().line("Which ones? Numbers or names"
