@@ -116,6 +116,10 @@ final class SiteSync {
         return changes;
     }
 
+    int problems() {
+        return problems;
+    }
+
     private static FileLock lock(FileChannel channel) throws IOException {
         try {
             return channel.tryLock();
@@ -187,7 +191,7 @@ final class SiteSync {
         }
     }
 
-    private void problem(String what, String text) {
+    void problem(String what, String text) {
         problems++;
         out.println("  ! " + what + ": " + text);
     }
@@ -204,7 +208,7 @@ final class SiteSync {
     // What is there
 
     /** The path of each page in the folder, and its file. */
-    private Map<String, Path> local() throws IOException {
+    Map<String, Path> local() throws IOException {
         Map<String, Path> found = new TreeMap<>();
         Files.walkFileTree(folder, new SimpleFileVisitor<>() {
             @Override
@@ -235,7 +239,7 @@ final class SiteSync {
     }
 
     /** guides/install/index.md and guides/install.md are the page guides/install, and index/index.md is home. */
-    private static String path(String file) {
+    static String path(String file) {
         String name = file.substring(0, file.length() - 3);
         if (name.equals("index") || name.equals("index/index")) {
             return "home";
@@ -427,7 +431,7 @@ final class SiteSync {
         pages.set(path, entry.put("heading", heading(path, text)).put("hash", hash(text)));
     }
 
-    private static String heading(String path, String text) {
+    static String heading(String path, String text) {
         return AddCommand.heading(text, path.substring(path.lastIndexOf('/') + 1));
     }
 
@@ -537,7 +541,7 @@ final class SiteSync {
 
     // Text
 
-    private static String read(Path file) throws IOException {
+    static String read(Path file) throws IOException {
         try {
             return normal(Files.readString(file));
         } catch (java.nio.charset.CharacterCodingException e) {

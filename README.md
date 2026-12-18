@@ -387,6 +387,15 @@ wikijs repo sync            # updates all pages in the files of this directory
 wikijs repo sync --check    # for a build: fails if one is not up to date
 ```
 
+The folder of a site can also become the wiki of a repository on GitHub, with a sidebar and links that work there:
+
+```bash
+wikijs wiki build --github          # only makes the files, so that you can look at them
+wikijs wiki build --github --push   # also sends them to GitHub
+```
+
+It is a copy in one direction. If somebody writes in the wiki on GitHub, it stops and says so.
+
 They can run `wikijs` themselves as well, with their own account: sync the folders of sites, and manage pages, navigation, files,
 themes and site settings. Accounts, rights, logins and security stay with you. So do these, until you allow them:
 

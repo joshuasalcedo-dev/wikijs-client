@@ -38,7 +38,7 @@ import java.util.stream.Collectors;
 final class AiCommands {
 
     static final String NAME = "wikijs_command";
-    private static final Set<String> ALLOWED = Set.of("site", "agent", "graph", "add", "schema", "plugin", "repo");
+    private static final Set<String> ALLOWED = Set.of("site", "agent", "graph", "add", "schema", "plugin", "repo", "wiki");
     /** Managing what is in the wiki. Not who may do what, or an AI could give itself more rights. */
     private static final Set<String> MANAGED = Set.of("pages", "navigation", "comments", "glossary", "assets", "tree",
             "icons", "locales", "notifications", "sites", "system");
@@ -197,6 +197,10 @@ final class AiCommands {
             if (options.contains(option)) {
                 throw new CliException(option + " cannot be used here");
             }
+        }
+        if (group.equals("wiki") && options.contains("--push")) {
+            throw new CliException("--push puts the pages on GitHub, where others can read them, and that is for the user. Build"
+                    + " without it, show them what there is, and tell them to run it with --push in a terminal");
         }
         if (words.stream().anyMatch(word -> word.matches("(--?[^=]+=)?@?-"))) {
             throw new CliException("There is no standard input here");

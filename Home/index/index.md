@@ -11,6 +11,7 @@ A Java library and a command line program for [Wiki.js](https://js.wiki) 3, and 
 | Connect Claude, Codex and others | [AI tools](/ai) |
 | Design a data model with my own words | [Schemas](/ai/schemas) |
 | Keep a repository and its wiki in step | [Repositories](/ai/repository) |
+| Show the documentation on GitHub | [GitHub wiki](/command-line/github) |
 | Work on the code of this project | [Conventions](/conventions) |
 
 The code is on [GitHub](https://github.com/joshuasalcedo-dev/wikijs-client).

@@ -396,6 +396,7 @@ class WikiJsCliIT {
             assertThat(command(store, false, "agent", "list")).contains("wiki-discovery");
             assertThat(command(store, false, "mcp", "allow", "--help")).contains("Usage");
             assertThat(command(store, true, "mcp", "allow", "delete")).contains("is for the user");
+            assertThat(command(store, true, "wiki", "build", "--github", "--push")).contains("is for the user");
             assertThat(command(store, true, "auth", "logout")).doesNotContain("Signed out");
             assertThat(command(store, true, "site", "init")).contains("would ask a person");
             assertThat(command(store, true, "users", "get-whoami", "--host=http://localhost:1")).contains("--host cannot");

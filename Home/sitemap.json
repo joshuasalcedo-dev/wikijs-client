@@ -6,9 +6,9 @@
       "url" : "/",
       "title" : "WikiJS Java Client",
       "id" : "99780904-9abb-4bbc-ab46-8d9bb83c9f07",
-      "updatedAt" : "2026-12-18T18:22:52.560Z",
+      "updatedAt" : "2026-12-18T18:37:51.262Z",
       "heading" : "WikiJS Java Client",
-      "hash" : "8f0bf6bdc4ff0419b92b6cc32da930c07a755b72c355fbdf2102d27adeac5b68"
+      "hash" : "cffe59b67e6046d0456663008a81a8ca290daaa4bb33e0415138a14d8aabfc22"
     },
     "ai" : {
       "file" : "ai/index.md",
@@ -42,9 +42,9 @@
       "url" : "/command-line",
       "title" : "Command line",
       "id" : "2cc9de72-d8f6-441e-b71a-aa7ecb92612b",
-      "updatedAt" : "2026-12-18T18:15:20.373Z",
+      "updatedAt" : "2026-12-18T18:37:50.250Z",
       "heading" : "Command line",
-      "hash" : "1034afe91bc17f4519224b35c7e8db1414a9dfa962e2f0227b2714a8237b76a8"
+      "hash" : "41a2a5f2b6037efe652346647754fd8ba15200abc69b7a1b6ad9bd3356c9cdc0"
     },
     "command-line/graph" : {
       "file" : "command-line/graph/index.md",
@@ -99,6 +99,15 @@
       "updatedAt" : "2026-12-18T18:22:52.116Z",
       "heading" : "Repositories",
       "hash" : "ff47ed979f352269183c97a7009e118a7e83cbaad9fe8f7de16a06e05e17a294"
+    },
+    "command-line/github" : {
+      "file" : "command-line/github/index.md",
+      "url" : "/command-line/github",
+      "title" : "GitHub wiki",
+      "id" : "38e58ca8-ecc7-4dc9-ac75-125959e576bc",
+      "updatedAt" : "2026-12-18T18:37:50.811Z",
+      "heading" : "GitHub wiki",
+      "hash" : "c3dd9432eea8ef162353748c8f63d6b7fc9729b0314da5c0be878e94a18ca11e"
     }
   },
   "files" : { }

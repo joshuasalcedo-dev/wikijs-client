@@ -13,6 +13,7 @@ Answers of the endpoints are JSON. With several sites, `--site docs.example.com`
 
 - [Sites as folders](/command-line/sites): create sites, and keep their pages as files
 - [Search and graph](/command-line/graph): find passages, and see how pages are connected
+- [GitHub wiki](/command-line/github): copy a site to the wiki of a repository
 - [AI tools](/ai): connect them, and decide what they may do
 
 `wikijs auth` saves the token, and an API key if you want to manage sites, in `.wikijs/credentials.json` in your home directory. It is

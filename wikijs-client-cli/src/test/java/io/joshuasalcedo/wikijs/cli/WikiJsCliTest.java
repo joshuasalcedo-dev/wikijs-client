@@ -223,7 +223,7 @@ class WikiJsCliTest {
                 commands++;
             }
         }
-        assertThat(commands).isEqualTo(326 + 29); // And add and sync of repo, search, type and check of schema, list, build and install of plugin, list of site, add of skill, search, neighbors, path and overview of graph, show and install of mcp, skill and agents, run, allow and deny of mcp, init, sync and skill of site, list, learn and install of agent.
+        assertThat(commands).isEqualTo(326 + 30); // And build of wiki, add and sync of repo, search, type and check of schema, list, build and install of plugin, list of site, add of skill, search, neighbors, path and overview of graph, show and install of mcp, skill and agents, run, allow and deny of mcp, init, sync and skill of site, list, learn and install of agent.
     }
 
     @Test

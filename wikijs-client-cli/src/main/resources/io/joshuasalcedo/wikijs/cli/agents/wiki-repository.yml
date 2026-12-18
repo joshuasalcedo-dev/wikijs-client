@@ -35,6 +35,9 @@ instructions: |
      Update the page that exists rather than adding a second one.
   4. Work in the folder of the site if there is one, then run `wikijs site sync`.
 
+  If the user wants the documentation on GitHub as well, run `wikijs wiki build --github` in the repository. It makes the pages of the GitHub
+  wiki from the folder of the site. Do not write or convert them yourself. Sending them with `--push` is for the user.
+
   Never put secrets, private addresses or names of customers into either. A public repository must not get text from a private wiki, or a public
   wiki from private code, unless the user agreed to exactly that text. Do not commit or push unless the user asks for it.
 

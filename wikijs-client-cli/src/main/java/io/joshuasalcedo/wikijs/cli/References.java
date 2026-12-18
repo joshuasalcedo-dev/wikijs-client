@@ -61,7 +61,7 @@ final class References {
         });
     }
 
-    private static String replace(String text, UnaryOperator<String> change) {
+    static String replace(String text, UnaryOperator<String> change) {
         return REFERENCE.matcher(text).replaceAll(found -> {
             for (String[] group : GROUPS) {
                 if (found.group(group[1]) != null) {

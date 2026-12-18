@@ -288,12 +288,12 @@ final class SiteCommand {
         return List.copyOf(found.values());
     }
 
-    private static String hostname(Path folder) {
+    static String hostname(Path folder) {
         return SiteSync.toml(folder.resolve(SiteSync.SETTINGS)).path("hostname").asString(folder.getFileName().toString());
     }
 
     /** Those in "sites", and those elsewhere that "site init" or "site sync" have noted. */
-    private static List<Path> folders(WikiJsCli cli) throws IOException {
+    static List<Path> folders(WikiJsCli cli) throws IOException {
         Path home = PluginCommand.home(cli);
         List<Path> found = new ArrayList<>();
         if (Files.isDirectory(home.resolve("sites"))) {

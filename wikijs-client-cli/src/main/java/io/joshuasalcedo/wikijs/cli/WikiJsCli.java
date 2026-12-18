@@ -80,6 +80,7 @@ public final class WikiJsCli implements Runnable {
         commandLine.addSubcommand(new GraphCommand(cli, out));
         commandLine.addSubcommand(new SchemaCommand(cli, out));
         commandLine.addSubcommand(new RepoCommand(cli, out));
+        commandLine.addSubcommand(new WikiCommand(cli, out, environment));
         commandLine.addSubcommand(new AgentsCommand(cli, out));
         new ApiCommands(cli, out).addTo(commandLine);
         // A value such as @page.md is read by the commands themselves.
