@@ -15,6 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -138,17 +139,23 @@ class WikiJsCliIT {
             assertThat(run(container, "pages", "get-search", "--path=start", "--site=jui.example.com")
                     .path("totalHits").asInt()).isEqualTo(1);
             assertThat(run(container, "pages", "get-search", "--path=start").path("totalHits").asInt()).isZero();
+
+            // MCP on another site, which has the address of this computer as its name.
+            assertThat(WikiJsCli.commandLine(Map.of(), System.out, store, null)
+                    .execute("sites", "post", "--hostname=127.0.0.1", "--title=Second")).isZero();
+            assertThat(mcp(store, "--site=127.0.0.1").at("/result/tools").size()).isPositive();
+            assertThat(mcp(store, "--site=nope.example.com").at("/error/message").asString()).contains("There is no site");
         }
     }
 
-    private static JsonNode mcp(Credentials.Store store) {
+    private static JsonNode mcp(Credentials.Store store, String... options) {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         var in = System.in;
         try {
             System.setIn(new ByteArrayInputStream("{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/list\"}\n"
                     .getBytes(StandardCharsets.UTF_8)));
             assertThat(WikiJsCli.commandLine(Map.of(), new PrintStream(out, true, StandardCharsets.UTF_8), store, null)
-                    .execute("mcp", "run")).isZero();
+                    .execute(Stream.concat(Stream.of("mcp", "run"), Stream.of(options)).toArray(String[]::new))).isZero();
         } finally {
             System.setIn(in);
         }

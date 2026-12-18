@@ -26,6 +26,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.Executors;
 
 /** The tools start "wikijs mcp run", so they use the saved login, and their files never have the token in them. */
@@ -39,6 +40,8 @@ final class McpCommand {
 
     private final WikiJsCli cli;
     private final PrintStream out;
+    /** Where the site answers, if one was given, and for which address of the wiki that was found out. */
+    private volatile Map.Entry<String, String> siteAddress;
 
     McpCommand(WikiJsCli cli, PrintStream out) {
         this.cli = cli;
@@ -126,6 +129,9 @@ final class McpCommand {
         if (cli.hostOption() != null) {
             arguments.add("--host=" + cli.host());
         }
+        if (cli.hasSite()) {
+            arguments.add("--site=" + cli.site());
+        }
         if (tool == AiTool.CODEX) {
             // A string in JSON is also one in TOML.
             return "[mcp_servers." + NAME + "]\ncommand = " + LINE.writeValueAsString(command.getFirst())
@@ -190,12 +196,54 @@ final class McpCommand {
                 .build();
     }
 
+    /** Wiki.js takes the site from the address, so each one has to be asked at its own. */
+    private String address(HttpClient client, String host) throws IOException, InterruptedException {
+        String name = cli.site();
+        if (name == null) {
+            return host;
+        }
+        var known = siteAddress;
+        if (known != null && known.getKey().equals(host)) {
+            return known.getValue();
+        }
+        JsonNode site = name.matches("[a-z0-9.-]+") ? site(client, host, name + "?strict=true") : null;
+        if (site == null) {
+            throw new CliException("There is no site " + name + ". \"wikijs sites get\" lists them");
+        }
+        String hostname = site.path("hostname").asString(name);
+        URI wiki = URI.create(host);
+        String address = hostname.equals("*") ? host
+                : wiki.getScheme() + "://" + hostname + (wiki.getPort() < 0 ? "" : ":" + wiki.getPort());
+        // The token must not go to something else that answers there.
+        JsonNode found;
+        try {
+            found = site(client, address, "current");
+        } catch (IOException e) {
+            found = null;
+        }
+        if (found == null || !found.path("id").equals(site.path("id"))) {
+            throw new CliException(address + " does not lead to this site of the wiki, so nothing was sent there."
+                    + " Check where its address points to");
+        }
+        siteAddress = Map.entry(host, address);
+        return address;
+    }
+
+    /** Anyone may ask this, so it goes without the token. Null if there is none. */
+    private static JsonNode site(HttpClient client, String address, String name)
+            throws IOException, InterruptedException {
+        HttpResponse<String> response = client.send(HttpRequest.newBuilder(URI.create(address + "/_api/sites/" + name))
+                .timeout(Duration.ofSeconds(20)).build(), HttpResponse.BodyHandlers.ofString());
+        JsonNode site = response.statusCode() == 200 ? read(response.body()) : null;
+        return site != null && site.has("id") ? site : null;
+    }
+
     /** @return the answer, an error with the ID of the message if there is none, or null if none is expected */
     private JsonNode send(HttpClient client, String message) throws InterruptedException {
         String problem;
         try {
             Credentials login = cli.login(); // Each time, so that a new "wikijs auth" works without a restart.
-            HttpResponse<String> response = client.send(HttpRequest.newBuilder(URI.create(login.host() + "/_mcp"))
+            HttpResponse<String> response = client.send(HttpRequest.newBuilder(URI.create(address(client, login.host()) + "/_mcp"))
                     .timeout(Duration.ofMinutes(5))
                     .header("Authorization", "Bearer " + login.token())
                     .header("Content-Type", "application/json")

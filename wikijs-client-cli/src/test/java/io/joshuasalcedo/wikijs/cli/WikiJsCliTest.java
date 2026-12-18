@@ -17,6 +17,7 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -32,6 +33,8 @@ class WikiJsCliTest {
     private final ByteArrayOutputStream out = new ByteArrayOutputStream();
     private final StringWriter err = new StringWriter();
     private HttpServer server;
+    private final List<String> hosts = new CopyOnWriteArrayList<>();
+    private String otherSite;
     private int status = 200;
     private String personal = "Bearer my-token";
     @TempDir
@@ -42,6 +45,8 @@ class WikiJsCliTest {
         server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
         server.createContext("/", exchange -> {
             String authorization = exchange.getRequestHeaders().getFirst("Authorization");
+            String host = exchange.getRequestHeaders().getFirst("Host");
+            hosts.add(host);
             authorizations.add(authorization == null ? "none" : authorization);
             String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
             requests.add((exchange.getRequestMethod() + " " + exchange.getRequestURI() + " " + body).strip());
@@ -57,6 +62,10 @@ class WikiJsCliTest {
             byte[] answer = (exchange.getRequestURI().getPath().equals("/_api/sites") && status == 200 ? "[]" : status == 200 ? "{\"id\":\"" + SITE + "\",\"title\":\"Größe\"}"
                     : "{\"ok\":false,\"error\":\"X\",\"statusCode\":403,\"message\":\"Not for you\"}")
                     .getBytes(StandardCharsets.UTF_8);
+            if (otherSite != null && host.startsWith(otherSite)) {
+                answer = new String(answer, StandardCharsets.UTF_8).replace(SITE, SITE.replace('1', '2'))
+                        .getBytes(StandardCharsets.UTF_8);
+            }
             exchange.sendResponseHeaders(status, answer.length);
             exchange.getResponseBody().write(answer);
             exchange.close();
@@ -292,6 +301,48 @@ class WikiJsCliTest {
         assertThat(directory.resolve(".gemini/config/mcp_config.json")).content().contains("\"run\"");
         assertThat(runAtHome(prompt("9", ""), "mcp", "install")).isEqualTo(1);
         assertThat(err.toString()).contains("Unknown tool \"9\"");
+    }
+
+    private String mcp(String... options) {
+        var in = System.in;
+        try {
+            System.setIn(new ByteArrayInputStream("{\"id\":1,\"method\":\"x\"}\n".getBytes(StandardCharsets.UTF_8)));
+            out.reset();
+            requests.clear();
+            authorizations.clear();
+            hosts.clear();
+            List<String> arguments = new ArrayList<>(List.of("mcp", "run"));
+            arguments.addAll(List.of(options));
+            assertThat(runWith(null, arguments.toArray(String[]::new))).isZero();
+            return out.toString(StandardCharsets.UTF_8);
+        } finally {
+            System.setIn(in);
+        }
+    }
+
+    @Test
+    void asksTheMcpServerOfTheSite() throws Exception {
+        signIn();
+        assertThat(mcp("--site=127.0.0.1")).contains(SITE);
+        assertThat(requests).containsExactly("GET /_api/sites/127.0.0.1?strict=true", "GET /_api/sites/current",
+                "POST /_mcp {\"id\":1,\"method\":\"x\"}");
+        assertThat(hosts.getFirst()).startsWith("localhost");
+        assertThat(hosts.getLast()).startsWith("127.0.0.1");
+        assertThat(authorizations).containsExactly("none", "none", "Bearer my-token");
+
+        // The address leads nowhere, or to another site.
+        assertThat(mcp("--site=jui.invalid")).contains("does not lead to this site");
+        otherSite = "127.0.0.1";
+        assertThat(mcp("--site=127.0.0.1")).contains("does not lead to this site");
+        assertThat(authorizations).doesNotContain("Bearer my-token");
+        status = 404;
+        assertThat(mcp("--site=nope.example.com")).contains("There is no site nope.example.com");
+        assertThat(mcp("--site=../x")).contains("There is no site");
+        assertThat(authorizations).doesNotContain("Bearer my-token");
+        status = 200;
+        otherSite = null;
+        assertThat(runAtHome(null, "mcp", "install", "cursor", "--site=127.0.0.1")).isZero();
+        assertThat(directory.resolve(".cursor/mcp.json")).content().contains("\"--site=127.0.0.1\"");
     }
 
     @Test

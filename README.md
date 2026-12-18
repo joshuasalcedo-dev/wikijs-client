@@ -299,6 +299,8 @@ wikijs skill install     # the same, with "npx skills", which needs Node.js
 wikijs agents install    # a section in the AGENTS.md of this directory
 ```
 
+They work on the site at the address you signed in with, or on the one you name with `--site`.
+
 To skip the question, name them: `claude`, `codex`, `copilot`, `cursor`, `gemini`, `windsurf` or `antigravity`.
 
 The tools start `wikijs mcp run`, which uses what `wikijs auth` saved, so your token is never in their files. An

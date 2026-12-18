@@ -150,6 +150,11 @@ public final class WikiJsCli implements Runnable {
         return site != null;
     }
 
+    /** What was given as an option, or null. */
+    String site() {
+        return site == null ? null : site.strip().toLowerCase();
+    }
+
     UUID siteId(WikiJsApi api) {
         try {
             // Strict, or a typing mistake would lead to the main site.
