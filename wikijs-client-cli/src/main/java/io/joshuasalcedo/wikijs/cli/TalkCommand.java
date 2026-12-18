@@ -3,10 +3,8 @@ package io.joshuasalcedo.wikijs.cli;
 import io.joshuasalcedo.wikijs.api.CommentsApi;
 import io.joshuasalcedo.wikijs.api.PagesApi;
 import io.joshuasalcedo.wikijs.api.WikiJsApi;
-import io.joshuasalcedo.wikijs.client.PageHash;
+import io.joshuasalcedo.wikijs.api.model.Page;
 import io.joshuasalcedo.wikijs.client.WikiJsClient;
-import io.joshuasalcedo.wikijs.client.WikiJsException;
-import io.joshuasalcedo.wikijs.client.WikiJsNotFoundException;
 import io.joshuasalcedo.wikijs.property.ClientConfiguration;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
@@ -88,7 +86,7 @@ final class TalkCommand {
         String path = AddCommand.newPath(page);
         try (WikiJsClient client = cli.client()) {
             WikiJsApi api = new WikiJsApi(client);
-            UUID site = site(api, host);
+            UUID site = new Lookup(api).site(host).id();
             if (page(api, site, path) == null) {
                 UUID created = api.pages().postPages(site, PagesApi.PostPagesRequest.builder().path(path)
                         .title("Discussions").editor("markdown").content("# Discussions\n\nConversations about this"
@@ -213,7 +211,7 @@ final class TalkCommand {
             }
             try (WikiJsClient client = cli.client()) {
                 WikiJsApi api = new WikiJsApi(client);
-                if (page(api, site(api, host), path) == null) {
+                if (page(api, new Lookup(api).site(host).id(), path) == null) {
                     throw new CliException("There is no page " + path + " on " + host);
                 }
             }
@@ -377,7 +375,7 @@ final class TalkCommand {
         UUID comment;
         try (WikiJsClient client = cli.client()) {
             WikiJsApi api = new WikiJsApi(client);
-            UUID site = site(api, host);
+            UUID site = new Lookup(api).site(host).id();
             UUID page = page(api, site, path);
             if (page == null) {
                 throw new CliException("There is no page " + path + " on " + host);
@@ -456,30 +454,10 @@ final class TalkCommand {
         return cleaned.isBlank() ? "(nothing to show)" : cleaned.strip();
     }
 
-    private static UUID site(WikiJsApi api, String host) {
-        try {
-            return api.sites().getSitesBySiteIdorHostname(host, true, null).join().id();
-        } catch (CompletionException e) {
-            if (e.getCause() instanceof WikiJsNotFoundException) {
-                throw new CliException("The wiki has no site " + host);
-            }
-            throw e;
-        }
-    }
-
     /** Null if there is none. */
     private static UUID page(WikiJsApi api, UUID site, String path) {
-        try {
-            return api.pages().getPagesByPageIdOrHash(site, PageHash.of(path), null, null).join().id();
-        } catch (CompletionException e) {
-            if (e.getCause() instanceof WikiJsNotFoundException) {
-                return null;
-            }
-            if (e.getCause() instanceof WikiJsException) {
-                throw new CliException(path + ": " + e.getCause().getMessage());
-            }
-            throw e;
-        }
+        Page page = new Lookup(api).findPage(site, path, null);
+        return page == null ? null : page.id();
     }
 
     // What is remembered about a session

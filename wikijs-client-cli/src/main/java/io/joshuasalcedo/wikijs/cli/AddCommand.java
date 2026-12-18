@@ -4,10 +4,8 @@ import io.joshuasalcedo.wikijs.api.PagesApi;
 import io.joshuasalcedo.wikijs.api.WikiJsApi;
 import io.joshuasalcedo.wikijs.api.model.Page;
 import io.joshuasalcedo.wikijs.api.model.PageInput;
-import io.joshuasalcedo.wikijs.client.PageHash;
 import io.joshuasalcedo.wikijs.client.WikiJsApiException;
 import io.joshuasalcedo.wikijs.client.WikiJsClient;
-import io.joshuasalcedo.wikijs.client.WikiJsNotFoundException;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;
 import picocli.CommandLine.Option;
@@ -105,9 +103,9 @@ final class AddCommand implements Callable<Integer> {
             WikiJsApi api = new WikiJsApi(client);
             UUID site = siteId != null ? siteId : cli.siteId(api);
             String target = newPath(path);
-            Page page = find(api, site, target);
+            Page page = new Lookup(api).findPage(site, target, locale);
             if (page == null) {
-                page = find(api, site, path); // From before Wiki.js replaced underscores.
+                page = new Lookup(api).findPage(site, path, locale); // From before Wiki.js replaced underscores.
             }
             String done;
             if (page == null) {
@@ -137,18 +135,6 @@ final class AddCommand implements Callable<Integer> {
     static String newPath(String path) {
         return path.strip().replaceAll("(?U)[\\s_-]+", "-").replaceAll("(?<=^|/)-+|-+(?=/|$)", "")
                 .replaceAll("^/+|/+$", "").toLowerCase(Locale.ROOT);
-    }
-
-    private Page find(WikiJsApi api, UUID site, String target) {
-        try {
-            return api.pages().getPagesByPageIdOrHash(site, PageHash.of(target),
-                    new PagesApi.GetPagesByPageIdOrHashOptions(null, locale, null), null).join();
-        } catch (CompletionException e) {
-            if (e.getCause() instanceof WikiJsNotFoundException) {
-                return null;
-            }
-            throw e;
-        }
     }
 
     /** Wiki.js makes the visible page in the editor, in a browser. Without one, it has to be asked to. */

@@ -29,6 +29,7 @@ If it does not make the code shorter or the next change smaller, leave it out ([
 | Pattern | What it does | Who is involved |
 |---|---|---|
 | **Facade** (GoF) | One simple entrance to many parts | Facade: `WikiJsApi`. Parts: `PagesApi`, `SitesApi` and the others |
+| **Facade** (GoF) | The same, for finding something in the program | Facade: `Lookup`. Parts: `SitesApi`, `PagesApi`, `PageHash` and the error for "not found". Used by: `AddCommand`, `RepoCommand`, `SiteCommand`, `SiteSync`, `TalkCommand`, `ViewCommand`, `WikiJsCli` |
 | **Observer** (GoF) | Tells others that something happened | Subject: `ResponsePublisher`. Observer: `ResponseHandler`. Concrete observer: `LoggingResponseHandler` |
 | **Builder** (GoF, in the form for many optional values) | Makes an object step by step | The `builder()` of the request records. Generated |
 | **Factory Method**, as a static method | Chooses the class for the caller | `WikiJsApiException` makes the fitting exception for a status, such as `WikiJsNotFoundException` |
@@ -41,10 +42,14 @@ If it does not make the code shorter or the next change smaller, leave it out ([
 
 | Sign (exact name) | Where | How important | Suggestion |
 |---|---|---|---|
-| **Duplicated Code** | About ten places look up a site or page, in `AddCommand`, `RepoCommand`, `SiteCommand`, `SiteSync`, `TalkCommand`, `ViewCommand` and others. Many also repeat what happens if it is not there | **High.** The messages differ already, and a mistake has to be repaired in each place | A **Facade** with `findSite` and `findPage`. Chosen as the first one |
 | **Repeated Switches** | `McpCommand` asks for the name of each tool of the program, and lists them in a second place | Medium. Each new tool changes both | A map from name to handler |
 | **Shotgun Surgery** | What is special about Claude, Codex and the others is spread over `AgentCommand`, `McpCommand` and `PluginCommand` | Low, until there is another AI tool | **Strategy**, or values in `AiTool` |
 | **Large Class** | `SiteCommand`, `WikiGraph`, `SchemaCommand` and `SiteSync` have more than 600 lines | Low. They do one thing each, but are long to read | Split when something in them is changed anyway |
 | **Global Data** | The Singleton of `WikiJsClient`: code that uses it hides what it needs, and only one wiki is possible | Low. The program and the Spring starter use `create` instead | Leave it, because users of the library may call it. Use `WikiJsClient.create` in new code |
 
-These are signs, and not mistakes: the program works. Only the first one is decided.
+These are signs, and not mistakes: the program works. None of them is decided.
+
+## Repaired
+
+- **Duplicated Code** (2026-12-19): seven classes looked up sites and pages themselves, with different messages. Now `Lookup` does it. New code that needs a site
+  or page by its name uses it too.

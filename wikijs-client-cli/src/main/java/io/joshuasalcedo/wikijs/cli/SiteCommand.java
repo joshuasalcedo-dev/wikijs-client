@@ -8,7 +8,6 @@ import io.joshuasalcedo.wikijs.api.model.Site;
 import io.joshuasalcedo.wikijs.api.model.TreeGraph;
 import io.joshuasalcedo.wikijs.client.WikiJsClient;
 import io.joshuasalcedo.wikijs.client.WikiJsException;
-import io.joshuasalcedo.wikijs.client.WikiJsNotFoundException;
 import io.joshuasalcedo.wikijs.property.ClientConfiguration;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
@@ -602,12 +601,7 @@ final class SiteCommand {
 
     private Site find(String hostname) {
         try (WikiJsClient client = cli.client()) {
-            return new WikiJsApi(client).sites().getSitesBySiteIdorHostname(hostname, true, null).join();
-        } catch (CompletionException e) {
-            if (e.getCause() instanceof WikiJsNotFoundException) {
-                return null;
-            }
-            throw e;
+            return new Lookup(new WikiJsApi(client)).findSite(hostname);
         } catch (IOException e) {
             throw new CliException("Cannot reach the wiki: " + e.getMessage());
         }

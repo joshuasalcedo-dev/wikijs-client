@@ -4,7 +4,6 @@ import io.joshuasalcedo.wikijs.api.WikiJsApi;
 import io.joshuasalcedo.wikijs.api.model.Site;
 import io.joshuasalcedo.wikijs.client.WikiJsClient;
 import io.joshuasalcedo.wikijs.client.WikiJsException;
-import io.joshuasalcedo.wikijs.client.WikiJsNotFoundException;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Parameters;
 
@@ -108,12 +107,7 @@ final class ViewCommand implements Callable<Integer> {
             if (!name.matches("[a-z0-9.-]+")) {
                 throw new CliException("Not a hostname: " + answer);
             }
-            new WikiJsApi(client).sites().getSitesBySiteIdorHostname(name, true, null).join();
-        } catch (CompletionException e) {
-            if (e.getCause() instanceof WikiJsNotFoundException) {
-                throw new CliException("There is no site " + name + ". \"wikijs site init\" creates one");
-            }
-            throw e;
+            new Lookup(new WikiJsApi(client)).site(name);
         }
         return uri.getScheme() + "://" + name + (uri.getPort() < 0 ? "" : ":" + uri.getPort());
     }

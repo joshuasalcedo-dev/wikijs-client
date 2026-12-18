@@ -7,11 +7,8 @@ import io.joshuasalcedo.wikijs.api.model.Asset;
 import io.joshuasalcedo.wikijs.api.model.Page;
 import io.joshuasalcedo.wikijs.api.model.PageInput;
 import io.joshuasalcedo.wikijs.api.model.Site;
-import io.joshuasalcedo.wikijs.client.PageHash;
 import io.joshuasalcedo.wikijs.client.Upload;
 import io.joshuasalcedo.wikijs.client.WikiJsApiException;
-import io.joshuasalcedo.wikijs.client.WikiJsException;
-import io.joshuasalcedo.wikijs.client.WikiJsNotFoundException;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -133,15 +130,7 @@ final class SiteSync {
     }
 
     private void sync() throws IOException {
-        Site site;
-        try {
-            site = api.sites().getSitesBySiteIdorHostname(hostname(), true, null).join();
-        } catch (CompletionException e) {
-            if (e.getCause() instanceof WikiJsNotFoundException) {
-                throw new CliException("The wiki has no site " + hostname());
-            }
-            throw e;
-        }
+        Site site = new Lookup(api).site(hostname());
         String locale = site.locales() == null ? null : site.locales().primary();
         Map<String, Remote> remote = remote(site.id(), locale);
         Path sitemapFile = folder.resolve(SITEMAP);
@@ -279,24 +268,16 @@ final class SiteSync {
         for (int start = 0; start < needed.size(); start += 8) {
             Map<String, CompletableFuture<Page>> requests = new TreeMap<>();
             for (String path : needed.subList(start, Math.min(start + 8, needed.size()))) {
-                requests.put(path, get(site, locale, path));
+                requests.put(path, new Lookup(api).requestPage(site, path, locale));
             }
             requests.forEach((path, request) -> {
-                try {
-                    found.put(path, request.join());
-                } catch (CompletionException e) {
-                    if (!(e.getCause() instanceof WikiJsNotFoundException)) {
-                        throw e;
-                    }
+                Page page = Lookup.orNull(request);
+                if (page != null) {
+                    found.put(path, page);
                 }
             });
         }
         return found;
-    }
-
-    private CompletableFuture<Page> get(UUID site, String locale, String path) {
-        return api.pages().getPagesByPageIdOrHash(site, PageHash.of(path),
-                new PagesApi.GetPagesByPageIdOrHashOptions(true, locale, null), null);
     }
 
     // Pages
@@ -385,7 +366,7 @@ final class SiteSync {
                     .build(), null).join();
         }
         done(what);
-        remember(pages, path, file, get(site, locale, path).join(), text);
+        remember(pages, path, file, new Lookup(api).requestPage(site, path, locale).join(), text);
         if (!cannotRender) {
             try {
                 api.pages().postPagesRender(site, id, null).join(); // The wiki itself only does this in its editor.
@@ -413,7 +394,7 @@ final class SiteSync {
             problem(path, "a folder with this name would be another page, so it was left out");
             return;
         }
-        Page current = page != null ? page : get(site, locale, path).join();
+        Page current = page != null ? page : new Lookup(api).requestPage(site, path, locale).join();
         done((file == null ? "add " : "update ") + folder.relativize(target) + " from the wiki");
         if (options.dryRun) {
             return;

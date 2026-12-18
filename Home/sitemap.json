@@ -24,9 +24,9 @@
       "url" : "/ai/agents",
       "title" : "Agents, skills and plugins",
       "id" : "79015727-eabd-4e2a-8af0-e6c19a841790",
-      "updatedAt" : "2026-12-18T19:47:45.878Z",
+      "updatedAt" : "2026-12-18T20:14:18.117Z",
       "heading" : "Agents, skills and plugins",
-      "hash" : "17dfd18dae66330be76b7e87f226e10b74dc0485a4b26c191df5d825204c5a48"
+      "hash" : "034ee09de7b18bc65396b9ac5f461a49927bb8762821575849a485416c823342"
     },
     "ai/schemas" : {
       "file" : "ai/schemas/index.md",
@@ -42,9 +42,9 @@
       "url" : "/command-line",
       "title" : "Command line",
       "id" : "2cc9de72-d8f6-441e-b71a-aa7ecb92612b",
-      "updatedAt" : "2026-12-18T19:02:51.256Z",
+      "updatedAt" : "2026-12-18T20:14:18.921Z",
       "heading" : "Command line",
-      "hash" : "2196faa7e628bcb0661d667b1730c7e825f13d371505aa787b6ded6d2d826172"
+      "hash" : "0bdebb020e98327261d6e171abf433ad09d60d46d912246e9f9aa3a48e8ba5f0"
     },
     "command-line/graph" : {
       "file" : "command-line/graph/index.md",
@@ -69,9 +69,9 @@
       "url" : "/conventions",
       "title" : "Conventions",
       "id" : "78a068e7-38f9-4215-94d5-733c40612b6c",
-      "updatedAt" : "2026-12-18T19:47:47.637Z",
+      "updatedAt" : "2026-12-18T20:14:19.395Z",
       "heading" : "Conventions",
-      "hash" : "c696e921e11d1bcc61919bb5639e35f6ac8ffa5392308cd9aaeb173ae832a499"
+      "hash" : "dc43699d8c5feb77e280712dacd695a5c46abfdff2af57b60b333ae743d462e9"
     },
     "java" : {
       "file" : "java/index.md",
@@ -240,9 +240,9 @@
       "url" : "/ai/talk",
       "title" : "Conversations and memory",
       "id" : "430b12c5-cdaa-4b4b-9d81-56c54e2c3e65",
-      "updatedAt" : "2026-12-18T19:26:11.353Z",
+      "updatedAt" : "2026-12-18T20:14:18.602Z",
       "heading" : "Conversations and memory",
-      "hash" : "9992d2cfb9e76681d67ef9c4a4b2ec1c6d23cfc0fc92845687339cb5bec129d3"
+      "hash" : "457ce6eff9cbbfbaf605b95b17d571e3edc073fbe79d8bd6d6685757899ce413"
     },
     "discussions" : {
       "file" : "discussions/index.md",
@@ -258,9 +258,9 @@
       "url" : "/conventions/patterns",
       "title" : "Design patterns",
       "id" : "af7b3ab2-ddf5-427b-8eba-9cfdbb62bbb3",
-      "updatedAt" : "2026-12-18T19:47:48.210Z",
+      "updatedAt" : "2026-12-18T20:14:19.765Z",
       "heading" : "Design patterns",
-      "hash" : "06ccffca146c6e170731e2e368e85756627fc0dd389c123628ce9c6f00668f54"
+      "hash" : "e4d657491f4a3d78afcd20e171bdea8883b9a911084a743f5d985bb5e000b5c8"
     },
     "conventions/philosophy" : {
       "file" : "conventions/philosophy/index.md",
@@ -270,6 +270,15 @@
       "updatedAt" : "2026-12-18T19:47:49.152Z",
       "heading" : "Philosophy",
       "hash" : "c54fd778f7fa78cc1ebf2b1286a36a7bda4968249621e1a4be5725ede414e379"
+    },
+    "roadmap" : {
+      "file" : "roadmap/index.md",
+      "url" : "/roadmap",
+      "title" : "Roadmap",
+      "id" : "1e9a1b79-4105-4090-a0ae-bf77e4a17fe4",
+      "updatedAt" : "2026-12-18T20:14:20.114Z",
+      "heading" : "Roadmap",
+      "hash" : "73c75b31afdd16c87adb404f74c7dc6be3f8d433ad33eee41ded727430f68421"
     }
   },
   "files" : { }

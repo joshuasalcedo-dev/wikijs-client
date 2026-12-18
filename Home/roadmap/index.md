@@ -5,7 +5,7 @@ What comes next, one step at a time. Each is a commit of its own that works.
 ```mermaid
 flowchart LR
     talk["Conversations in the wiki (done)"]:::done --> resume["Resume a session (done)"]:::done
-    resume --> find["One place to find sites and pages (next)"]:::next
+    resume --> find["One place to find sites and pages (done)"]:::done
     resume --> try["Agents on real work (next)"]:::next
     find --> tools["One list of AI tools (later)"]:::later
     find --> jspecify["@Nullable in the library (later)"]:::later
@@ -26,8 +26,7 @@ Found another one? [Open an issue](https://github.com/joshuasalcedo-dev/wikijs-c
 
 ## Next
 
-1. One place that finds sites and pages, instead of about ten copies, see [design patterns](/conventions/patterns).
-2. Try the agents `wiki-migration-builder`, `wiki-memory-sync` and `wiki-resume` on real work, and repair what they get wrong.
+1. Try the agents `wiki-migration-builder`, `wiki-memory-sync` and `wiki-resume` on real work, and repair what they get wrong.
 
 ## Later, not decided
 

@@ -8,7 +8,7 @@ The documentation is the folder `Home`, which is synced with https://wikijs.josh
 - Build and test: `mvn package`. With a real Wiki.js, which needs Docker: `mvn -Pintegration verify`.
 - Change the conventions below in `Home/conventions/index.md`. Then run `wikijs site sync Home` and `wikijs repo sync`.
 
-<!-- wiki: wikijs.joshuasalcedo.io/conventions f855de9f -->
+<!-- wiki: wikijs.joshuasalcedo.io/conventions f91c9099 -->
 ## Conventions
 
 The rules for working on the code, for people and AI tools. These are the most important ones, and the pages below have the rest.
@@ -28,5 +28,5 @@ The rules for working on the code, for people and AI tools. These are the most i
 - **Change the documentation with the code.**
 
 More: [Philosophy](https://wikijs.joshuasalcedo.io/conventions/philosophy), [design patterns](https://wikijs.joshuasalcedo.io/conventions/patterns), [Java](https://wikijs.joshuasalcedo.io/conventions/java), [the program](https://wikijs.joshuasalcedo.io/conventions/program), [tests](https://wikijs.joshuasalcedo.io/conventions/testing),
-[decisions and their reasons](https://wikijs.joshuasalcedo.io/decisions), [how to build](https://wikijs.joshuasalcedo.io/contributing)
+[decisions and their reasons](https://wikijs.joshuasalcedo.io/decisions), [roadmap](https://wikijs.joshuasalcedo.io/roadmap), [how to build](https://wikijs.joshuasalcedo.io/contributing)
 <!-- /wiki -->

@@ -1,13 +1,9 @@
 package io.joshuasalcedo.wikijs.cli;
 
-import io.joshuasalcedo.wikijs.api.PagesApi;
 import io.joshuasalcedo.wikijs.api.WikiJsApi;
 import io.joshuasalcedo.wikijs.api.model.Page;
-import io.joshuasalcedo.wikijs.api.model.Site;
-import io.joshuasalcedo.wikijs.client.PageHash;
 import io.joshuasalcedo.wikijs.client.WikiJsClient;
 import io.joshuasalcedo.wikijs.client.WikiJsException;
-import io.joshuasalcedo.wikijs.client.WikiJsNotFoundException;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
@@ -209,17 +205,16 @@ final class RepoCommand {
     private static String text(WikiJsApi api, String host, String path, String file) {
         Page page;
         try {
-            Site site = api.sites().getSitesBySiteIdorHostname(host, true, null).join();
-            page = api.pages().getPagesByPageIdOrHash(site.id(), PageHash.of(path),
-                    new PagesApi.GetPagesByPageIdOrHashOptions(true, null, null), null).join();
+            Lookup lookup = new Lookup(api);
+            page = lookup.findPage(lookup.site(host).id(), path, null);
         } catch (CompletionException e) {
-            if (e.getCause() instanceof WikiJsNotFoundException) {
-                throw new CliException("There is no page " + host + "/" + path);
-            }
             if (e.getCause() instanceof WikiJsException) {
                 throw new CliException(host + "/" + path + ": " + e.getCause().getMessage());
             }
             throw e;
+        }
+        if (page == null) {
+            throw new CliException("There is no page " + host + "/" + path);
         }
         if (!"markdown".equals(page.editor()) || page.content() == null) {
             throw new CliException(host + "/" + path + " is not written in Markdown");

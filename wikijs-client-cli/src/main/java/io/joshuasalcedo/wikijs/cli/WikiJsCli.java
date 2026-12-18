@@ -3,7 +3,6 @@ package io.joshuasalcedo.wikijs.cli;
 import io.joshuasalcedo.wikijs.api.WikiJsApi;
 import io.joshuasalcedo.wikijs.client.WikiJsClient;
 import io.joshuasalcedo.wikijs.client.WikiJsException;
-import io.joshuasalcedo.wikijs.client.WikiJsNotFoundException;
 import io.joshuasalcedo.wikijs.property.ClientConfiguration;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
@@ -187,16 +186,8 @@ public final class WikiJsCli implements Runnable {
     }
 
     UUID siteId(WikiJsApi api) {
-        try {
-            // Strict, or a typing mistake would lead to the main site.
-            return api.sites().getSitesBySiteIdorHostname(site == null ? "current" : site.strip().toLowerCase(),
-                    site == null ? null : true, null).join().id();
-        } catch (CompletionException e) {
-            if (site != null && e.getCause() instanceof WikiJsNotFoundException) {
-                throw new CliException("There is no site " + site + ". \"wikijs sites get\" lists them");
-            }
-            throw e;
-        }
+        return site == null ? api.sites().getSitesBySiteIdorHostname("current", null, null).join().id()
+                : new Lookup(api).site(site()).id();
     }
 
     /** For what Wiki.js refuses to a personal access token. Null if the token is not the saved one. */
