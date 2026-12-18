@@ -1,0 +1,82 @@
+# Wiki.js Java Client
+
+A typed, asynchronous Java client for the REST API of [Wiki.js](https://js.wiki) 3. Its 326 methods are generated from
+the OpenAPI spec of Wiki.js 3.10.1. It does not work with Wiki.js 2, which has a GraphQL API.
+
+> **Status:** not released yet. The methods have been checked against a mock server built from the spec, not yet
+> against a running Wiki.js.
+
+## Install
+
+Needs Java 25. Until the first release, build it yourself:
+
+```bash
+git clone https://github.com/joshuasalcedo-dev/wikijs-client.git
+cd wikijs-client
+mvn install
+```
+
+```xml
+<dependency>
+    <groupId>io.joshuasalcedo</groupId>
+    <artifactId>wikijs-client</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+</dependency>
+```
+
+## Use
+
+Create a personal access token in your Wiki.js profile, then initialize the client once:
+
+```java
+var client = WikiJsClient.initialize(new ClientConfiguration("https://wiki.example.com", System.getenv("WIKIJS_PAT")));
+var api = new WikiJsApi(client);
+
+// With a handler
+api.sites().getSites(sites -> sites.forEach(site -> System.out.println(site.title())));
+
+// Or with the returned CompletableFuture; every handler may be null
+Page page = api.pages().getPagesByPageIdOrHash(siteId, pageId, null, null).join();
+```
+
+Method names follow the HTTP method and path: `GET /_api/sites/{siteId}/pages/search` is `pages().getPagesSearch(...)`.
+
+Wiki.js refuses personal access tokens for its administration endpoints, whatever their scopes.
+
+### Errors
+
+Typed calls fail with a `WikiJsApiException` on an HTTP error, both in the future and in the handler's `onError`.
+`client.send(...)` is the raw alternative: it returns the response whatever its status.
+
+### Every response in one place
+
+Handlers registered with the publisher receive the outcome of every request, each on its own virtual thread:
+
+```java
+client.publisher().register(new LoggingResponseHandler<>());
+client.publisher().register(Page.class, page -> System.out.println(page.title()));
+```
+
+```
+GET /_api/sites -> 1 x Site (10 ms)
+GET /_api/sites -> FAILED: HTTP 404 nope (4 ms)
+```
+
+### AI tools
+
+`client.mcp()` returns the configuration that connects Claude Code, Cursor, VS Code, Codex, Gemini CLI and Windsurf to
+the MCP server built into Wiki.js, and the content of a `SKILL.md` and an `AGENTS.md`. None of them contain your token.
+
+## Regenerate the API
+
+The classes in `io.joshuasalcedo.wikijs.api` are generated, so do not edit them. The script needs only a JDK, and Docker
+if you give it a version:
+
+```bash
+java scripts/GenerateApi.java           # from scripts/openapi.json
+java scripts/GenerateApi.java 3.10.1    # from that Wiki.js version, started in a throwaway container
+```
+
+## License
+
+[MIT](LICENSE)
