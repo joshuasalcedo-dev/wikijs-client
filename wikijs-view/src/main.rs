@@ -1,7 +1,8 @@
-//! The window of "wikijs view": `wikijs-view URL DIRECTORY`.
+//! The window of "wikijs view": `wikijs-view URL DIRECTORY BROWSER`.
 //!
-//! It is a program of its own, so it stays open after the command has ended. The directory keeps the session, so
-//! signing in once is enough, and the page and size of the window from the last time.
+//! It is a program of its own, so it stays open after the command has ended. The directory is the one of the site, and
+//! keeps the page and size of the window from the last time. BROWSER is the same directory for all sites of a wiki, and
+//! keeps the session, so signing in once is enough.
 
 #![windows_subsystem = "windows"]
 
@@ -14,16 +15,20 @@ use tao::dpi::LogicalSize;
 use tao::event::{Event, WindowEvent};
 use tao::event_loop::{ControlFlow, EventLoopBuilder};
 use tao::window::WindowBuilder;
-use wry::{NewWindowResponse, WebContext, WebViewBuilder};
+use wry::cookie::Cookie;
+use wry::{NewWindowResponse, WebContext, WebView, WebViewBuilder};
+
+/// The name that Wiki.js gives to the cookie.
+const SESSION: &str = "wikiSession";
 
 fn main() {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
-    let [url, directory] = arguments.as_slice() else {
-        eprintln!("Usage: wikijs-view URL DIRECTORY");
+    let [url, directory, browser] = arguments.as_slice() else {
+        eprintln!("Usage: wikijs-view URL DIRECTORY BROWSER");
         std::process::exit(2);
     };
     let directory = PathBuf::from(directory);
-    if let Err(error) = open(url, &directory) {
+    if let Err(error) = open(url, &directory, Path::new(browser)) {
         // There is no terminal to print it to.
         let _ = fs::create_dir_all(&directory);
         let _ = fs::write(directory.join("error.log"), format!("{error}\n"));
@@ -31,7 +36,7 @@ fn main() {
     }
 }
 
-fn open(url: &str, directory: &Path) -> Result<(), Box<dyn Error>> {
+fn open(url: &str, directory: &Path, browser: &Path) -> Result<(), Box<dyn Error>> {
     let site = origin(url).ok_or("Not the address of a website")?.to_string();
     fs::create_dir_all(directory)?;
     let state_file = directory.join("window.json");
@@ -51,9 +56,9 @@ fn open(url: &str, directory: &Path) -> Result<(), Box<dyn Error>> {
         .with_maximized(state["maximized"].as_bool().unwrap_or(false))
         .build(&event_loop)?;
 
-    let mut context = WebContext::new(Some(directory.join("browser")));
+    let mut context = WebContext::new(Some(browser.to_path_buf()));
     let builder = WebViewBuilder::new_with_web_context(&mut context)
-        .with_url(&start)
+        .with_url("about:blank")
         .with_document_title_changed_handler(move |title| {
             let _ = titles.send_event(title);
         })
@@ -72,6 +77,10 @@ fn open(url: &str, directory: &Path) -> Result<(), Box<dyn Error>> {
         use wry::WebViewBuilderExtUnix;
         builder.build_gtk(window.default_vbox().ok_or("The window has no content")?)?
     };
+
+    // Before the first page is loaded, or Wiki.js would already have started a new session.
+    share_session(&webview, &site, directory);
+    webview.load_url(&start)?;
 
     event_loop.run(move |event, _, control_flow| {
         *control_flow = ControlFlow::Wait;
@@ -94,6 +103,37 @@ fn open(url: &str, directory: &Path) -> Result<(), Box<dyn Error>> {
     });
 }
 
+/// All sites of a wiki have the same sessions, but a browser only sends a cookie to the site it is from. So this site
+/// gets the session that was used last. If that fails, the user has to sign in, as without it.
+fn share_session(webview: &WebView, site: &str, directory: &Path) {
+    let Some(host) = site.split("://").last().and_then(|address| address.split(':').next()) else { return };
+    // Only from sites that "wikijs view" has opened. Any website that was visited could have a cookie with this name.
+    let known: Vec<String> = directory
+        .parent()
+        .and_then(|parent| fs::read_dir(parent).ok())
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|entry| entry.file_name().into_string().ok())
+        .filter_map(|name| name.split('_').next().map(str::to_string))
+        .collect();
+    if let Some(session) = webview.cookies().ok().and_then(|cookies| newest_session(cookies, &known))
+        && session.domain() != Some(host)
+    {
+        let mut session = session;
+        session.set_domain(host.to_string());
+        let _ = webview.set_cookie(&session);
+    }
+}
+
+fn newest_session(cookies: Vec<Cookie<'static>>, known: &[String]) -> Option<Cookie<'static>> {
+    cookies
+        .into_iter()
+        .filter(|cookie| cookie.name() == SESSION)
+        .filter(|cookie| cookie.domain().is_some_and(|domain| known.iter().any(|name| name == domain)))
+        .max_by_key(|cookie| cookie.expires_datetime())
+}
+
 /// "https://docs.example.com" of any address there, and nothing for what is not a website.
 fn origin(url: &str) -> Option<&str> {
     let start = ["https://", "http://"].into_iter().find(|scheme| url.starts_with(scheme))?.len();
@@ -103,7 +143,22 @@ fn origin(url: &str) -> Option<&str> {
 
 #[cfg(test)]
 mod tests {
-    use super::origin;
+    use super::{newest_session, origin};
+    use wry::cookie::Cookie;
+
+    #[test]
+    fn takes_the_newest_session_of_a_known_site() {
+        let cookie = |text: &str| Cookie::parse(text.to_string()).unwrap();
+        let cookies = vec![
+            cookie("wikiSession=old; Domain=a.example.com; Expires=Fri, 01 Jan 2027 00:00:00 GMT"),
+            cookie("wikiSession=new; Domain=b.example.com; Expires=Sat, 02 Jan 2027 00:00:00 GMT"),
+            cookie("wikiSession=foreign; Domain=evil.example; Expires=Sun, 03 Jan 2027 00:00:00 GMT"),
+            cookie("other=x; Domain=b.example.com; Expires=Sun, 03 Jan 2027 00:00:00 GMT"),
+        ];
+        let known = ["a.example.com".to_string(), "b.example.com".to_string()];
+        assert_eq!(newest_session(cookies.clone(), &known).map(|found| found.value().to_string()), Some("new".into()));
+        assert!(newest_session(cookies, &[]).is_none());
+    }
 
     #[test]
     fn finds_the_origin() {

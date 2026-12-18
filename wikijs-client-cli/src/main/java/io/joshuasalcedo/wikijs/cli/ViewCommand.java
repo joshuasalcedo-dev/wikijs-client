@@ -53,11 +53,17 @@ final class ViewCommand implements Callable<Integer> {
         String name = hostname != null ? hostname : cli.site();
         String address = address(wiki, name != null ? name : choose(wiki));
         String program = program();
-        Path directory = Path.of(System.getProperty("user.home"), ".wikijs", "view",
-                URI.create(address).getAuthority().replace(':', '_'));
-        starter.start(List.of(program, address, directory.toString()));
-        out.println("Opened " + address + ". The window keeps your session in " + directory);
+        Path directory = directory(address);
+        // The same for all sites, so that signing in once is enough.
+        Path browser = directory(wiki).resolve("browser");
+        starter.start(List.of(program, address, directory.toString(), browser.toString()));
+        out.println("Opened " + address + ". The windows of all sites keep your session in " + browser);
         return 0;
+    }
+
+    private static Path directory(String address) {
+        return Path.of(System.getProperty("user.home"), ".wikijs", "view",
+                URI.create(address).getAuthority().replace(':', '_'));
     }
 
     private String choose(String wiki) {

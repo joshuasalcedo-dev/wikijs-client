@@ -175,9 +175,12 @@ class WikiJsCliTest {
                         () -> prompt(test[0], "")).setErr(new PrintWriter(err, true));
                 ((ViewCommand) commandLine.getSubcommands().get("view").getCommand()).starter = started::add;
                 assertThat(commandLine.execute("view")).isZero();
-                assertThat(started.getLast()).hasSize(3).contains(test[1]);
+                assertThat(started.getLast()).hasSize(4).contains(test[1]);
                 assertThat(started.getLast().toString()).contains("view").doesNotContain("my-token");
             }
+            // Each site has its own directory, but signing in once is enough for all.
+            assertThat(started).extracting(List::getLast).containsOnly(started.getFirst().getLast());
+            assertThat(started).extracting(command -> command.get(2)).doesNotHaveDuplicates();
             status = 404;
             assertThat(runWith(prompt("nope.example.com", ""), "view")).isEqualTo(1);
             assertThat(err.toString()).contains("There is no site nope.example.com");

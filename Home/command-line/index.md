@@ -20,4 +20,5 @@ Answers of the endpoints are JSON. With several sites, `--site docs.example.com`
 - [Schemas](/ai/schemas): design and check data models
 - [AI tools](/ai): connect them, and decide what they may do
 
-`wikijs view` opens a site in a window of its own, and remembers where you were.
+`wikijs view` opens a site in a window of its own, and remembers where you were. Sign in once, for all sites of your wiki. The session is kept in
+`.wikijs/view` in your home directory.
