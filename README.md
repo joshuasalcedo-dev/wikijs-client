@@ -228,12 +228,29 @@ The tests of this project that need Docker only run with `mvn -Pintegration veri
 
 ## Command line
 
-`mvn package` writes one file to run, `wikijs-client-cli/target/wikijs-client-cli-<version>-all.jar`. It has a command
-for every method, made from the API classes when it starts:
+`wikijs` has a command for every method, made from the API classes when it starts. It brings its own Java, so there is
+nothing else to install:
+
+| System | Download | Program in it |
+|---|---|---|
+| Windows | [wikijs-windows-x64.zip](https://github.com/joshuasalcedo-dev/wikijs-client/releases/latest/download/wikijs-windows-x64.zip) | `wikijs\wikijs.exe` |
+| Linux | [wikijs-linux-x64.tar.gz](https://github.com/joshuasalcedo-dev/wikijs-client/releases/latest/download/wikijs-linux-x64.tar.gz) | `wikijs/bin/wikijs` |
+| macOS (Apple silicon) | [wikijs-macos-arm64.tar.gz](https://github.com/joshuasalcedo-dev/wikijs-client/releases/latest/download/wikijs-macos-arm64.tar.gz) | `wikijs.app/Contents/MacOS/wikijs` |
+
+The links work from the first release on, and always lead to the latest one. Keep the folder together and add the folder
+of the program to your `PATH`. The programs are not signed, so Windows and macOS may warn about them.
+
+To build it for your own system, in `wikijs-client-cli/target/dist`:
 
 ```bash
-alias wikijs='java -jar /path/to/wikijs-client-cli-<version>-all.jar'
-export WIKIJS_HOST=https://wiki.example.com WIKIJS_PAT=...
+mvn package
+java scripts/PackageCli.java
+```
+
+Then set the address and token of your wiki:
+
+```bash
+export WIKIJS_HOST=https://wiki.example.com WIKIJS_PAT=...    # PowerShell: $env:WIKIJS_HOST = "..."
 
 wikijs add install.md --path guides/install     # or .adoc, .html
 wikijs pages --help
@@ -283,6 +300,16 @@ The dependencies above are written from the poms. After changing the version:
 ```bash
 java scripts/UpdateReadme.java
 ```
+
+## Release the command line client
+
+Set the version in the poms, then push a tag with the same version. GitHub builds the downloads above and makes a release:
+
+```bash
+git tag v3.10.1 && git push origin v3.10.1
+```
+
+To try the build without a release, start the workflow "Command line client" by hand on GitHub.
 
 ## Capture errors
 
