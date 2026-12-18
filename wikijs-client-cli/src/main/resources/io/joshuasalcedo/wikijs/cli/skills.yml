@@ -5,6 +5,9 @@
 - name: design-patterns
   source: joshuasalcedo-dev/wikijs-client
   about: Which pattern or architecture fits, or none (Java)
+- name: mermaid
+  source: joshuasalcedo-dev/wikijs-client
+  about: Diagrams as text, with the mistakes that break them
 - name: schema-model
   source: joshuasalcedo-dev/wikijs-client
   about: Models, rules and lifecycles as data, with schema-model (Java)

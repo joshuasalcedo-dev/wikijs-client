@@ -1,0 +1,14 @@
+{
+  "name" : "mermaid_check",
+  "title" : "Check Mermaid diagrams",
+  "description" : "Checks Mermaid diagrams with Mermaid itself, and says for each which type it is, or the line and what is wrong. Use it before you save a page or a file with a diagram. Saves nothing. Needs Node.js, and takes longer the first time.",
+  "inputSchema" : {
+    "type" : "object",
+    "properties" : {
+      "text" : { "type" : "string", "description" : "One diagram, or a whole Markdown page with diagrams in code blocks with the language mermaid." }
+    },
+    "required" : [ "text" ],
+    "additionalProperties" : false
+  },
+  "annotations" : { "readOnlyHint" : true, "openWorldHint" : true }
+}

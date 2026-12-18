@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
+import java.util.stream.Stream;
 
 /**
  * A tool for AI that checks the fixed rules of a project, which are in its conventions.yml. The file can only describe
@@ -170,8 +171,15 @@ final class ConventionsTool {
 
     /** Git knows best what belongs to the project, and leaves out what is ignored, such as .env. */
     private static List<Path> files(Path project, boolean all) throws IOException {
-        List<String> command = new ArrayList<>(List.of("git", "ls-files", "-z", "--others", "--exclude-standard"));
-        command.addAll(all ? List.of("--cached") : List.of("--modified"));
+        Stream<String> names = all ? git(project, "ls-files", "-z", "--others", "--exclude-standard", "--cached")
+                : Stream.concat(git(project, "ls-files", "-z", "--others", "--exclude-standard", "--modified"),
+                        git(project, "diff", "--cached", "--name-only", "--relative", "-z"));
+        return names.distinct().sorted().map(Path::of).toList();
+    }
+
+    private static Stream<String> git(Path project, String... arguments) throws IOException {
+        List<String> command = new ArrayList<>(List.of("git"));
+        command.addAll(List.of(arguments));
         Process git;
         try {
             git = new ProcessBuilder(command).directory(project.toFile())
@@ -188,7 +196,6 @@ final class ConventionsTool {
             Thread.currentThread().interrupt();
             throw new CliException("Interrupted");
         }
-        return Pattern.compile("\0").splitAsStream(names).filter(name -> !name.isEmpty()).distinct().sorted()
-                .map(Path::of).toList();
+        return Pattern.compile("\0").splitAsStream(names).filter(name -> !name.isEmpty());
     }
 }

@@ -176,7 +176,7 @@ class SchemaAndPluginTest {
                 .contains("\"wikijs-local\"", "./plugins/wikijs");
         assertThat(home.resolve("plugins/build/.agents/plugins/marketplace.json")).content().contains("\"local\"");
         assertThat(plugin.resolve("agents/wiki-schema-builder.md")).content().contains("mcp__wiki__schema_check");
-        for (String skill : java.util.List.of("wikijs", "design-patterns", "schema-model", "value-object")) {
+        for (String skill : java.util.List.of("wikijs", "design-patterns", "mermaid", "schema-model", "value-object")) {
             assertThat(plugin.resolve("skills/" + skill + "/SKILL.md")).content().contains("name: " + skill);
         }
 

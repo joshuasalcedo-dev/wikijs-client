@@ -47,12 +47,16 @@ class ConventionsToolTest {
         git("-c", "user.name=a", "-c", "user.email=a@example.com", "commit", "-qm", "a");
         Files.writeString(project.resolve("New.java"), "import neu.*;\n\n\n// " + "x".repeat(40) + "\n");
         Files.writeString(project.resolve("page.md"), "No title\n");
+        git("add", "page.md"); // Not committed yet, so it counts as well.
     }
 
     private void git(String... arguments) throws Exception {
         List<String> command = new java.util.ArrayList<>(List.of("git"));
         command.addAll(List.of(arguments));
-        assertThat(new ProcessBuilder(command).directory(project.toFile()).inheritIO().start().waitFor()).isZero();
+        // Not with inheritIO: Git then waits for the input, which the test runner is reading.
+        Process process = new ProcessBuilder(command).directory(project.toFile()).redirectErrorStream(true).start();
+        String output = new String(process.getInputStream().readAllBytes());
+        assertThat(process.waitFor()).as(output).isZero();
     }
 
     private JsonNode call(boolean all) {

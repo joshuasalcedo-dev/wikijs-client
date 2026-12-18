@@ -17,6 +17,11 @@ What you write is posted with **your** account, and the answers with the account
 Claude starts the agent itself when there is something worth keeping. You can also ask: "sync your memory to the wiki". In the next session, Claude
 reads the page `memory` when it needs it.
 
+## When you come back
+
+At the start of a new session, Claude starts the agent `wiki-resume`. It reads what changed in the wiki, the last conversations and the commits, and says in a few
+lines what is new, decided and open. You can also ask at any time: "where were we?"
+
 ## What stays out
 
 - A message that starts with `private:`, and the answer to it.

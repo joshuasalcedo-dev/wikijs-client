@@ -246,6 +246,16 @@ final class TalkCommand {
                     Path transcript = Path.of(event.path("transcript_path").asString(""));
                     out.println(instructions(session, cli.site(), state.path("page").asString(),
                             transcript.resolveSibling("memory").toString()));
+                    // After "resume" and "compact", the AI still knows it.
+                    if (List.of("startup", "clear").contains(event.path("source").asString(""))) {
+                        out.println(
+                                "- This is a new session. With the first message, unless it is about something else,"
+                                + " start the agent wiki-resume (wikijs:wiki-resume in the plugin) in the background "
+                                + "with"
+                                + " the site " + cli.site()
+                                + " and the directory of the project. Go on with the message"
+                                + " meanwhile, and tell the person in a few lines what is new when it answers.");
+                    }
                     send = true; // What could not be posted before.
                 }
                 case "UserPromptSubmit" -> heard(state, event.path("prompt").asString(""), project);

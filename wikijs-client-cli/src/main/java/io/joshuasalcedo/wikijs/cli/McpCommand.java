@@ -74,6 +74,7 @@ final class McpCommand {
             the agent wiki-conventions-builder keep it. Give that agent what was said, because it cannot see your conversation.
             - If the project has a conventions.yml, run conventions_check after you changed code and before a commit, and \
             repair what you broke. Also check the philosophy it names yourself. Say so if you break a rule on purpose.
+            - Write diagrams in Mermaid, in a code block with that language, and run mermaid_check before you save them.
             - If they ask for a pattern, an architecture or the best way to build something, read the conventions first, and \
             use the agent wiki-pattern-builder if you have it. Once they have decided, ask: "Should this become a \
             convention of the codebase?" If so, have wiki-conventions-builder write it.
@@ -368,13 +369,16 @@ final class McpCommand {
         String name = request == null ? "" : request.at("/params/name").asString("");
         boolean command = name.equals(AiCommands.NAME);
         if (method.equals("tools/call") && request.has("id")
-                && (command || name.equals(ConventionsTool.NAME) || name.startsWith(GraphCommand.PREFIX)
+                && (command || name.equals(ConventionsTool.NAME) || name.equals(MermaidTool.NAME)
+                        || name.startsWith(GraphCommand.PREFIX)
                         || name.startsWith(SchemaCommand.PREFIX))) {
             ObjectNode answer = LINE.createObjectNode().put("jsonrpc", "2.0");
             answer.set("id", request.get("id"));
             JsonNode arguments = request.at("/params/arguments");
             answer.set("result", command ? AiCommands.call(cli, tool, arguments)
                     : name.equals(ConventionsTool.NAME) ? ConventionsTool.call(arguments)
+                    : name.equals(MermaidTool.NAME) ? MermaidTool.call(PluginCommand.home(cli).resolve("tools/mermaid"),
+                    arguments)
                     : name.startsWith(SchemaCommand.PREFIX) ? SchemaCommand.call(cli, tool, name, arguments)
                     : GraphCommand.call(cli, tool, name, arguments));
             return answer;
@@ -391,7 +395,7 @@ final class McpCommand {
                 && !answer.at("/result").has("nextCursor")
                 && tools.valueStream().anyMatch(item -> item.path("name").asString("").equals("get_page"))) {
             tools.addAll(GraphCommand.tools()).addAll(SchemaCommand.tools())
-                    .add(ConventionsTool.tool()).add(AiCommands.tool());
+                    .add(ConventionsTool.tool()).add(MermaidTool.tool()).add(AiCommands.tool());
         }
         return answer;
     }

@@ -17,4 +17,4 @@ The rules for working on the code, for people and AI tools. These are the most i
 - **Change the documentation with the code.**
 
 More: [Philosophy](/conventions/philosophy), [design patterns](/conventions/patterns), [Java](/conventions/java), [the program](/conventions/program), [tests](/conventions/testing),
-[decisions and their reasons](/decisions), [how to build](/contributing)
+[decisions and their reasons](/decisions), [roadmap](/roadmap), [how to build](/contributing)

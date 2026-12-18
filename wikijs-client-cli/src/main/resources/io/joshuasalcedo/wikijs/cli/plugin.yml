@@ -7,4 +7,4 @@ author: joshuasalcedo-dev
 # Names from "wikijs agent list", or "*" for all.
 agents: ["*"]
 # Names, or directories with a SKILL.md. One in .wikijs/skills goes before the one of the program.
-skills: [wikijs, design-patterns, schema-model, value-object]
+skills: [wikijs, design-patterns, mermaid, schema-model, value-object]

@@ -29,8 +29,9 @@ final class AgentCommand {
     private static final List<String> DEFAULTS = List.of("wiki-discovery", "wiki-discussion",
             "wiki-definitions-builder",
             "wiki-srs-builder", "wiki-conventions-builder", "wiki-code-builder", "wiki-ui-builder",
-            "wiki-schema-builder", "wiki-repository", "wiki-memory-sync", "wiki-pattern-builder",
-            "wiki-reference-builder", "wiki-migration-builder",
+            "wiki-schema-builder", "wiki-repository", "wiki-memory-sync", "wiki-resume", "wiki-pattern-builder",
+            "wiki-reference-builder", "wiki-migration-builder", "wiki-roadmap-builder",
+            "wiki-project-manager", "wiki-architect",
             "wiki-agent-builder", "wiki-skill-builder",
             "wiki-plugin-builder", "wiki-improver", "wiki-llmstxt-builder");
     private static final String MARK = "# Made by \"wikijs agent install\". Change the .yml file instead: ";

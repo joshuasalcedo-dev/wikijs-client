@@ -46,6 +46,7 @@ final class PluginCommand {
     /** The skills in the program. One with the same name in .wikijs/skills goes first. */
     private static final Map<String, List<String>> SKILLS = Map.of("wikijs", List.of("SKILL.md"),
             "schema-model", List.of("SKILL.md"), "value-object", List.of("SKILL.md"),
+            "mermaid", List.of("SKILL.md"),
             "design-patterns", List.of("SKILL.md", "references/principles.md"));
     private static final String NAME = "[a-z0-9]+(-[a-z0-9]+)*";
     private static final JsonMapper JSON = JsonMapper.builder().enable(SerializationFeature.INDENT_OUTPUT).build();

@@ -100,7 +100,10 @@ class TalkCommandTest {
     void postsWhatThePersonSaysAndTheAnswerWithTheirOwnAccounts() {
         hook("SessionStart", "source", "startup");
         assertThat(out.toString(StandardCharsets.UTF_8))
-                .contains("docs.example.com", "--session=abc-1", "wiki-memory-sync");
+                .contains("docs.example.com", "--session=abc-1", "wiki-memory-sync",
+                "wiki-resume");
+        hook("SessionStart", "source", "compact");
+        assertThat(out.toString(StandardCharsets.UTF_8)).contains("--session=abc-1").doesNotContain("wiki-resume");
         says("Größe ändern?", "Yes.");
         assertThat(posted).hasSize(2);
         assertThat(posted.get(0)).startsWith("person ").contains("Größe ändern?").doesNotContain(ID)

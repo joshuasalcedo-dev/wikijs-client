@@ -326,8 +326,8 @@ wikijs site skill --install=claude,codex
 ```
 
 `wikijs view` opens a site in a window of its own, made with [tao](https://github.com/tauri-apps/tao) and
-[wry](https://github.com/tauri-apps/wry). Sign in there once: it keeps the session, and opens the last page the next
-time. To build it, run `cargo build --release` in `wikijs-view` before `PackageCli.java`.
+[wry](https://github.com/tauri-apps/wry). Sign in there once for all sites of your wiki: it keeps the session, and opens the last
+page of a site the next time. To build it, run `cargo build --release` in `wikijs-view` before `PackageCli.java`.
 
 It also connects AI tools to the wiki, for all your projects:
 
@@ -424,8 +424,12 @@ There are also agents for the wiki, which do one job each:
 | `wiki-schema-builder` | Designs data models with your glossary and schema.org |
 | `wiki-srs-builder` | Writes and checks requirements (SRS) |
 | `wiki-repository` | Writes the README and sets up domains from the wiki, and documents the code in the wiki |
+| `wiki-resume` | Says where the work stands at the start of a new session: what is new, decided and open |
 | `wiki-memory-sync` | Keeps what was decided and learned in conversations |
 | `wiki-migration-builder` | Merges several old projects into one contract for a new one, and finds out why they had to be made again |
+| `wiki-roadmap-builder` | Keeps the roadmap, with a diagram |
+| `wiki-project-manager` | Cuts work into small steps, says what is next and what is at risk |
+| `wiki-architect` | Designs and reviews the architecture of a system, with diagrams |
 | `wiki-pattern-builder` | Advises on patterns and architecture, and refactors to them |
 | `wiki-code-builder` | Writes code from what the wiki documents |
 | `wiki-ui-builder` | Builds screens and components from it |
@@ -448,7 +452,7 @@ They are the `.yml` files in `.wikijs/agents` in your home directory. Change the
 wikijs agent learn wiki-discussion "Answer in the language of the page."   # or "all"
 ```
 
-All agents and the skills `wikijs`, `design-patterns`, `schema-model` and `value-object` are also one plugin for Claude Code, where they are called
+All agents and the skills `wikijs`, `design-patterns`, `mermaid`, `schema-model` and `value-object` are also one plugin for Claude Code, where they are called
 `wikijs:wiki-discovery` and so on. Codex gets the skills:
 
 ```bash
