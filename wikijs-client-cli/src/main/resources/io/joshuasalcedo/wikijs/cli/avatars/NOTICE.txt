@@ -1,0 +1,2 @@
+The logos are from @lobehub/icons-static-png 2.13.0 (https://github.com/lobehub/lobe-icons), MIT License, Copyright (c) LobeHub.
+They were made smaller, and put on a white background. They are trademarks of their owners, and only show which tool an account belongs to.

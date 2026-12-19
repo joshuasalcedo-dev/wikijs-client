@@ -345,8 +345,8 @@ They work on the site at the address you signed in with, or on the one you name 
 To skip the question, name them: `claude`, `codex`, `copilot`, `cursor`, `gemini`, `windsurf` or `antigravity`.
 
 Each tool gets an account of its own on the wiki, such as "Claude (AI)", so that its comments and pages have its name
-and not yours. It may do the same as you, or only read, comment and write pages: you choose. This needs the API key of
-`wikijs auth`; without one, or with `--as-me`, the tool uses your account.
+and not yours. Its picture is the logo of the tool. It may do the same as you, or only read, comment and write pages:
+you choose. This needs the API key of `wikijs auth`; without one, or with `--as-me`, the tool uses your account.
 
 ```bash
 wikijs mcp allow            # shows what AI tools can do on this wiki

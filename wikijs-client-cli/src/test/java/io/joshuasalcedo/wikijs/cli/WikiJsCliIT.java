@@ -378,7 +378,7 @@ class WikiJsCliIT {
                     .execute("add", page.toString(), "--path=start")).isZero();
 
             assertThat(install(store, "claude", "")).contains("your groups: Administrators",
-                    "created the account claude@", "lets it in"); // Enter: the same rights.
+                    "created the account claude@", "claude: has its logo", "lets it in"); // Enter: the same rights.
             assertThat(install(store, "cursor", "2")).contains("created the account cursor@", "lets it in");
             assertThat(directory.resolve("claude.json")).content().contains("--as=claude")
                     .doesNotContain(store.read().assistants().get("claude"));
@@ -492,6 +492,13 @@ class WikiJsCliIT {
             assertThat(install(store, "claude", "y")).contains("already has the account \"Claude (AI)\"",
                     "Administrators", "uses the account");
             assertThat(AiAccount.works(container.wiki().url(), first)).isTrue(); // The first computer is not cut off.
+
+            // An account from before there were pictures. The one of the administrator has none either.
+            store.write(mine.withAssistant("gemini", mine.token()));
+            assertThat(install(store, "gemini", "")).doesNotContain("has its logo");
+            assertThat(install(store, "gemini", "y")).contains("gemini: has its logo", "lets it in");
+            assertThat(json(store, "users", "get-profile").path("hasAvatar").asBoolean()).isTrue();
+            assertThat(AiAccount.works(container.wiki().url(), mine.token())).isTrue();
         }
     }
 

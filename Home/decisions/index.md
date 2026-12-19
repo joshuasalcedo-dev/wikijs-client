@@ -24,6 +24,9 @@ The official tool knows where each AI tool wants its skills. The price is that i
 
 Otherwise all pages and comments of an AI would have the name of a person. It also makes it possible to take back the access of one tool.
 
+The account gets the logo of the tool as its picture. Only an account itself can change its picture, so the program does it while it is signed in to create the token.
+For an account that exists already, it asks first, because that replaces the password.
+
 ## A site is a folder
 
 Pages are Markdown files that are synced, so that people and AI tools can use their usual editors, search and Git. If a page was changed on both sides, the sync

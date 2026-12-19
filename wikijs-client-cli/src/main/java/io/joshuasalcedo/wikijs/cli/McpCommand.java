@@ -219,6 +219,11 @@ final class McpCommand {
         boolean signedIn = saved != null && saved.host().equalsIgnoreCase(host);
         String token = signedIn ? saved.assistants().get(tool.toString()) : null;
         if (token != null && AiAccount.works(host, token)) {
+            if (saved.apiKey() != null) {
+                try (WikiJsClient client = WikiJsClient.create(new ClientConfiguration(host, saved.apiKey()))) {
+                    new AiAccount(client, host, cli.prompt(), out).offerPicture(tool, token);
+                }
+            }
             return true;
         }
         if (!signedIn || saved.apiKey() == null) {

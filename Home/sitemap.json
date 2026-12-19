@@ -177,9 +177,9 @@
       "url" : "/decisions",
       "title" : "Decisions",
       "id" : "a15a246e-4e3c-4829-8502-1d66b96224dc",
-      "updatedAt" : "2026-12-18T20:20:42.691Z",
+      "updatedAt" : "2026-12-19T07:17:15.950Z",
       "heading" : "Decisions",
-      "hash" : "9a7173986dffb006ba53d24fd1fe8f3a8b0c938e274ec9869ec46bf9c23b5c1b"
+      "hash" : "08ec7f564b0554d7ddb1dd5793dae77655d3a2c16c9b39688aefaf97b7926631"
     },
     "java/client" : {
       "file" : "java/client/index.md",

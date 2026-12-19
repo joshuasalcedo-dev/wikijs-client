@@ -16,6 +16,7 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.PrintStream;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -87,28 +88,71 @@ final class AiAccount {
     String token(AiTool tool, UUID owner, Rights rights) throws IOException, InterruptedException {
         UUID site = api.sites().getSitesBySiteIdorHostname("current", null, null).join().id();
         // First, so that no account is left behind if this cannot work.
-        UUID strategy = api.authentication().getAuthStrategies(site, null, null).join().stream()
-                .filter(item -> item.activeStrategy() != null && item.activeStrategy().strategy() != null
-                        && "local".equals(item.activeStrategy().strategy().key()))
-                .findFirst().orElseThrow(() -> new CliException("This wiki has no sign-in with a password, which an"
-                        + " account for " + tool + " needs")).id();
-        byte[] random = new byte[32];
-        new SecureRandom().nextBytes(random);
-        String password = "Ai1-" + Base64.getUrlEncoder().withoutPadding().encodeToString(random);
+        UUID strategy = strategy(site, tool);
+        String password = password();
 
         User existing = existing(tool, owner);
         String email = existing != null ? existing.email() : tool + "@" + domain();
         if (existing != null) {
-            api.users().putUsersPassword(existing.id(), UsersApi.PutUsersPasswordRequest.builder()
-                    .newPassword(password).mustChangePassword(false).build(), null).join();
+            replacePassword(existing, password);
         } else {
             List<UUID> groups = groups(tool, owner, rights);
             api.users().postUsers(UsersApi.PostUsersRequest.builder().name(tool.title() + " (AI)").email(email)
                     .password(password).groups(groups).build(), null).join();
         }
-        String token = createToken(site, strategy, email, password);
+        String token = signedIn(site, strategy, email, password, (client, cookie) -> {
+            if (existing == null || !Boolean.TRUE.equals(existing.hasAvatar())) {
+                upload(client, cookie, tool);
+            }
+            return createToken(client, cookie, email);
+        });
         out.println(tool + ": " + (existing != null ? "uses the account " : "created the account ") + email);
         return token;
+    }
+
+    /** Offers the logo of the tool to an account that has no picture. Its token may not change its own profile. */
+    void offerPicture(AiTool tool, String token) throws IOException, InterruptedException {
+        UUID id;
+        try (WikiJsClient client = WikiJsClient.create(new ClientConfiguration(host, token))) {
+            id = UUID.fromString(new WikiJsApi(client).users().getUsersWhoami(null).join().path("id").asString());
+        }
+        User account = api.users().getUsersByUserId(id, null).join();
+        if (Boolean.TRUE.equals(account.hasAvatar())) {
+            return;
+        }
+        String answer = prompt.line("The account \"" + account.name() + "\" (" + account.email()
+                + ") has no picture. Add the logo of " + tool.title()
+                + "? Its password is replaced for that, and its tokens stay. [y/N]: ");
+        if (answer == null || !answer.strip().matches("(?i)y(es)?")) {
+            return;
+        }
+        UUID site = api.sites().getSitesBySiteIdorHostname("current", null, null).join().id();
+        UUID strategy = strategy(site, tool);
+        String password = password();
+        replacePassword(account, password);
+        signedIn(site, strategy, account.email(), password, (client, cookie) -> {
+            upload(client, cookie, tool);
+            return null;
+        });
+    }
+
+    private UUID strategy(UUID site, AiTool tool) {
+        return api.authentication().getAuthStrategies(site, null, null).join().stream()
+                .filter(item -> item.activeStrategy() != null && item.activeStrategy().strategy() != null
+                        && "local".equals(item.activeStrategy().strategy().key()))
+                .findFirst().orElseThrow(() -> new CliException("This wiki has no sign-in with a password, which an"
+                        + " account for " + tool + " needs")).id();
+    }
+
+    private static String password() {
+        byte[] random = new byte[32];
+        new SecureRandom().nextBytes(random);
+        return "Ai1-" + Base64.getUrlEncoder().withoutPadding().encodeToString(random);
+    }
+
+    private void replacePassword(User account, String password) {
+        api.users().putUsersPassword(account.id(), UsersApi.PutUsersPasswordRequest.builder()
+                .newPassword(password).mustChangePassword(false).build(), null).join();
     }
 
     private User existing(AiTool tool, UUID owner) {
@@ -176,7 +220,11 @@ final class AiAccount {
         return name.matches("(?i)([a-z0-9-]+\\.)+[a-z][a-z0-9-]*") ? name : "wiki.invalid";
     }
 
-    private String createToken(UUID site, UUID strategy, String email, String password)
+    private interface Session {
+        String use(HttpClient client, String cookie) throws IOException, InterruptedException;
+    }
+
+    private String signedIn(UUID site, UUID strategy, String email, String password, Session session)
             throws IOException, InterruptedException {
         // Wiki.js refuses the offer of HTTP/2 that Java makes otherwise.
         try (HttpClient client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
@@ -188,16 +236,37 @@ final class AiAccount {
             String next = read(login).path("nextAction").asString("");
             if (cookie.isEmpty() || !next.isEmpty() && !next.equals("redirect")) {
                 throw new CliException("The wiki wants more than a password from " + email + " (" + next
-                        + "), so it has no token yet");
+                        + "), so it could not be set up");
             }
-            String token = read(send(client, "POST", "/users/profile/tokens", cookie,
-                    Map.of("name", "wikijs mcp", "expiration", "1y", "scopes", SCOPES))).path("token").asString("");
-            if (token.isEmpty()) {
-                throw new CliException("The wiki created no token for " + email);
-            }
+            String result = session.use(client, cookie);
             send(client, "POST", "/sites/" + site + "/auth/logout", cookie, Map.of());
-            return token;
+            return result;
         }
+    }
+
+    private String createToken(HttpClient client, String cookie, String email)
+            throws IOException, InterruptedException {
+        String token = read(send(client, "POST", "/users/profile/tokens", cookie,
+                Map.of("name", "wikijs mcp", "expiration", "1y", "scopes", SCOPES))).path("token").asString("");
+        if (token.isEmpty()) {
+            throw new CliException("The wiki created no token for " + email);
+        }
+        return token;
+    }
+
+    /** The account works without a picture too, so a wiki that refuses it is no error. */
+    private void upload(HttpClient client, String cookie, AiTool tool) throws IOException, InterruptedException {
+        byte[] logo;
+        try (InputStream in = AiAccount.class.getResourceAsStream("avatars/" + tool + ".png")) {
+            logo = in.readAllBytes();
+        }
+        HttpResponse<String> response = client.send(HttpRequest.newBuilder(
+                        URI.create(host + "/_api/users/profile/avatar")).timeout(Duration.ofSeconds(30))
+                .header("Content-Type", "image/png").header("Cookie", cookie)
+                .PUT(HttpRequest.BodyPublishers.ofByteArray(logo)).build(), HttpResponse.BodyHandlers.ofString());
+        out.println(tool + ": " + (response.statusCode() < 300 ? "has its logo as the picture"
+                : "has no picture, because the wiki refused it: "
+                + read(response).path("message").asString("HTTP " + response.statusCode())));
     }
 
     private HttpResponse<String> send(HttpClient client, String method, String path, String cookie, Object body)
