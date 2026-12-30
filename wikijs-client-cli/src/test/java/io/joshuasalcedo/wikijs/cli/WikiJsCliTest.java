@@ -227,11 +227,11 @@ class WikiJsCliTest {
                 commands++;
             }
         }
-        // And on, off, about, hook and send of talk, build of wiki, add and sync of repo, search, type and check of
+        // And status, start and stop of install, on, off, about, hook and send of talk, build of wiki, add and sync of repo, search, type and check of
         // schema, list, build and install of plugin,
         // list of site, add of skill, search, neighbors, path and overview of graph, show and install of mcp, skill and
         // agents, run, allow and deny of mcp, init, sync and skill of site, list, learn and install of agent.
-        assertThat(commands).isEqualTo(326 + 35);
+        assertThat(commands).isEqualTo(326 + 38);
     }
 
     @Test

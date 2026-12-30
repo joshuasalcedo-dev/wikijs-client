@@ -76,6 +76,9 @@ public final class WikiJsCli implements Runnable {
                                            boolean api) {
         WikiJsCli cli = new WikiJsCli(environment, credentials, prompt);
         CommandLine commandLine = new CommandLine(cli);
+        commandLine.addSubcommand(new InstallCommand(cli, out, environment));
+        commandLine.addSubcommand(new InitCommand(cli, out, environment));
+        commandLine.addSubcommand(new ListenCommand(cli, out));
         commandLine.addSubcommand(new AuthCommand(cli, out));
         commandLine.addSubcommand(new SiteCommand(cli, out, environment));
         commandLine.addSubcommand(new ViewCommand(cli, out));

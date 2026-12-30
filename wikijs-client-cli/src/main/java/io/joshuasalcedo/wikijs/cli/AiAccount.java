@@ -22,10 +22,14 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.util.Base64;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletionException;
@@ -78,6 +82,143 @@ final class AiAccount {
             }
             throw e;
         }
+    }
+
+    /** Result of creating or reusing a dedicated AI assistant account. */
+    record ProvisionedAccount(UUID userId, String email, String token, boolean avatarUploaded) {
+    }
+
+    /**
+     * Provisions an account with a custom display name, {@code @handle}, and optional avatar file.
+     * Existing accounts matching {@code handle@} are reused cleanly.
+     */
+    ProvisionedAccount provision(String handle, String displayName, AiTool builtInTool, Path customAvatar,
+                                 UUID owner, Rights rights) throws IOException, InterruptedException {
+        String normalizedHandle = normalizeHandle(handle);
+        String name = displayName == null || displayName.isBlank() ? normalizedHandle : displayName.strip();
+        UUID site = api.sites().getSitesBySiteIdorHostname("current", null, null).join().id();
+        UUID strategy = strategyByKey(site, normalizedHandle);
+        String password = password();
+
+        User existing = findByHandlePrefix(normalizedHandle, owner);
+        UUID userId;
+        String email;
+        if (existing != null) {
+            userId = existing.id();
+            email = existing.email();
+            replacePassword(existing, password);
+        } else {
+            email = normalizedHandle + "@" + domain();
+            List<UUID> groups = groupsFor(normalizedHandle, owner, rights);
+            userId = api.users().postUsers(UsersApi.PostUsersRequest.builder()
+                    .name(name).email(email).password(password).groups(groups).build(), null).join().id();
+        }
+
+        boolean[] avatarUploaded = new boolean[1];
+        String token = signedIn(site, strategy, email, password, (client, cookie) -> {
+            updateProfile(client, cookie, name, normalizedHandle);
+            avatarUploaded[0] = uploadAvatar(client, cookie, normalizedHandle, builtInTool, customAvatar);
+            return createToken(client, cookie, email);
+        });
+        out.println("@" + normalizedHandle + ": " + (existing != null ? "updated account " : "created account ")
+                + "\"" + name + "\" <" + email + ">");
+        return new ProvisionedAccount(userId, email, token, avatarUploaded[0]);
+    }
+
+    static String normalizeHandle(String raw) {
+        String cleaned = raw == null ? "" : raw.strip().replaceAll("^@+", "").toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9._-]+", "-").replaceAll("^[-._]+|[-._]+$", "");
+        if (cleaned.isEmpty()) {
+            throw new CliException("Handle cannot be empty. Use letters, numbers, dashes or underscores.");
+        }
+        return cleaned;
+    }
+
+    private UUID strategyByKey(UUID site, String label) {
+        return api.authentication().getAuthStrategies(site, null, null).join().stream()
+                .filter(item -> item.activeStrategy() != null && item.activeStrategy().strategy() != null
+                        && "local".equals(item.activeStrategy().strategy().key()))
+                .findFirst().orElseThrow(() -> new CliException("This wiki has no sign-in with a password, which an"
+                        + " account for " + label + " needs")).id();
+    }
+
+    private User findByHandlePrefix(String handle, UUID owner) {
+        List<UserCore> found = api.users().getUsers(UsersApi.GetUsersOptions.builder().filter(handle + "@").limit(50L)
+                .build(), null).join().users();
+        for (UserCore user : found == null ? List.<UserCore>of() : found) {
+            if (user.email() == null || !user.email().toLowerCase(Locale.ROOT).startsWith(handle + "@")
+                    || user.id().equals(owner) || Boolean.TRUE.equals(user.isSystem())) {
+                continue;
+            }
+            return api.users().getUsersByUserId(user.id(), null).join();
+        }
+        return null;
+    }
+
+    private List<UUID> groupsFor(String label, UUID owner, Rights rights) {
+        User user = api.users().getUsersByUserId(owner, null).join();
+        Rights effective = rights != null ? rights : Rights.WRITE;
+        return effective == Rights.WRITE ? List.of(writers())
+                : user.groups() == null ? List.of() : user.groups().stream().map(User.GroupsItem::id).toList();
+    }
+
+    private void updateProfile(HttpClient client, String cookie, String name, String handle) {
+        try {
+            Map<String, Object> body = new LinkedHashMap<>();
+            body.put("name", name);
+            body.put("handle", handle);
+            HttpResponse<String> response = client.send(HttpRequest.newBuilder(
+                            URI.create(host + "/_api/users/profile")).timeout(Duration.ofSeconds(30))
+                    .header("Content-Type", "application/json").header("Cookie", cookie)
+                    .PUT(HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(body))).build(),
+                    HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() >= 300) {
+                out.println("@" + handle + ": could not update profile handle: "
+                        + read(response).path("message").asString("HTTP " + response.statusCode()));
+            }
+        } catch (IOException | InterruptedException e) {
+            if (e instanceof InterruptedException) Thread.currentThread().interrupt();
+            out.println("@" + handle + ": could not update profile handle (" + e.getMessage() + ")");
+        }
+    }
+
+    private boolean uploadAvatar(HttpClient client, String cookie, String handle, AiTool builtInTool, Path customAvatar)
+            throws IOException, InterruptedException {
+        byte[] bytes = null;
+        String contentType = "image/png";
+        if (customAvatar != null) {
+            if (!Files.isRegularFile(customAvatar)) {
+                throw new CliException("Avatar file not found: " + customAvatar);
+            }
+            bytes = Files.readAllBytes(customAvatar);
+            String lower = customAvatar.getFileName().toString().toLowerCase(Locale.ROOT);
+            if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) {
+                contentType = "image/jpeg";
+            } else if (lower.endsWith(".webp")) {
+                contentType = "image/webp";
+            }
+        } else if (builtInTool != null) {
+            try (InputStream in = AiAccount.class.getResourceAsStream("avatars/" + builtInTool + ".png")) {
+                if (in != null) {
+                    bytes = in.readAllBytes();
+                }
+            }
+        }
+        if (bytes == null || bytes.length == 0) {
+            return false;
+        }
+        HttpResponse<String> response = client.send(HttpRequest.newBuilder(
+                        URI.create(host + "/_api/users/profile/avatar")).timeout(Duration.ofSeconds(30))
+                .header("Content-Type", contentType).header("Cookie", cookie)
+                .PUT(HttpRequest.BodyPublishers.ofByteArray(bytes)).build(), HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() < 300) {
+            out.println("@" + handle + ": avatar uploaded"
+                    + (customAvatar != null ? " (" + customAvatar.getFileName() + ")" : " (built-in logo)"));
+            return true;
+        }
+        out.println("@" + handle + ": avatar skipped (wiki returned "
+                + read(response).path("message").asString("HTTP " + response.statusCode()) + ")");
+        return false;
     }
 
     /**
